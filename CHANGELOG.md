@@ -15,7 +15,9 @@
 - `clio.picker.v1`: a searchable list, or a compact select, of items with a title,
   subtitle, chips and a group. A pick writes the `value` binding and fires `onPick`.
 
-## [0.8.0b1] - unreleased
+## [0.8.0] - 2026-11-19
+
+The stable release of the 0.8.0 betas.
 
 ### Added
 
