@@ -1802,7 +1802,7 @@
       "additionalProperties": false,
       "properties": {
         "child": {
-          "type": "string"
+          "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/ComponentId"
         },
         "title": {
           "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString"

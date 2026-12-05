@@ -54,6 +54,8 @@ from clio_schemas.a2ui.v0_9_1.components import (
 
 COMMON_TYPES_ID = "https://a2ui.org/specification/v0_9/common_types.json"
 
+(_COMPONENT_ID_MARKER,) = typing.get_args(ComponentId)[1:]
+
 # type object (by identity/equality) -> the common_types.json $defs name it renders to.
 _DYNAMIC_REF_BY_TYPE: dict[Any, str] = {
     DynamicString: "DynamicString",
@@ -200,6 +202,10 @@ def _render_nested_model(fields: dict[str, FieldInfo]) -> dict[str, Any]:
     scratch_defs: dict[str, Any] = {}
     for name, field_info in fields.items():
         field_type = _strip_optional(field_info.annotation)
+        # pydantic moves a field's own ``Annotated`` metadata off ``annotation``, so a
+        # ``child: ComponentId`` field arrives as bare ``str``; restore the marker.
+        if field_type is str and _COMPONENT_ID_MARKER in field_info.metadata:
+            field_type = ComponentId
         rendered = render_type(field_type, name, scratch_defs)
         if rendered is None:
             continue
