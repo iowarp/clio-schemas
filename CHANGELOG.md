@@ -15,6 +15,12 @@
 - `clio.picker.v1`: a searchable list, or a compact select, of items with a title,
   subtitle, chips and a group. A pick writes the `value` binding and fires `onPick`.
 
+### Fixed
+
+- The workspace catalog types a `Tabs` tab's `child` (`$defs/TabDefinition.child`) as
+  `common_types.json#/$defs/ComponentId` instead of a plain string, so the schema says it
+  refers to a component. On the wire it is still a string id.
+
 ### Changed
 
 - The committed schemas are canonical under pydantic 2.14.4

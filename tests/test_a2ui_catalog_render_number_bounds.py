@@ -20,7 +20,7 @@ import pytest
 from pydantic import Field
 
 from clio_schemas.a2ui.catalog_export import render_workspace_catalog
-from clio_schemas.a2ui.catalog_render import _number_bounds, render_type
+from clio_schemas.a2ui.catalog_render import COMMON_TYPES_ID, _number_bounds, render_type
 
 
 def test_render_type_renders_inclusive_bounds() -> None:
@@ -74,6 +74,11 @@ def test_nested_step_guidance_reaches_agent_catalog() -> None:
     properties = render_workspace_catalog()["$defs"]["GuideStep"]["properties"]
     assert "any scale" in properties["detail"]["description"]
     assert "rescales" in properties["quantity"]["description"]
+
+
+def test_nested_component_id_field_renders_as_component_id_ref() -> None:
+    child = render_workspace_catalog()["$defs"]["TabDefinition"]["properties"]["child"]
+    assert child == {"$ref": f"{COMMON_TYPES_ID}#/$defs/ComponentId"}
 
 
 def test_render_type_renders_string_length_bounds() -> None:
