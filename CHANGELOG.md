@@ -2,6 +2,81 @@
 
 ## Unreleased
 
+## [0.9.0] - 2026-12-08
+
+New workspace components (choice table, dialog, picker), a literal mesh camera, and a
+tighter `clio-workspace` catalog: a model-written surface can no longer answer a
+permission, run a regex, link out of a chart, or claim another author. A consumer that
+validates surfaces against the catalog schema alone must also run the chart guard
+(`check_chart_spec`) on every message; clio-agent does from iowarp/clio-agent#2398.
+
+### Added
+
+- `clio.choice-table.v1`: rows that each pick one option per column, with an icon,
+  description and tone on each option, a defaults row, a row menu and Add. Rows are
+  inline or bound to the data model; a pick fires `onChoose` with `{row, column, value}`.
+  A row's `options` maps a column id to the option values that row offers (every
+  option of the column when absent).
+- `clio.dialog.v1`: a modal opened from a trigger in the page or by its `open` binding,
+  with one body or tabs, a step rail, a status line, and a footer of Test, Cancel and
+  confirm. Closing it fires `onClose`. `width` is `narrow`, `default` or `wide` (for a
+  dialog that walks through steps and lists).
+- `clio.picker.v1`: a searchable list, or a compact select, of items with a title,
+  subtitle, chips and a group. A pick writes the `value` binding and fires `onPick`.
+
+### Changed
+
+- `clio.mesh-viewport.v1`'s `camera` is a literal `MeshCamera` (`position`, `target`,
+  `up`, `fov`, `zoom`) or a data-model binding, like the map's camera. It was a bare
+  dynamic value, so a literal camera was refused and the agent could not aim the view.
+- The `clio-workspace` sidecar routes `approval.respond` to the agent, not the
+  permission lane. A surface is written by the model, so a control on it no longer
+  answers a pending permission; CLIO's own permission card does that. The producer
+  instructions no longer describe a `permission_id`-bound approval card, and tell the
+  model never to put a `permission_id` or an `allow_*` decision in a surface.
+- `CatalogSidecar` refuses a non-`builtin` catalog that routes an event to the
+  `permission`, `run` or `client` lane.
+- The `clio-workspace` catalog no longer carries the chart spec's recursive rules
+  (`$defs/SpecNoForbiddenKeys`, `SpecDataNamedSource`, `SpecNoBindElement`). They
+  cost about 80 ?s per byte of spec in `jsonschema`: four 62 KB specs in one message
+  took 39 s of CPU here. `check_chart_spec` enforces the same rules iteratively in
+  milliseconds, and consumers must run it on every message (clio-agent does from
+  iowarp/clio-agent#2398). The schema keeps the top-level key allowlist. The
+  `reject-spec-data-url` component case is now refused by the guard alone
+  (`jsonSchemaValid: true`).
+- The chart guard forbids `href` with `url` and `usermeta`, at any depth of a
+  `clio.chart.v1` spec (`FORBIDDEN_KEYS`, `guard_rules.json`). A spec names no link,
+  as it names no URL. Two shared guard cases cover a mark's and an encoding's `href`.
+- A GeoJSON `GeometryCollection` in a chart cell holds only non-collection geometries
+  (RFC 7946 ?3.1.8), in both the pydantic models and the catalog
+  (`$defs/GeoJsonSimpleGeometry`). Deep nesting had exhausted the JSON Schema
+  validator's stack (`RecursionError`) instead of failing validation.
+- The `clio-workspace` catalog's `theme` takes only `primaryColor`. A surface is
+  written by the model; `agentDisplayName` let it name another author, and `iconUrl`
+  took a URL of any scheme.
+- The committed schemas are canonical under pydantic 2.14.4
+  (`LOCKED_PYDANTIC_VERSION`, was 2.13.4). Regenerating under it gives the same
+  bytes, so no shipped schema changed because of it.
+- The TypeScript generator (`tools/ts-gen`) uses json-schema-to-typescript 16.0.0.
+  Three spots in `_models.ts` print differently but mean the same types:
+  `JsonValue` is `unknown` instead of `unknown | undefined`, and the value types of
+  `Components` and `Theme` lose a redundant pair of parentheses. A consumer that
+  regenerates TypeScript with this generator will see that diff once.
+
+### Removed
+
+- The `clio-workspace` catalog no longer offers the Basic `regex` function or
+  `TextField.validationRegexp`. A surface is written by the model, and the renderer
+  ran its pattern when the component mounted, so one catastrophic pattern
+  (`^(a+)+$`) froze the page, and again on every replay. `required`, `length`,
+  `numeric` and `email` still cover form checks. The protocol models are unchanged.
+
+### Fixed
+
+- The workspace catalog types a `Tabs` tab's `child` (`$defs/TabDefinition.child`) as
+  `common_types.json#/$defs/ComponentId` instead of a plain string, so the schema says it
+  refers to a component. On the wire it is still a string id.
+
 ## [0.8.0] - 2026-11-19
 
 The stable release of the 0.8.0 betas.

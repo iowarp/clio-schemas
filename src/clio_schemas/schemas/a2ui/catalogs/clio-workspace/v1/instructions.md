@@ -135,12 +135,12 @@ counts, and `Reference this` agree after filtering.
 
 `Button`, checks, and several scientific components accept an `action`. Most
 actions should be plain agent events (`{"event": {"name": "...", "context":
-{...}}}`) — the agent receives them as an ordinary turn. Three action names
-route elsewhere before the agent sees them: `approval.respond` goes to the
-permission gate, and `run.cancel` / `run.retry` go to the run controller
-(see this catalog's sidecar `events` map). Everything else, including
-`agent.submit` and `form.submit`, is a plain agent event now — there is no
-separate closed action vocabulary to satisfy.
+{...}}}`) — the agent receives them as an ordinary turn. Two action names
+route elsewhere before the agent sees them: `run.cancel` / `run.retry` go to
+the run controller (see this catalog's sidecar `events` map). Everything
+else, including `approval.respond`, `agent.submit` and `form.submit`, is a
+plain agent event — there is no separate closed action vocabulary to
+satisfy.
 
 When CLIO reports that a needed provider account is signed out, explain the
 need in your answer and show an ordinary `Button` with the returned
@@ -155,20 +155,13 @@ sign-in UI; it does not establish that sign-in or source connection succeeded.
 Read source status after the user returns. Existing workspace files need no
 remote source connection. Unsupported clients and offline archives cannot sign in.
 
-`approval.respond` only reaches the permission gate when its `context`
-carries a `permission_id` — that is, when the card is answering a REAL
-pending native permission (a tool call CLIO already paused on; the agent
-got the surface and its `permission_id` from that pause, not from writing
-them itself). A `clio.approval.v1` card the agent builds and shows on its
-own — asking the user a plain yes/no with no underlying paused tool call —
-carries no `permission_id` at all, so its `approval.respond` is a plain
-agent event like any other: the resolved `context` (e.g. `{"approved":
-true}`) is delivered to the agent as the next turn's input, same as
-`agent.submit`. Both are the SAME event name and the SAME component; which
-lane it takes is decided structurally by whether `permission_id` is present,
-never by wording. A `permission_id` that names no real pending permission
-(unknown, already resolved, or expired) is a typed error either way — it is
-never silently delivered to the agent instead.
+A `clio.approval.v1` card asks the user your own yes/no question: its
+`approval.respond` context (e.g. `{"approved": true}`) comes back to you as
+the next turn's input, same as `agent.submit`. It never answers a paused
+tool call. CLIO asks the user about a tool call on its own permission card,
+and only the user answers it there, so never put a `permission_id` or an
+`allow` / `deny` / `allow_session` / `allow_workspace` decision in a
+surface.
 
 ## The scientific components, one example each
 
@@ -193,6 +186,35 @@ table itself. Inline rows require `columns`; a `dataUri` table takes
 `selection` with a matching `selectionField` for an explicit cross-artifact
 link (see Shared selection below). `pageSize` (10, 25, 50, 100 or 500) sets
 the rows shown at first; the reader can change it.
+
+**ChoiceTable** — `clio.choice-table.v1` lets the person pick one option per
+column for each row, for settings that several items share (say, a protocol
+and an access level per endpoint). Give each option a `label` and, where it
+helps, a `description`, an `icon` (camelCase, from the catalog's list) and a
+`tone`. `defaults` adds a row whose values rows follow for the columns they
+list in `inherited`. A row's `options` (`{"protocol": ["ssh"]}`) narrows a
+column to some of its values for that row. A pick fires `onChoose` with
+`{row, column, value}` in its context; apply it and re-send the surface.
+`rowMenu` and `add` are further actions. `rows` is inline or a binding such as
+`{"path": "/items"}`:
+`{"id": "c1", "component": "clio.choice-table.v1", "label": "Endpoints", "columns": [{"id": "access", "title": "Access", "options": [{"value": "open", "label": "Open", "icon": "lockOpen"}, {"value": "locked", "label": "Locked", "icon": "lock", "tone": "positive"}]}], "rows": [{"id": "a", "title": "Alpha", "values": {"access": "locked"}}], "onChoose": {"event": {"name": "choose"}}}`.
+
+**Dialog** — `clio.dialog.v1` is a modal the person opens from a `trigger`
+(the id of a component drawn in place, such as a `Button`) or that you open by
+setting its `open` binding to true. Its body is one `content` component, or
+`tabs` whose `child` ids each name a component, with `activeTab` bound to the
+shown tab's id. `rail` shows numbered steps, `status` one line above the
+footer, and the footer holds `test`, `cancel` and `confirm` actions. A `cancel`
+without an action, Escape and the close button fire `onClose`:
+`{"id": "d1", "component": "clio.dialog.v1", "title": "Add endpoint", "open": {"path": "/dialogs/add"}, "trigger": "add-open", "content": "add-body", "cancel": {"label": "Cancel"}, "confirm": {"label": "Save", "action": {"event": {"name": "save", "context": {"values": {"path": "/add"}}}}}}`.
+
+**Picker** — `clio.picker.v1` lets the person pick one item from a list with a
+`title`, `subtitle`, `chips` and `meta` per item. `search` adds a search box,
+`limit` shows that many until the person searches, items sharing a `group` sit
+under one heading, and `variant: "select"` draws a compact dropdown instead. A
+pick writes the item's `value` to the `value` binding and fires `onPick` with
+`{value}` in its context:
+`{"id": "p1", "component": "clio.picker.v1", "label": "Site", "search": "Search sites", "value": {"path": "/add/site"}, "items": [{"value": "alpha", "title": "Alpha", "chips": ["SSH"]}], "onPick": {"event": {"name": "pick"}}}`.
 
 **Mermaid** — declarative diagram source rendered with Pele, with compatibility
 for existing Mermaid documents. Pele is the renderer; keep the component name
@@ -322,8 +344,12 @@ colours; texture images are reported as unavailable. A CLIO FEA GLB can
 also carry node or cell results: `field` colors by one result, `frame`
 chooses a result frame, and `thresholdField` with `thresholdMin`/
 `thresholdMax` shows cells in range. Bind those values to controls when
-the person should explore them. Bind `camera` to a path when a later action
-should retain the chosen angle. `nodeOpacity` maps node names in the model to an
+the person should explore them. `camera` aims the view: a literal
+`{"position": [x, y, z], "target": [x, y, z]}` in the model's units (with
+optional `up`, `fov`, `zoom`) turns it to what you need to see, such as a
+connector opening or a standoff, and `capture_a2ui_surface` then shows it
+there; bind `camera` to a path when a later action should keep or move the
+chosen angle. `nodeOpacity` maps node names in the model to an
 opacity from 0 to 1, e.g. `{"lid": 0.3, "base": 0.3}` to see a board through its
 case; a name the model lacks is reported in the view. To show the case a person selects, bind
 `meshUri` to the selection, e.g. `{"path": "/selection/case/values/0"}`
@@ -493,18 +519,9 @@ registered diff/patch file:
 **ActionCard** — up to six labeled actions attached to a short pitch:
 `{"id": "ac1", "component": "clio.action-card.v1", "title": "Rerun with corrected offsets?", "body": "The last run used a stale baseline.", "severity": "info", "actions": [{"label": "Rerun", "action": {"event": {"name": "run.retry"}}}]}`.
 
-**Approval** — a gated decision, one to four actions, in two modes (see
-Routing actions above):
-- **Standalone** — the agent's own yes/no question, with no paused tool call
-  behind it. `context` carries only the decision, and the answer comes back
-  as a plain agent turn:
-  `{"id": "ap1", "component": "clio.approval.v1", "title": "Delete 3 stale checkpoints?", "reason": "Disk pressure on the run volume.", "risk": "Checkpoints cannot be recovered once removed.", "actions": [{"label": "Approve", "action": {"event": {"name": "approval.respond", "context": {"approved": true}}}}, {"label": "Cancel", "action": {"event": {"name": "approval.respond", "context": {"approved": false}}}}]}`.
-- **Bound to a pending permission** — answering a real paused tool call.
-  `context` carries the `permission_id` CLIO handed the surface plus the
-  decision as `action` (`allow` / `deny` / `allow_session` /
-  `allow_workspace`), and the answer resolves that permission instead of
-  starting a turn:
-  `{"id": "ap2", "component": "clio.approval.v1", "title": "Allow deleting scratch.txt?", "reason": "The agent wants to remove a working file.", "risk": "The file cannot be recovered once removed.", "actions": [{"label": "Allow", "action": {"event": {"name": "approval.respond", "context": {"permission_id": "perm_abc123", "action": "allow"}}}}, {"label": "Deny", "action": {"event": {"name": "approval.respond", "context": {"permission_id": "perm_abc123", "action": "deny"}}}}]}`.
+**Approval** — your own yes/no question, one to four actions; the answer
+comes back as a plain agent turn (see Routing actions above):
+`{"id": "ap1", "component": "clio.approval.v1", "title": "Delete 3 stale checkpoints?", "reason": "Disk pressure on the run volume.", "risk": "Checkpoints cannot be recovered once removed.", "actions": [{"label": "Approve", "action": {"event": {"name": "approval.respond", "context": {"approved": true}}}}, {"label": "Cancel", "action": {"event": {"name": "approval.respond", "context": {"approved": false}}}}]}`.
 
 ## Accessibility
 

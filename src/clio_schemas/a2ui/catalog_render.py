@@ -43,6 +43,8 @@ from clio_schemas.a2ui.v0_9_1.components import (
     DynamicStringList,
     DynamicValue,
     IconValue,
+    MeshCamera,
+    MeshCameraValue,
     SyncGroup,
     _CardAction,
     _ChoiceOption,
@@ -51,6 +53,8 @@ from clio_schemas.a2ui.v0_9_1.components import (
 )
 
 COMMON_TYPES_ID = "https://a2ui.org/specification/v0_9/common_types.json"
+
+(_COMPONENT_ID_MARKER,) = typing.get_args(ComponentId)[1:]
 
 # type object (by identity/equality) -> the common_types.json $defs name it renders to.
 _DYNAMIC_REF_BY_TYPE: dict[Any, str] = {
@@ -198,6 +202,10 @@ def _render_nested_model(fields: dict[str, FieldInfo]) -> dict[str, Any]:
     scratch_defs: dict[str, Any] = {}
     for name, field_info in fields.items():
         field_type = _strip_optional(field_info.annotation)
+        # pydantic moves a field's own ``Annotated`` metadata off ``annotation``, so a
+        # ``child: ComponentId`` field arrives as bare ``str``; restore the marker.
+        if field_type is str and _COMPONENT_ID_MARKER in field_info.metadata:
+            field_type = ComponentId
         rendered = render_type(field_type, name, scratch_defs)
         if rendered is None:
             continue
@@ -276,6 +284,19 @@ def render_type(t: Any, field_name: str, local_defs: dict[str, Any]) -> dict[str
         }
     if t == SyncGroup:
         return {"type": "string", "pattern": SYNC_GROUP_PATTERN}
+    if t == MeshCameraValue:
+        local_defs.setdefault("MeshCamera", _render_nested_model(MeshCamera.model_fields))
+        return {
+            "description": (
+                "Where the view looks from: a literal {position, target, up?, fov?, zoom?} in "
+                "the model's units, or a data-model binding. Turn the view to a part (an "
+                "opening, a standoff) by setting it, then capture the view to see it there."
+            ),
+            "oneOf": [
+                {"$ref": "#/$defs/MeshCamera"},
+                {"$ref": f"{COMMON_TYPES_ID}#/$defs/DataBinding"},
+            ],
+        }
 
     origin = typing.get_origin(t)
 
