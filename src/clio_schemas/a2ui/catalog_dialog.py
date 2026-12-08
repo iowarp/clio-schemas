@@ -3,7 +3,8 @@
 Hand-authored JSON Schema mirroring ``DialogComponent`` and ``PickerComponent``
 (``a2ui/v0_9_1/dialog_components.py``): ``clio.dialog.v1`` with its trigger,
 tabs or body, step rail, status line and footer, and ``clio.picker.v1`` with
-its items. A dialog's trigger, body and tab children are component ids. The
+its items, drawn as a list, a select or a sortable table. A dialog's trigger,
+body and tab children are component ids. The
 rules JSON Schema cannot express (unique tab ids, rail tabs naming declared
 tabs) live on the model. Kept out of ``catalog_bounded.py`` so that module does
 not grow.
@@ -21,8 +22,11 @@ from clio_schemas.a2ui.v0_9_1.dialog_components import (
     MAX_DIALOG_STEPS,
     MAX_DIALOG_TABS,
     MAX_PICKER_CHIPS,
+    MAX_PICKER_COLUMNS,
+    MAX_PICKER_GROUPS,
     MAX_PICKER_ITEMS,
     MIN_DIALOG_STEPS,
+    PICKER_COLUMN_ID_PATTERN,
     PICKER_VARIANTS,
 )
 
@@ -177,16 +181,51 @@ _PICKER_ITEM_DEF: dict[str, Any] = {
             **_TEXT,
             "description": "Items with the same group sit under one heading, in order.",
         },
+        "cells": {
+            "type": "object",
+            "maxProperties": MAX_PICKER_COLUMNS,
+            "propertyNames": {"pattern": PICKER_COLUMN_ID_PATTERN},
+            "additionalProperties": _TEXT,
+            "description": "The table variant's cells, keyed by column id.",
+        },
     },
     "required": ["value", "title"],
+    "additionalProperties": False,
+}
+
+_PICKER_COLUMN_DEF: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "id": {"type": "string", "pattern": PICKER_COLUMN_ID_PATTERN},
+        "title": _NAME,
+        "filter": {
+            "type": "boolean",
+            "description": "Offer a filter by this column's values.",
+        },
+    },
+    "required": ["id", "title"],
+    "additionalProperties": False,
+}
+
+_PICKER_GROUP_DEF: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "title": {**_NAME, "description": "The group items name in their group."},
+        "note": {**_TEXT, "description": "A line under the heading."},
+        "collapsed": {
+            "type": "boolean",
+            "description": "Starts closed; a search or filter that matches inside opens it.",
+        },
+    },
+    "required": ["title"],
     "additionalProperties": False,
 }
 
 _PICKER_SCHEMA: dict[str, Any] = {
     "type": "object",
     "description": (
-        "A searchable list, or a compact select, of items with a title, subtitle and chips. "
-        "A pick writes the value binding and fires onPick."
+        "A searchable list, a compact select, or a sortable table of items with a title, "
+        "subtitle and chips. A pick writes the value binding and fires onPick."
     ),
     "allOf": [
         *_COMMON,
@@ -221,8 +260,26 @@ _PICKER_SCHEMA: dict[str, Any] = {
                     **_ACTION,
                     "description": "Fired on a pick, with {value} merged into its context.",
                 },
+                "columns": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": MAX_PICKER_COLUMNS,
+                    "items": {"$ref": "#/$defs/PickerColumn"},
+                    "description": "The table variant's columns, after the title column.",
+                },
+                "groups": {
+                    "type": "array",
+                    "maxItems": MAX_PICKER_GROUPS,
+                    "items": {"$ref": "#/$defs/PickerGroup"},
+                    "description": "Group headings in order, with a note and a start state.",
+                },
             },
             "required": ["component", "label", "items", "value"],
+        },
+        {
+            "if": {"properties": {"variant": {"const": "table"}}, "required": ["variant"]},
+            "then": {"required": ["columns"]},
+            "else": {"not": {"required": ["columns"]}},
         },
     ],
     "unevaluatedProperties": False,
@@ -234,4 +291,6 @@ def dialog_components() -> tuple[dict[str, Any], dict[str, Any]]:
     return {"clio.dialog.v1": _DIALOG_SCHEMA, "clio.picker.v1": _PICKER_SCHEMA}, {
         "DialogTab": _TAB_DEF,
         "PickerItem": _PICKER_ITEM_DEF,
+        "PickerColumn": _PICKER_COLUMN_DEF,
+        "PickerGroup": _PICKER_GROUP_DEF,
     }

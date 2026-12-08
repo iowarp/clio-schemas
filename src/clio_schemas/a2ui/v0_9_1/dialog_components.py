@@ -5,7 +5,10 @@ with a title, optional tabs or one body, a step rail, a status line and a
 footer of Test, Cancel and confirm. Its ``open`` and ``activeTab`` are
 data-model bindings the client writes. ``clio.picker.v1`` is a searchable list,
 or a compact select, of items with a title, subtitle and chips; a pick writes
-the ``value`` binding and fires ``onPick``. Both carry no domain vocabulary.
+the ``value`` binding and fires ``onPick``. Its ``table`` variant draws the items
+as rows under named ``columns`` (each item's ``cells``), sortable, with a filter
+per column that asks for one, and ``groups`` that can start collapsed. Both
+carry no domain vocabulary.
 """
 
 from __future__ import annotations
@@ -27,10 +30,13 @@ MIN_DIALOG_STEPS = 2
 MAX_DIALOG_STEPS = 6
 MAX_PICKER_ITEMS = 200
 MAX_PICKER_CHIPS = 8
+MAX_PICKER_COLUMNS = 8
+MAX_PICKER_GROUPS = 8
+PICKER_COLUMN_ID_PATTERN = r"^[A-Za-z0-9_-]{1,32}$"
 DialogStatusTone = Literal["neutral", "positive", "warning", "negative", "busy"]
 DialogConfirmTone = Literal["default", "destructive"]
 DialogWidth = Literal["narrow", "default", "wide"]
-PickerVariant = Literal["list", "select"]
+PickerVariant = Literal["list", "select", "table"]
 DIALOG_STATUS_TONES: tuple[str, ...] = get_args(DialogStatusTone)
 DIALOG_CONFIRM_TONES: tuple[str, ...] = get_args(DialogConfirmTone)
 DIALOG_WIDTHS: tuple[str, ...] = get_args(DialogWidth)
@@ -122,8 +128,11 @@ class DialogComponent(_ComponentBase):
         return self
 
 
+_ColumnId = Annotated[str, StringConstraints(pattern=PICKER_COLUMN_ID_PATTERN)]
+
+
 class PickerItem(_ClosedModel):
-    """One item: what a pick writes, its title, subtitle, chips, meta and group."""
+    """One item: what a pick writes, its title, subtitle, chips, meta, group and cells."""
 
     value: _Name
     title: _Name
@@ -131,6 +140,23 @@ class PickerItem(_ClosedModel):
     chips: list[_Name] | None = Field(default=None, max_length=MAX_PICKER_CHIPS)
     meta: str | None = None
     group: str | None = None
+    cells: dict[_ColumnId, str] | None = Field(default=None, max_length=MAX_PICKER_COLUMNS)
+
+
+class PickerColumn(_ClosedModel):
+    """One table column: the cell key it shows, its heading, and whether it has a filter."""
+
+    id: _ColumnId
+    title: _Name
+    filter: bool | None = None
+
+
+class PickerGroup(_ClosedModel):
+    """A heading items name with ``group``: its order, a note, and whether it starts closed."""
+
+    title: _Name
+    note: str | None = None
+    collapsed: bool | None = None
 
 
 class PickerComponent(_ComponentBase):
@@ -147,6 +173,26 @@ class PickerComponent(_ComponentBase):
     variant: PickerVariant | None = None
     empty: str | None = None
     onPick: Action | None = None
+    columns: list[PickerColumn] | None = Field(
+        default=None, min_length=1, max_length=MAX_PICKER_COLUMNS
+    )
+    groups: list[PickerGroup] | None = Field(default=None, max_length=MAX_PICKER_GROUPS)
+
+    @model_validator(mode="after")
+    def _table_columns(self) -> PickerComponent:
+        if (self.variant == "table") != (self.columns is not None):
+            raise ValueError("columns go with the table variant, and the table needs them")
+        ids = [column.id for column in self.columns or []]
+        if len(set(ids)) != len(ids):
+            raise ValueError("column ids must be unique")
+        for item in self.items:
+            unknown = sorted(set(item.cells or {}) - set(ids))
+            if unknown:
+                raise ValueError(f"item {item.value!r}: cells {unknown} are not column ids")
+        titles = [group.title for group in self.groups or []]
+        if len(set(titles)) != len(titles):
+            raise ValueError("group titles must be unique")
+        return self
 
 
 DIALOG_COMPONENT_MODELS = (DialogComponent, PickerComponent)

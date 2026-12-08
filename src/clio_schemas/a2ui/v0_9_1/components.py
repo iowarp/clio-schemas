@@ -71,7 +71,7 @@ SYNC_GROUP_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
 #: ``openView``'s target: a study view's entry id or a dashboard's artifact URI.
 OPEN_VIEW_PATTERN = r"^(e_[0-9a-f]{12}|artifact://artifact_[A-Za-z0-9_-]+)$"
 CLIO_FUNCTION_NAMES: frozenset[str] = frozenset(
-    {"openArtifact", "selectData", "focusWorkflow", "openView"}
+    {"openArtifact", "selectData", "focusWorkflow", "openView", "includes"}
 )
 
 
@@ -562,6 +562,15 @@ TextFieldComponent = _component_model(
         "variant": Literal["longText", "number", "shortText", "obscured"],
         "validationRegexp": str,
         "checks": Checks,
+        "enabled": Annotated[
+            DynamicBoolean,
+            Field(
+                description=(
+                    "Whether the field can be edited; shaded when false. Bind it, or "
+                    "compute it, to switch a field on with another choice."
+                )
+            ),
+        ],
     },
 )
 ChoicePickerComponent = _component_model(

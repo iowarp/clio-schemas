@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from clio_schemas.a2ui.catalog_bounded import hand_authored_components
-from clio_schemas.a2ui.catalog_render import render_factory_components
+from clio_schemas.a2ui.catalog_render import COMMON_TYPES_ID, render_factory_components
 from clio_schemas.a2ui.instructions import BASIC_INSTRUCTIONS_MD, WORKSPACE_INSTRUCTIONS_MD
 from clio_schemas.a2ui.sidecar import CatalogSidecar
 from clio_schemas.a2ui.v0_9_1.catalog_file import CatalogFile
@@ -33,7 +33,7 @@ BASIC_RELDIR = f"{A2UI_CATALOGS_ROOT}/basic"
 
 
 def _render_workspace_functions() -> dict[str, Any]:
-    """The three former client-local actions, as catalog function-call schemas."""
+    """CLIO's catalog functions: four client actions and the ``includes`` check."""
 
     def call_schema(
         name: str, args_properties: dict[str, Any], required: list[str], description: str
@@ -148,6 +148,37 @@ def _render_workspace_functions() -> dict[str, Any]:
             ["view"],
             "Opens a study view or a dashboard, optionally with a selection applied.",
         ),
+        "includes": {
+            "type": "object",
+            "description": (
+                "True when value equals item, or when value is a list that contains item: "
+                "for example whether a choice is picked."
+            ),
+            "properties": {
+                "call": {"const": "includes"},
+                "args": {
+                    "type": "object",
+                    "properties": {
+                        "value": {
+                            "anyOf": [
+                                {"$ref": f"{COMMON_TYPES_ID}#/$defs/DynamicString"},
+                                {"$ref": f"{COMMON_TYPES_ID}#/$defs/DynamicStringList"},
+                            ],
+                            "description": "A string or a list of strings, usually bound.",
+                        },
+                        "item": {
+                            "$ref": f"{COMMON_TYPES_ID}#/$defs/DynamicString",
+                            "description": "The string to look for.",
+                        },
+                    },
+                    "required": ["value", "item"],
+                    "unevaluatedProperties": False,
+                },
+                "returnType": {"const": "boolean"},
+            },
+            "required": ["call", "args"],
+            "unevaluatedProperties": False,
+        },
     }
 
 
