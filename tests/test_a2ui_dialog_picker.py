@@ -25,6 +25,8 @@ from clio_schemas.a2ui.v0_9_1.choice_components import ChoiceTableComponent
 from clio_schemas.a2ui.v0_9_1.dialog_components import (
     MAX_DIALOG_TABS,
     MAX_PICKER_CHIPS,
+    MAX_PICKER_COLUMNS,
+    MAX_PICKER_GROUPS,
     MAX_PICKER_ITEMS,
     DialogComponent,
     PickerComponent,
@@ -141,6 +143,42 @@ SAVED = _picker(
     onPick=ACT,
 )
 SELECT = _picker(label="Protocol", variant="select", hint="SSH or Globus", onPick=ACT)
+COLUMNS = [
+    {"id": "user", "title": "User"},
+    {"id": "address", "title": "Address"},
+    {"id": "protocol", "title": "Protocol", "filter": True},
+    {"id": "status", "title": "Status", "filter": True},
+]
+SAVED_TABLE = _picker(
+    label="Computer",
+    value={"path": "/add/saved"},
+    search="Search computers",
+    variant="table",
+    columns=COLUMNS,
+    groups=[
+        {"title": "Made in CLIO"},
+        {
+            "title": "From ~/.ssh/config",
+            "note": "Change these in ~/.ssh/config.",
+            "collapsed": True,
+        },
+    ],
+    items=[
+        {
+            "value": "clio:a",
+            "title": "a",
+            "group": "Made in CLIO",
+            "cells": {"user": "me", "address": "a.example.org:2222", "protocol": "SSH"},
+        },
+        {
+            "value": "ssh:b",
+            "title": "b",
+            "group": "From ~/.ssh/config",
+            "cells": {"address": "b via gw", "status": "Tested"},
+        },
+    ],
+    onPick=ACT,
+)
 
 DIALOG_CASES = [
     pytest.param(_dialog(), True, id="minimal"),
@@ -199,6 +237,36 @@ PICKER_CASES = [
     pytest.param(_picker(limit=0), False, id="zero-limit"),
     pytest.param(_picker(variant="grid"), False, id="unknown-variant"),
     pytest.param(_picker(onPick="pick"), False, id="string-action"),
+    pytest.param(SAVED_TABLE, True, id="relay-saved-table"),
+    pytest.param(_picker(variant="table"), False, id="table-without-columns"),
+    pytest.param(_picker(columns=COLUMNS), False, id="columns-without-table"),
+    pytest.param(_picker(variant="table", columns=[]), False, id="no-columns"),
+    pytest.param(
+        _picker(
+            variant="table",
+            columns=[{"id": f"c{i}", "title": "C"} for i in range(MAX_PICKER_COLUMNS + 1)],
+        ),
+        False,
+        id="too-many-columns",
+    ),
+    pytest.param(
+        _picker(variant="table", columns=[{"id": "a b", "title": "A"}]), False, id="bad-column-id"
+    ),
+    pytest.param(
+        _picker(
+            variant="table",
+            columns=COLUMNS,
+            items=[{"value": "x", "title": "X", "cells": {"user": 3}}],
+        ),
+        False,
+        id="numeric-cell",
+    ),
+    pytest.param(
+        _picker(groups=[{"title": f"g{i}"} for i in range(MAX_PICKER_GROUPS + 1)]),
+        False,
+        id="too-many-groups",
+    ),
+    pytest.param(_picker(groups=[{"note": "n"}]), False, id="group-without-title"),
 ]
 
 
@@ -234,6 +302,87 @@ def test_dialog_model_only_rules(payload: dict[str, Any], match: str) -> None:
     assert VALIDATORS["clio.dialog.v1"].is_valid(payload)
     with pytest.raises(ValidationError, match=match):
         DialogComponent.model_validate(payload)
+
+
+@pytest.mark.parametrize(
+    ("payload", "match"),
+    [
+        (
+            _picker(
+                variant="table",
+                columns=COLUMNS,
+                items=[{"value": "x", "title": "X", "cells": {"key": "k"}}],
+            ),
+            "key",
+        ),
+        (_picker(variant="table", columns=[COLUMNS[0], COLUMNS[0]]), "column ids"),
+        (_picker(groups=[{"title": "g"}, {"title": "g"}]), "group titles"),
+    ],
+)
+def test_picker_model_only_rules(payload: dict[str, Any], match: str) -> None:
+    assert VALIDATORS["clio.picker.v1"].is_valid(payload)
+    with pytest.raises(ValidationError, match=match):
+        PickerComponent.model_validate(payload)
+
+
+SPEND_PICKED = {"path": "/add/spend"}
+
+
+@pytest.mark.parametrize(
+    ("enabled", "valid"),
+    [
+        pytest.param(False, True, id="literal"),
+        pytest.param({"path": "/add/limitOn"}, True, id="bound"),
+        pytest.param(
+            {
+                "call": "includes",
+                "args": {"value": SPEND_PICKED, "item": "above"},
+                "returnType": "boolean",
+            },
+            True,
+            id="includes",
+        ),
+        pytest.param(
+            {
+                "call": "includes",
+                "args": {"value": ["a", "above"], "item": "above"},
+                "returnType": "boolean",
+            },
+            True,
+            id="includes-literal-list",
+        ),
+        pytest.param(
+            {"call": "includes", "args": {"value": SPEND_PICKED}, "returnType": "boolean"},
+            False,
+            id="includes-without-item",
+        ),
+        pytest.param(
+            {
+                "call": "contains",
+                "args": {"value": SPEND_PICKED, "item": "x"},
+                "returnType": "boolean",
+            },
+            False,
+            id="unknown-function",
+        ),
+        pytest.param("yes", False, id="string"),
+    ],
+)
+def test_text_field_enabled(enabled: Any, valid: bool) -> None:  # noqa: FBT001
+    field = {
+        "id": "limit",
+        "component": "TextField",
+        "label": "Limit",
+        "variant": "number",
+        "value": {"path": "/add/limit"},
+        "enabled": enabled,
+    }
+    message = {
+        "version": "v0.9.1",
+        "updateComponents": {"surfaceId": "relay-sites", "components": [field]},
+    }
+    validator = message_validator("server_to_client.json", catalog=CATALOG)
+    assert validator.is_valid(message) == valid
 
 
 PROTOCOL = {
@@ -347,7 +496,7 @@ def test_relay_compute_page_validates_as_one_message() -> None:
         {"id": "catalog", "component": "Column", "children": ["add-site"]},
         {**SITES, "id": "add-site"},
         {"id": "saved", "component": "Column", "children": ["add-saved-list"]},
-        {**SAVED, "id": "add-saved-list"},
+        {**SAVED_TABLE, "id": "add-saved-list"},
         {"id": "own", "component": "Column", "children": ["add-own-protocol"]},
         {**SELECT, "id": "add-own-protocol"},
         {**DEFAULTS, "id": "defaults-dialog"},
@@ -367,4 +516,5 @@ def test_registered_with_their_defs() -> None:
     assert DialogComponent in COMPONENT_MODELS
     assert PickerComponent in COMPONENT_MODELS
     assert {"clio.dialog.v1", "clio.picker.v1"} <= set(CATALOG["components"])
-    assert {"DialogTab", "PickerItem"} <= set(CATALOG["$defs"])
+    assert {"DialogTab", "PickerItem", "PickerColumn", "PickerGroup"} <= set(CATALOG["$defs"])
+    assert "includes" in CATALOG["functions"]

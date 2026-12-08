@@ -215,6 +215,14 @@ under one heading, and `variant: "select"` draws a compact dropdown instead. A
 pick writes the item's `value` to the `value` binding and fires `onPick` with
 `{value}` in its context:
 `{"id": "p1", "component": "clio.picker.v1", "label": "Site", "search": "Search sites", "value": {"path": "/add/site"}, "items": [{"value": "alpha", "title": "Alpha", "chips": ["SSH"]}], "onPick": {"event": {"name": "pick"}}}`.
+`variant: "table"` draws the items as rows under `columns` (`{id, title, filter}`),
+each item's `cells` keyed by column id; the person sorts by a heading, searches,
+and filters a column marked `filter`. `groups` (`{title, note, collapsed}`) orders
+the group headings; a collapsed group opens when a search or filter matches in it.
+
+**Enabling a field** — a `TextField`'s `enabled` is shaded while false. Compute it
+from another choice with `includes`, true when a value or list holds an item:
+`"enabled": {"call": "includes", "args": {"value": {"path": "/add/spend"}, "item": "above"}, "returnType": "boolean"}`.
 
 **Mermaid** — declarative diagram source rendered with Pele, with compatibility
 for existing Mermaid documents. Pele is the renderer; keep the component name

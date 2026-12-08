@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+## [0.9.1] - 2026-12-08
+
+Additive: every 0.9.0 surface still validates. A reader on 0.9.0 refuses a surface that
+uses these, so ship a writer only behind readers that pin 0.9.1.
+
+### Added
+
+- `clio.picker.v1` `variant: "table"`: the items as rows under `columns` (`{id, title,
+  filter}`, up to 8), each item's `cells` keyed by column id, sortable by heading, with
+  a filter per column that asks for one. `columns` go with the table variant only.
+- `clio.picker.v1` `groups` (`{title, note, collapsed}`, up to 8): group heading order,
+  a note under a heading, and a group that starts closed until a search or filter
+  matches in it.
+- `TextField` `enabled` (a `DynamicBoolean`): shaded and not editable while false.
+- `includes` function: true when `value` equals `item`, or is a list holding it, so a
+  field can switch on with another choice.
+
 ## [0.9.0] - 2026-12-08
 
 New workspace components (choice table, dialog, picker), a literal mesh camera, and a
