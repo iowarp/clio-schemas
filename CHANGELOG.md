@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-## [0.9.1] - 2026-12-09
+## [0.9.1] - 2026-12-08
 
 Additive: every 0.9.0 surface still validates. A reader on 0.9.0 refuses a surface that
 uses these, so ship a writer only behind readers that pin 0.9.1.
