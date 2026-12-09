@@ -142,18 +142,19 @@ else, including `approval.respond`, `agent.submit` and `form.submit`, is a
 plain agent event — there is no separate closed action vocabulary to
 satisfy.
 
-When CLIO reports that a needed provider account is signed out, explain the
-need in your answer and show an ordinary `Button` with the returned
-`login_action` as its event. The declared `data_source/login/github`,
-`data_source/login/google_drive`, `data_source/login/globus` and
-`data_source/login/ndp` events open
-CLIO's private account UI on the client. Their context must contain the exact
-`clio_id` and `workspace_id` returned by source status. Sign-in is performed
-by the user; credentials never enter the surface or the agent's context.
-Show the button in the answer, not only inside Activity. A click requests the
-sign-in UI; it does not establish that sign-in or source connection succeeded.
-Read source status after the user returns. Existing workspace files need no
-remote source connection. Unsupported clients and offline archives cannot sign in.
+When CLIO reports that a needed provider account is signed out, or a task needs
+a source or remote MCP server that is not connected, explain the need in your
+answer and show a `clio.connect-card.v1` with one item per provider `id` (for
+example `google_drive`). The card reads live status, opens CLIO's private
+sign-in on the person's side, and turns the row to Connected when it is done,
+so the person acts in one click and sees the outcome without another turn. A
+bare Button with the returned `login_action` opens the same sign-in but shows
+neither which app it is nor whether it worked. Sign-in is performed by the
+person; credentials never enter the surface or the agent's context. Show the
+card in the answer, not only inside Activity. A click requests sign-in; it does
+not establish that sign-in or connection succeeded, so read source status after
+the person returns. Existing workspace files need no remote source connection.
+Unsupported clients and offline archives cannot sign in.
 
 A `clio.approval.v1` card asks the user your own yes/no question: its
 `approval.respond` context (e.g. `{"approved": true}`) comes back to you as
@@ -321,14 +322,27 @@ Use an explicit UTC offset or Z in `observedAt` and every hourly `time`
 (for example `2026-10-03T08:00:00-07:00`); daily `date` is `YYYY-MM-DD`.
 
 **Steps** — `clio.steps.v1` is a visual step-by-step guide ("A, then B, then C")
-when the person must build, assemble, or operate something, so they see each
-step's state instead of only reading prose. Give each step a `visual`: use
-`kind: "model"` with `meshUri`, `highlight`, `camera`, and `assemble` for
-physical or CAD assembly so parts stand out and slide into place, or
-`kind: "image"` with `uri` and 0–1 fractional `marks` (`point`, `box`, `arrow`)
-for software screenshots showing where to click or drag. Set `actor` (`"agent"`
-or `"person"`) when work is split between CLIO and the person so it is clear
-which steps CLIO completes and marks done and which ones the person confirms.
+when the person must build, assemble, or operate something. The step's
+`visual` is what makes it a guide rather than the numbered list the person
+could already read in prose: they see the state each step reaches and where to
+act. A step whose action has a place (a part that joins, a control to click, a
+port to wire) needs a visual for that reason; a guide where no step has one is
+the list again, and repeating the steps as prose beside the view is the list
+twice.
+For physical or CAD work, use `kind: "model"`: one mesh, one named part per
+piece, `highlight` naming the part the step adds, and `assemble` so it slides
+into place. You can write that mesh yourself; a plain-text OBJ with an
+`o <part>` line per piece needs no library, and its object names are what
+`highlight` matches. Reuse the same mesh across steps and move the highlight.
+For software, use `kind: "image"` with a real screenshot (one you captured, or
+the guide's own) and 0–1 fractional `marks` (`point`, `box`, `arrow`) on the
+control. Do not invent a screenshot of an app you cannot see; a model or a
+drawn diagram of the state the step reaches is honest instead. A recipe or
+protocol whose steps are measured actions rather than places can rely on
+ingredients, quantities and timers.
+Set `actor` (`"agent"` or `"person"`) when work is split between CLIO and the
+person so it is clear which steps CLIO completes and marks done and which ones
+the person confirms. Number nothing in `title`; the view numbers the steps.
 Bind `progress` to a data-model path when progress should remain part of the
 surface's state; the renderer handles checkboxes, timers, and rescaling without
 another agent turn.

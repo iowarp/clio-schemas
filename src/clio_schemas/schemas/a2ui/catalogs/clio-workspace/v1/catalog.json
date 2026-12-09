@@ -904,7 +904,7 @@
           "type": "string"
         },
         "visual": {
-          "description": "Optional visual for this step: a 3D model state (kind='model') or a marked screenshot/image (kind='image').",
+          "description": "What the person sees for this step: a 3D model state with the part it adds highlighted (kind='model') or a screenshot marked where to act (kind='image'). Without one the step reads as plain prose.",
           "oneOf": [
             {
               "$ref": "#/$defs/GuideStepModelVisual"
