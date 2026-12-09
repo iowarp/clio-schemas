@@ -866,6 +866,14 @@
     "GuideStep": {
       "additionalProperties": false,
       "properties": {
+        "actor": {
+          "description": "Who performs this step: 'agent' for steps CLIO does and marks done, 'person' for steps the person performs and confirms.",
+          "enum": [
+            "person",
+            "agent"
+          ],
+          "type": "string"
+        },
         "detail": {
           "description": "Instruction that stays true at any scale. State fixed per-unit amounts here when needed; do not repeat the starting total or count.",
           "type": "string"
@@ -895,6 +903,17 @@
           "minLength": 1,
           "type": "string"
         },
+        "visual": {
+          "description": "Optional visual for this step: a 3D model state (kind='model') or a marked screenshot/image (kind='image').",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/GuideStepModelVisual"
+            },
+            {
+              "$ref": "#/$defs/GuideStepImageVisual"
+            }
+          ]
+        },
         "warning": {
           "type": "string"
         }
@@ -902,6 +921,173 @@
       "required": [
         "id",
         "title"
+      ],
+      "type": "object"
+    },
+    "GuideStepImageMark": {
+      "additionalProperties": false,
+      "properties": {
+        "h": {
+          "description": "Box height as a 0..1 fraction of image height.",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "label": {
+          "description": "Optional short callout label for the mark.",
+          "maxLength": 120,
+          "minLength": 1,
+          "type": "string"
+        },
+        "shape": {
+          "description": "Mark shape: 'point' to click, 'box' to highlight a region, 'arrow' to drag.",
+          "enum": [
+            "point",
+            "box",
+            "arrow"
+          ],
+          "type": "string"
+        },
+        "toX": {
+          "description": "Arrow end horizontal position (0..1 fraction).",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "toY": {
+          "description": "Arrow end vertical position (0..1 fraction).",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "w": {
+          "description": "Box width as a 0..1 fraction of image width.",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "x": {
+          "description": "Horizontal position as a 0..1 fraction of width.",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "y": {
+          "description": "Vertical position as a 0..1 fraction of height.",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "shape",
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "GuideStepImageVisual": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "image"
+          ],
+          "type": "string"
+        },
+        "marks": {
+          "description": "Optional 0..1 fractional marks showing where to click, look, or drag.",
+          "items": {
+            "$ref": "#/$defs/GuideStepImageMark"
+          },
+          "maxItems": 32,
+          "type": "array"
+        },
+        "uri": {
+          "description": "Artifact or workspace file URI for the step image.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "uri"
+      ],
+      "type": "object"
+    },
+    "GuideStepModelVisual": {
+      "additionalProperties": false,
+      "properties": {
+        "assemble": {
+          "description": "When true, highlighted parts slide into place from an exploded offset.",
+          "type": "boolean"
+        },
+        "camera": {
+          "$ref": "#/$defs/MeshCamera",
+          "description": "Camera viewpoint ({position, target, up?, fov?, zoom?}) for this step."
+        },
+        "format": {
+          "description": "Mesh format when not recognized from the file bytes.",
+          "enum": [
+            "glb",
+            "gltf",
+            "obj",
+            "stl",
+            "ply",
+            "fbx",
+            "3mf",
+            "vtk",
+            "vtp",
+            "drc"
+          ],
+          "type": "string"
+        },
+        "highlight": {
+          "description": "Node or part names added or changed in this step.",
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 128,
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "model"
+          ],
+          "type": "string"
+        },
+        "meshUri": {
+          "description": "Registered mesh artifact URI for the model as it stands after this step.",
+          "oneOf": [
+            {
+              "pattern": "^artifact://artifact_[A-Za-z0-9_-]+$",
+              "type": "string"
+            },
+            {
+              "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DataBinding"
+            },
+            {
+              "allOf": [
+                {
+                  "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/FunctionCall"
+                },
+                {
+                  "properties": {
+                    "returnType": {
+                      "const": "string"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "meshUri"
       ],
       "type": "object"
     },
@@ -6016,7 +6202,7 @@
           "type": "object"
         }
       ],
-      "description": "An interactive protocol or recipe with checkable actions, timers, and separately scaled ingredients.",
+      "description": "An interactive visual step-by-step guide (3D assembly models or marked screenshots) with checkable steps, person/agent ownership, timers, and optional scaled ingredients.",
       "type": "object",
       "unevaluatedProperties": false
     },

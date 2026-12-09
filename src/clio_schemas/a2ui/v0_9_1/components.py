@@ -315,47 +315,6 @@ class _WeatherDay(_ClosedModel):
     precipitationChance: float | None = Field(default=None, ge=0, le=100)
 
 
-class _GuideStep(_ClosedModel):
-    """A step in a rescalable procedure."""
-
-    id: Annotated[str, Field(min_length=1)]
-    title: Annotated[str, Field(min_length=1)]
-    detail: str | None = Field(
-        default=None,
-        description=(
-            "Instruction that stays true at any scale. State fixed per-unit amounts here "
-            "when needed; do not repeat the starting total or count."
-        ),
-    )
-    durationSeconds: int | None = Field(default=None, ge=1)
-    quantity: float | None = Field(
-        default=None,
-        ge=0,
-        description="Amount for the guide's baseAmount; the viewer rescales it with the control.",
-    )
-    quantityUnit: str | None = Field(
-        default=None,
-        description="Unit beside the scaled amount at quantity 1; use a singular countable label.",
-    )
-    quantityUnitPlural: str | None = Field(
-        default=None,
-        description=(
-            "Optional label at other quantities, such as eggs or tubes; omit for invariant units."
-        ),
-    )
-    warning: str | None = None
-
-
-class _GuideIngredient(_ClosedModel):
-    """A scalable recipe ingredient, separate from completed actions."""
-
-    name: Annotated[str, Field(min_length=1)]
-    quantity: float = Field(ge=0, description="Amount for baseAmount servings.")
-    unit: str | None = None
-    unitPlural: str | None = None
-    note: str | None = None
-
-
 class _ConnectCardItem(_ClosedModel):
     """One storage source or remote MCP connector row in a Connect card."""
 
@@ -743,6 +702,8 @@ class MeshCamera(_ClosedModel):
 MeshCameraValue = MeshCamera | _DataBinding
 
 
+MeshFormat = Literal["glb", "gltf", "obj", "stl", "ply", "fbx", "3mf", "vtk", "vtp", "drc"]
+
 MeshViewportComponent = _component_model(
     "MeshViewportComponent",
     "clio.mesh-viewport.v1",
@@ -752,7 +713,7 @@ MeshViewportComponent = _component_model(
     ),
     required={"meshUri": DynamicArtifactUri},
     optional={
-        "format": Literal["glb", "gltf", "obj", "stl", "ply", "fbx", "3mf", "vtk", "vtp", "drc"],
+        "format": MeshFormat,
         "materialUri": DynamicArtifactUri,
         "title": DynamicString,
         "field": DynamicString,
@@ -927,11 +888,139 @@ WeatherComponent = _component_model(
     },
 )
 
+
+class _GuideStepModelVisual(_ClosedModel):
+    """A 3D model view showing how parts connect or stand after one step."""
+
+    kind: Literal["model"]
+    meshUri: DynamicArtifactUri = Field(
+        description="Registered mesh artifact URI for the model as it stands after this step."
+    )
+    format: MeshFormat | None = Field(
+        default=None,
+        description="Mesh format when not recognized from the file bytes.",
+    )
+    highlight: list[Annotated[str, Field(min_length=1, max_length=128)]] | None = Field(
+        default=None,
+        max_length=128,
+        description="Node or part names added or changed in this step.",
+    )
+    camera: MeshCamera | None = Field(
+        default=None,
+        description="Camera viewpoint ({position, target, up?, fov?, zoom?}) for this step.",
+    )
+    assemble: bool | None = Field(
+        default=None,
+        description="When true, highlighted parts slide into place from an exploded offset.",
+    )
+
+
+class _GuideStepImageMark(_ClosedModel):
+    """One callout mark over a step image, in 0..1 image-fraction coordinates."""
+
+    shape: Literal["point", "box", "arrow"] = Field(
+        description="Mark shape: 'point' to click, 'box' to highlight a region, 'arrow' to drag."
+    )
+    x: float = Field(ge=0, le=1, description="Horizontal position as a 0..1 fraction of width.")
+    y: float = Field(ge=0, le=1, description="Vertical position as a 0..1 fraction of height.")
+    w: float | None = Field(
+        default=None, ge=0, le=1, description="Box width as a 0..1 fraction of image width."
+    )
+    h: float | None = Field(
+        default=None, ge=0, le=1, description="Box height as a 0..1 fraction of image height."
+    )
+    toX: float | None = Field(
+        default=None, ge=0, le=1, description="Arrow end horizontal position (0..1 fraction)."
+    )
+    toY: float | None = Field(
+        default=None, ge=0, le=1, description="Arrow end vertical position (0..1 fraction)."
+    )
+    label: str | None = Field(
+        default=None,
+        min_length=1,
+        max_length=120,
+        description="Optional short callout label for the mark.",
+    )
+
+
+class _GuideStepImageVisual(_ClosedModel):
+    """A screenshot or image showing what to see or interact with in one step."""
+
+    kind: Literal["image"]
+    uri: Annotated[
+        str,
+        Field(
+            min_length=1,
+            description="Artifact or workspace file URI for the step image.",
+        ),
+    ]
+    marks: list[_GuideStepImageMark] | None = Field(
+        default=None,
+        max_length=32,
+        description="Optional 0..1 fractional marks showing where to click, look, or drag.",
+    )
+
+
+class _GuideStep(_ClosedModel):
+    """A step in a visual step-by-step guide or rescalable procedure."""
+
+    id: Annotated[str, Field(min_length=1)]
+    title: Annotated[str, Field(min_length=1)]
+    detail: str | None = Field(
+        default=None,
+        description=(
+            "Instruction that stays true at any scale. State fixed per-unit amounts here "
+            "when needed; do not repeat the starting total or count."
+        ),
+    )
+    visual: _GuideStepModelVisual | _GuideStepImageVisual | None = Field(
+        default=None,
+        description=(
+            "Optional visual for this step: a 3D model state (kind='model') or a "
+            "marked screenshot/image (kind='image')."
+        ),
+    )
+    actor: Literal["person", "agent"] | None = Field(
+        default=None,
+        description=(
+            "Who performs this step: 'agent' for steps CLIO does and marks done, "
+            "'person' for steps the person performs and confirms."
+        ),
+    )
+    durationSeconds: int | None = Field(default=None, ge=1)
+    quantity: float | None = Field(
+        default=None,
+        ge=0,
+        description="Amount for the guide's baseAmount; the viewer rescales it with the control.",
+    )
+    quantityUnit: str | None = Field(
+        default=None,
+        description="Unit beside the scaled amount at quantity 1; use a singular countable label.",
+    )
+    quantityUnitPlural: str | None = Field(
+        default=None,
+        description=(
+            "Optional label at other quantities, such as eggs or tubes; omit for invariant units."
+        ),
+    )
+    warning: str | None = None
+
+
+class _GuideIngredient(_ClosedModel):
+    """A scalable recipe ingredient, separate from completed actions."""
+
+    name: Annotated[str, Field(min_length=1)]
+    quantity: float = Field(ge=0, description="Amount for baseAmount servings.")
+    unit: str | None = None
+    unitPlural: str | None = None
+    note: str | None = None
+
+
 StepsComponent = _component_model(
     "StepsComponent",
     "clio.steps.v1",
-    "An interactive protocol or recipe with checkable actions, timers, "
-    "and separately scaled ingredients.",
+    "An interactive visual step-by-step guide (3D assembly models or marked screenshots) "
+    "with checkable steps, person/agent ownership, timers, and optional scaled ingredients.",
     required={
         "title": Annotated[str, Field(min_length=1)],
         "steps": Annotated[list[_GuideStep], Field(min_length=1, max_length=100)],

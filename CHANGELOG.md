@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## [0.9.3] - 2026-12-09
+
+Additive: every 0.9.2 surface still validates. A reader on 0.9.2 refuses a surface that
+uses these, so ship a writer only behind readers that pin 0.9.3.
+
+### Added
+
+- `clio.steps.v1` `GuideStep`: optional `visual` (either `GuideStepModelVisual` with
+  `kind: "model"`, `meshUri`, optional `format`, `highlight`, `camera`, `assemble`, or
+  `GuideStepImageVisual` with `kind: "image"`, `uri`, optional `marks` of `point`/`box`/
+  `arrow` in 0..1 coordinates) and optional `actor` (`"person" | "agent"`), turning
+  `clio.steps.v1` into a visual step-by-step guide alongside existing optional scaling
+  and ingredients.
+
 ## [0.9.2] - 2026-12-09
 
 Additive: every 0.9.1 surface still validates. A reader on 0.9.1 refuses a surface that

@@ -354,11 +354,18 @@ short answer to the person's actual decision.
 Use an explicit UTC offset or Z in `observedAt` and every hourly `time`
 (for example `2026-10-03T08:00:00-07:00`); daily `date` is `YYYY-MM-DD`.
 
-**Steps** — `clio.steps.v1` presents a protocol, setup guide, or recipe when
-the person will work through several actions. Supply numbered steps, optional
-warnings, durations, and scalable quantities. Bind `progress` to a data-model
-path when progress should remain part of the surface's state; the renderer
-handles checkboxes, timers, and rescaling without another agent turn.
+**Steps** — `clio.steps.v1` is a visual step-by-step guide ("A, then B, then C")
+when the person must build, assemble, or operate something, so they see each
+step's state instead of only reading prose. Give each step a `visual`: use
+`kind: "model"` with `meshUri`, `highlight`, `camera`, and `assemble` for
+physical or CAD assembly so parts stand out and slide into place, or
+`kind: "image"` with `uri` and 0–1 fractional `marks` (`point`, `box`, `arrow`)
+for software screenshots showing where to click or drag. Set `actor` (`"agent"`
+or `"person"`) when work is split between CLIO and the person so it is clear
+which steps CLIO completes and marks done and which ones the person confirms.
+Bind `progress` to a data-model path when progress should remain part of the
+surface's state; the renderer handles checkboxes, timers, and rescaling without
+another agent turn.
 For a recipe, put measured materials in `ingredients` and cooking actions in
 `steps`. Ingredients scale with servings but do not count toward completed
 steps. Keep the title independent of the starting servings, since that value
