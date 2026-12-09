@@ -19,6 +19,8 @@ through ``COMPONENT_SPECS`` at all — see ``catalog_bounded.py``.
 
 from __future__ import annotations
 
+import functools
+import operator
 import types
 import typing
 from typing import Annotated, Any, Literal
@@ -103,9 +105,13 @@ def _strip_optional(annotation: Any) -> Any:
     """
 
     if typing.get_origin(annotation) in _UNION_ORIGINS:
-        args = [arg for arg in typing.get_args(annotation) if arg is not type(None)]
-        if len(args) == 1:
-            return args[0]
+        raw_args = typing.get_args(annotation)
+        if type(None) in raw_args:
+            args = [arg for arg in raw_args if arg is not type(None)]
+            if len(args) == 1:
+                return args[0]
+            if len(args) > 1:
+                return functools.reduce(operator.or_, args)
     return annotation
 
 
@@ -194,19 +200,22 @@ def _string_constraints(field_info: FieldInfo) -> dict[str, str | int]:
     return constraints
 
 
-def _render_nested_model(fields: dict[str, FieldInfo]) -> dict[str, Any]:
-    """Render one small CLIO-local nested shape (option/tab/column/action)."""
+def _render_nested_model(
+    fields: dict[str, FieldInfo],
+    local_defs: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Render one small CLIO-local nested shape (option/tab/column/action/visual)."""
 
     properties: dict[str, Any] = {}
     required: list[str] = []
-    scratch_defs: dict[str, Any] = {}
+    defs = local_defs if local_defs is not None else {}
     for name, field_info in fields.items():
         field_type = _strip_optional(field_info.annotation)
         # pydantic moves a field's own ``Annotated`` metadata off ``annotation``, so a
         # ``child: ComponentId`` field arrives as bare ``str``; restore the marker.
         if field_type is str and _COMPONENT_ID_MARKER in field_info.metadata:
             field_type = ComponentId
-        rendered = render_type(field_type, name, scratch_defs)
+        rendered = render_type(field_type, name, defs)
         if rendered is None:
             continue
         if typing.get_origin(field_type) is list:
@@ -224,8 +233,6 @@ def _render_nested_model(fields: dict[str, FieldInfo]) -> dict[str, Any]:
         properties[name] = rendered
         if field_info.is_required():
             required.append(name)
-    if scratch_defs:
-        raise NotImplementedError("nested CLIO shapes do not currently need further $defs")
     schema: dict[str, Any] = {
         "type": "object",
         "properties": properties,
@@ -315,6 +322,22 @@ def render_type(t: Any, field_name: str, local_defs: dict[str, Any]) -> dict[str
                     render_type(range_options[0], field_name, local_defs),
                 ]
             }
+        if options and all(
+            isinstance(option, type) and issubclass(option, _ClosedModel) for option in options
+        ):
+            refs: list[dict[str, str]] = []
+            for option in options:
+                def_name = option.__name__.lstrip("_")
+                local_defs.setdefault(
+                    def_name, _render_nested_model(option.model_fields, local_defs)
+                )
+                refs.append({"$ref": f"#/$defs/{def_name}"})
+            return {"oneOf": refs}
+
+    if isinstance(t, type) and issubclass(t, _ClosedModel):
+        def_name = t.__name__.lstrip("_")
+        local_defs.setdefault(def_name, _render_nested_model(t.model_fields, local_defs))
+        return {"$ref": f"#/$defs/{def_name}"}
 
     if origin is Annotated:
         inner, meta = typing.get_args(t)
@@ -358,9 +381,12 @@ def render_type(t: Any, field_name: str, local_defs: dict[str, Any]) -> dict[str
             return {"type": "array", "items": {"$ref": "#/$defs/CardAction"}}
         if isinstance(item_type, type) and issubclass(item_type, _ClosedModel):
             local_defs.setdefault(
-                item_type.__name__.lstrip("_"), _render_nested_model(item_type.model_fields)
+                item_type.__name__.lstrip("_"),
+                _render_nested_model(item_type.model_fields, local_defs),
             )
             return {"type": "array", "items": {"$ref": f"#/$defs/{item_type.__name__.lstrip('_')}"}}
+        if typing.get_origin(item_type) is Annotated:
+            return {"type": "array", "items": render_type(item_type, field_name, local_defs)}
         if item_type == dict[str, JsonValue]:
             return {"type": "array", "items": {"type": "object"}}
         if item_type is str:
