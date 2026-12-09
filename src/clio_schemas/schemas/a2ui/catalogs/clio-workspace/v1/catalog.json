@@ -296,6 +296,41 @@
       ],
       "type": "object"
     },
+    "ConnectCardItem": {
+      "additionalProperties": false,
+      "properties": {
+        "connected": {
+          "description": "Fallback connected state when live status is unavailable.",
+          "type": "boolean"
+        },
+        "description": {
+          "description": "Short one-line description shown when not yet connected.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Storage provider ID (e.g. \"google_drive\", \"github\") or remote MCP connector ID.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "description": "Whether this item is a storage source or a remote MCP server.",
+          "enum": [
+            "source",
+            "mcp"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "description": "Human-readable app or connector name.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
     "DataQuery": {
       "additionalProperties": false,
       "description": "A server-side table query applied to dataUri: the table-query request body (POST /v1/artifacts/{id}/table-query) without format. The server runs filter, then aggregate, then downsample, then sort, then offset/limit. Omit columns to request every column of dataUri — except alongside aggregate, where columns is required, since aggregate's output columns (e.g. price_mean) don't exist in the source and so cannot be inferred. limit bounds the rows in ONE response (a transfer size), not the underlying data; offset pages through a larger result across several requests. When a chart or map query would otherwise exceed limit without an explicit downsample, the server instead samples evenly across the full range and reports that it did, rather than silently truncating to the first rows. limit's own maximum here is a generous safety ceiling, not the deployment's real per-response cap, which is server-configured. A viewer (e.g. an interactive data-table) may layer its own user-driven paging/filtering/sorting on top of this dataQuery without replacing it — the agent's own filter/aggregate/downsample intent still applies underneath. Shared verbatim by clio.chart.v1, clio.map.v1, and clio.data-table.v1.",
@@ -2112,6 +2147,12 @@
           "$ref": "#/components/clio.code.v1"
         },
         {
+          "$ref": "#/components/clio.compare.v1"
+        },
+        {
+          "$ref": "#/components/clio.connect-card.v1"
+        },
+        {
           "$ref": "#/components/clio.data-table.v1"
         },
         {
@@ -3735,6 +3776,108 @@
         }
       ],
       "description": "Syntax-highlighted source, inline or from a referenced file.",
+      "type": "object",
+      "unevaluatedProperties": false
+    },
+    "clio.compare.v1": {
+      "allOf": [
+        {
+          "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/ComponentCommon"
+        },
+        {
+          "$ref": "#/$defs/CatalogComponentCommon"
+        },
+        {
+          "properties": {
+            "after": {
+              "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
+              "description": "Artifact or workspace file URI for the after image."
+            },
+            "afterLabel": {
+              "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
+              "description": "Short label for the after image (defaults to \"After\")."
+            },
+            "before": {
+              "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
+              "description": "Artifact or workspace file URI for the before image."
+            },
+            "beforeLabel": {
+              "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
+              "description": "Short label for the before image (defaults to \"Before\")."
+            },
+            "caption": {
+              "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
+              "description": "Optional note shown below the comparison."
+            },
+            "component": {
+              "const": "clio.compare.v1"
+            },
+            "initialPosition": {
+              "description": "Starting divider position as a percentage from 0 to 100 (default 50).",
+              "maximum": 100,
+              "minimum": 0,
+              "type": "number"
+            },
+            "orientation": {
+              "description": "Split direction: \"horizontal\" (left/right, default) or \"vertical\" (top/bottom).",
+              "enum": [
+                "horizontal",
+                "vertical"
+              ],
+              "type": "string"
+            },
+            "title": {
+              "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
+              "description": "Optional heading describing what changed between the two images."
+            }
+          },
+          "required": [
+            "component",
+            "before",
+            "after"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "Interactive before/after image comparison with a draggable split divider and keyboard slider.",
+      "type": "object",
+      "unevaluatedProperties": false
+    },
+    "clio.connect-card.v1": {
+      "allOf": [
+        {
+          "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/ComponentCommon"
+        },
+        {
+          "$ref": "#/$defs/CatalogComponentCommon"
+        },
+        {
+          "properties": {
+            "component": {
+              "const": "clio.connect-card.v1"
+            },
+            "items": {
+              "description": "Connectors or storage sources to offer with Connect / Use actions.",
+              "items": {
+                "$ref": "#/$defs/ConnectCardItem"
+              },
+              "maxItems": 20,
+              "minItems": 1,
+              "type": "array"
+            },
+            "title": {
+              "$ref": "https://a2ui.org/specification/v0_9/common_types.json#/$defs/DynamicString",
+              "description": "Optional heading above the connector rows (defaults to \"Connectors that could help\")."
+            }
+          },
+          "required": [
+            "component",
+            "items"
+          ],
+          "type": "object"
+        }
+      ],
+      "description": "Card listing remote MCP servers or storage sources with app icons, Connected status, and Connect or Use buttons.",
       "type": "object",
       "unevaluatedProperties": false
     },

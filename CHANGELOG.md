@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## [0.9.2] - 2026-12-09
+
+Additive: every 0.9.1 surface still validates. A reader on 0.9.1 refuses a surface that
+uses these, so ship a writer only behind readers that pin 0.9.2.
+
+### Added
+
+- `clio.compare.v1`: interactive before/after image comparison (`before`, `after`,
+  optional `beforeLabel`, `afterLabel`, `title`, `caption`, `initialPosition`,
+  `orientation`) with a draggable split divider and keyboard slider.
+- `clio.connect-card.v1`: Connect card (`items` of `ConnectCardItem` with `id`, optional
+  `kind`, `name`, `description`, `connected`; optional `title`) listing remote MCP
+  servers or storage sources with app icons, Connected status, and Connect or Use buttons.
+
 ## [0.9.1] - 2026-12-08
 
 Additive: every 0.9.0 surface still validates. A reader on 0.9.0 refuses a surface that
