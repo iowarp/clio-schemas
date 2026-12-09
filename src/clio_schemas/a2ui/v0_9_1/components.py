@@ -976,8 +976,9 @@ class _GuideStep(_ClosedModel):
     visual: _GuideStepModelVisual | _GuideStepImageVisual | None = Field(
         default=None,
         description=(
-            "Optional visual for this step: a 3D model state (kind='model') or a "
-            "marked screenshot/image (kind='image')."
+            "What the person sees for this step: a 3D model state with the part it "
+            "adds highlighted (kind='model') or a screenshot marked where to act "
+            "(kind='image'). Without one the step reads as plain prose."
         ),
     )
     actor: Literal["person", "agent"] | None = Field(
