@@ -356,6 +356,37 @@ class _GuideIngredient(_ClosedModel):
     note: str | None = None
 
 
+class _ConnectCardItem(_ClosedModel):
+    """One storage source or remote MCP connector row in a Connect card."""
+
+    id: Annotated[
+        str,
+        Field(
+            min_length=1,
+            description=(
+                'Storage provider ID (e.g. "google_drive", "github") or remote MCP connector ID.'
+            ),
+        ),
+    ]
+    kind: Literal["source", "mcp"] | None = Field(
+        default=None,
+        description="Whether this item is a storage source or a remote MCP server.",
+    )
+    name: str | None = Field(
+        default=None,
+        min_length=1,
+        description="Human-readable app or connector name.",
+    )
+    description: str | None = Field(
+        default=None,
+        description="Short one-line description shown when not yet connected.",
+    )
+    connected: bool | None = Field(
+        default=None,
+        description="Fallback connected state when live status is unavailable.",
+    )
+
+
 class _ComponentBase(_ClosedModel):
     """Fields shared by every trusted catalog component."""
 
@@ -910,6 +941,85 @@ StepsComponent = _component_model(
         "scaleLabel": str,
         "baseAmount": Annotated[float, Field(gt=0)],
         "progress": DynamicValue,
+    },
+)
+
+CompareComponent = _component_model(
+    "CompareComponent",
+    "clio.compare.v1",
+    "Interactive before/after image comparison with a draggable split divider and keyboard slider.",
+    required={
+        "before": Annotated[
+            DynamicString,
+            Field(description="Artifact or workspace file URI for the before image."),
+        ],
+        "after": Annotated[
+            DynamicString,
+            Field(description="Artifact or workspace file URI for the after image."),
+        ],
+    },
+    optional={
+        "beforeLabel": Annotated[
+            DynamicString,
+            Field(description='Short label for the before image (defaults to "Before").'),
+        ],
+        "afterLabel": Annotated[
+            DynamicString,
+            Field(description='Short label for the after image (defaults to "After").'),
+        ],
+        "title": Annotated[
+            DynamicString,
+            Field(description="Optional heading describing what changed between the two images."),
+        ],
+        "caption": Annotated[
+            DynamicString,
+            Field(description="Optional note shown below the comparison."),
+        ],
+        "initialPosition": Annotated[
+            float,
+            Field(
+                ge=0,
+                le=100,
+                description="Starting divider position as a percentage from 0 to 100 (default 50).",
+            ),
+        ],
+        "orientation": Annotated[
+            Literal["horizontal", "vertical"],
+            Field(
+                description=(
+                    'Split direction: "horizontal" (left/right, default) or '
+                    '"vertical" (top/bottom).'
+                )
+            ),
+        ],
+    },
+)
+
+ConnectCardComponent = _component_model(
+    "ConnectCardComponent",
+    "clio.connect-card.v1",
+    "Card listing remote MCP servers or storage sources with app icons, Connected status, "
+    "and Connect or Use buttons.",
+    required={
+        "items": Annotated[
+            list[_ConnectCardItem],
+            Field(
+                min_length=1,
+                max_length=20,
+                description="Connectors or storage sources to offer with Connect / Use actions.",
+            ),
+        ],
+    },
+    optional={
+        "title": Annotated[
+            DynamicString,
+            Field(
+                description=(
+                    "Optional heading above the connector rows "
+                    '(defaults to "Connectors that could help").'
+                )
+            ),
+        ],
     },
 )
 
