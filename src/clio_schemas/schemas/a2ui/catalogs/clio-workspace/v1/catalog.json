@@ -308,15 +308,16 @@
           "type": "string"
         },
         "id": {
-          "description": "Storage provider ID (e.g. \"google_drive\", \"github\") or remote MCP connector ID.",
+          "description": "Storage provider ID (e.g. \"google_drive\", \"github\"), model provider ID (e.g. \"copilot\"), or remote MCP connector ID.",
           "minLength": 1,
           "type": "string"
         },
         "kind": {
-          "description": "Whether this item is a storage source or a remote MCP server.",
+          "description": "Whether this item is a storage source, a model provider, or a remote MCP server.",
           "enum": [
             "source",
-            "mcp"
+            "mcp",
+            "provider"
           ],
           "type": "string"
         },
@@ -4063,7 +4064,7 @@
           "type": "object"
         }
       ],
-      "description": "Card listing remote MCP servers or storage sources with app icons, Connected status, and Connect or Use buttons.",
+      "description": "Card listing remote MCP servers, storage sources or model providers with app icons, Connected status, and Connect or Use buttons.",
       "type": "object",
       "unevaluatedProperties": false
     },
