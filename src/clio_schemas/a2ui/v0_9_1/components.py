@@ -890,11 +890,15 @@ WeatherComponent = _component_model(
 
 
 class _GuideStepModelVisual(_ClosedModel):
-    """A 3D model view showing how parts connect or stand after one step."""
+    """A 3D model of the thing being made as it stands after one step."""
 
     kind: Literal["model"]
     meshUri: DynamicArtifactUri = Field(
-        description="Registered mesh artifact URI for the model as it stands after this step."
+        description=(
+            "Registered mesh artifact URI for the thing as it stands after this step. "
+            "You can write it yourself: a plain-text OBJ with an `o <name>` line per "
+            "piece or feature needs no library."
+        )
     )
     format: MeshFormat | None = Field(
         default=None,
@@ -903,7 +907,10 @@ class _GuideStepModelVisual(_ClosedModel):
     highlight: list[Annotated[str, Field(min_length=1, max_length=128)]] | None = Field(
         default=None,
         max_length=128,
-        description="Node or part names added or changed in this step.",
+        description=(
+            "Mesh object names this step adds or changes: a piece that joins, or a "
+            "feature such as a pad, hole or wire made on what is already there."
+        ),
     )
     camera: MeshCamera | None = Field(
         default=None,
@@ -911,7 +918,10 @@ class _GuideStepModelVisual(_ClosedModel):
     )
     assemble: bool | None = Field(
         default=None,
-        description="When true, highlighted parts slide into place from an exploded offset.",
+        description=(
+            "When true, highlighted parts slide into place from an exploded offset; "
+            "for pieces that join, not for a feature made on one body."
+        ),
     )
 
 
@@ -957,7 +967,10 @@ class _GuideStepImageVisual(_ClosedModel):
     marks: list[_GuideStepImageMark] | None = Field(
         default=None,
         max_length=32,
-        description="Optional 0..1 fractional marks showing where to click, look, or drag.",
+        description=(
+            "0..1 fractional marks on where to click, look, or drag. Without one the "
+            "person searches the whole screen for the control the step names."
+        ),
     )
 
 
@@ -976,9 +989,10 @@ class _GuideStep(_ClosedModel):
     visual: _GuideStepModelVisual | _GuideStepImageVisual | None = Field(
         default=None,
         description=(
-            "What the person sees for this step: a 3D model state with the part it "
-            "adds highlighted (kind='model') or a screenshot marked where to act "
-            "(kind='image'). Without one the step reads as plain prose."
+            "What the person sees for this step: the thing being made as it stands "
+            "after the step, with what the step adds highlighted (kind='model'), or "
+            "the screen marked where to act (kind='image'). Without one the step reads "
+            "as plain prose."
         ),
     )
     actor: Literal["person", "agent"] | None = Field(
@@ -1020,7 +1034,8 @@ class _GuideIngredient(_ClosedModel):
 StepsComponent = _component_model(
     "StepsComponent",
     "clio.steps.v1",
-    "An interactive visual step-by-step guide (3D assembly models or marked screenshots) "
+    "An interactive visual step-by-step guide (a 3D model of what is being made, or "
+    "marked screenshots) "
     "with checkable steps, person/agent ownership, timers, and optional scaled ingredients.",
     required={
         "title": Annotated[str, Field(min_length=1)],
