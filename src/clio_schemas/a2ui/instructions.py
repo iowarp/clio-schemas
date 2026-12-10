@@ -407,11 +407,11 @@ image). Showing before and after on top of each other lets the person scrub
 across the boundary and judge the change directly instead of flipping between
 two separate images.
 
-**Connect card** — `clio.connect-card.v1` lists storage sources or remote MCP
-servers with their icons and a Connect button when a task needs a connection
-that is not set up yet. Offering the card lets the person sign in in one click
-instead of reading prose instructions, and once connected the row switches to
-Connected with a Use button.
+**Connect card** — `clio.connect-card.v1` lists storage sources, model providers
+(`kind: "provider"`) or remote MCP servers with their icons and a Connect button
+when a task needs a connection that is not set up yet. Offering the card lets the
+person sign in in one click instead of reading prose instructions, and once
+connected the row switches to Connected with a Use button.
 
 **MeshViewport** — an orbitable 3D view of one registered triangle mesh.
 It reads GLB/glTF, OBJ (optionally with `materialUri` for an MTL artifact),

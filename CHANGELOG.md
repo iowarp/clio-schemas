@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## [0.9.6] - 2026-12-10
+
+Additive. A reader on 0.9.5 or older refuses a Connect card item with `kind: "provider"`.
+
+### Added
+
+- `clio.connect-card.v1` items accept `kind: "provider"` for a model provider sign-in row
+  (for example `copilot`), matching the gact-tui renderer, which already draws provider
+  rows on the shared Connect card.
+
 ## [0.9.5] - 2026-12-10
 
 Description and instruction text only; the schema shape is unchanged from 0.9.3.

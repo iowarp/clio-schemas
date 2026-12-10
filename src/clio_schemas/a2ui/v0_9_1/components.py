@@ -316,20 +316,23 @@ class _WeatherDay(_ClosedModel):
 
 
 class _ConnectCardItem(_ClosedModel):
-    """One storage source or remote MCP connector row in a Connect card."""
+    """One storage source, model provider or remote MCP connector row in a Connect card."""
 
     id: Annotated[
         str,
         Field(
             min_length=1,
             description=(
-                'Storage provider ID (e.g. "google_drive", "github") or remote MCP connector ID.'
+                'Storage provider ID (e.g. "google_drive", "github"), model provider ID '
+                '(e.g. "copilot"), or remote MCP connector ID.'
             ),
         ),
     ]
-    kind: Literal["source", "mcp"] | None = Field(
+    kind: Literal["source", "mcp", "provider"] | None = Field(
         default=None,
-        description="Whether this item is a storage source or a remote MCP server.",
+        description=(
+            "Whether this item is a storage source, a model provider, or a remote MCP server."
+        ),
     )
     name: str | None = Field(
         default=None,
@@ -1103,8 +1106,8 @@ CompareComponent = _component_model(
 ConnectCardComponent = _component_model(
     "ConnectCardComponent",
     "clio.connect-card.v1",
-    "Card listing remote MCP servers or storage sources with app icons, Connected status, "
-    "and Connect or Use buttons.",
+    "Card listing remote MCP servers, storage sources or model providers with app icons, "
+    "Connected status, and Connect or Use buttons.",
     required={
         "items": Annotated[
             list[_ConnectCardItem],
