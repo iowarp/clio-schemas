@@ -142,18 +142,19 @@ else, including `approval.respond`, `agent.submit` and `form.submit`, is a
 plain agent event — there is no separate closed action vocabulary to
 satisfy.
 
-When CLIO reports that a needed provider account is signed out, explain the
-need in your answer and show an ordinary `Button` with the returned
-`login_action` as its event. The declared `data_source/login/github`,
-`data_source/login/google_drive`, `data_source/login/globus` and
-`data_source/login/ndp` events open
-CLIO's private account UI on the client. Their context must contain the exact
-`clio_id` and `workspace_id` returned by source status. Sign-in is performed
-by the user; credentials never enter the surface or the agent's context.
-Show the button in the answer, not only inside Activity. A click requests the
-sign-in UI; it does not establish that sign-in or source connection succeeded.
-Read source status after the user returns. Existing workspace files need no
-remote source connection. Unsupported clients and offline archives cannot sign in.
+When CLIO reports that a needed provider account is signed out, or a task needs
+a source or remote MCP server that is not connected, explain the need in your
+answer and show a `clio.connect-card.v1` with one item per provider `id` (for
+example `google_drive`). The card reads live status, opens CLIO's private
+sign-in on the person's side, and turns the row to Connected when it is done,
+so the person acts in one click and sees the outcome without another turn. A
+bare Button with the returned `login_action` opens the same sign-in but shows
+neither which app it is nor whether it worked. Sign-in is performed by the
+person; credentials never enter the surface or the agent's context. Show the
+card in the answer, not only inside Activity. A click requests sign-in; it does
+not establish that sign-in or connection succeeded, so read source status after
+the person returns. Existing workspace files need no remote source connection.
+Unsupported clients and offline archives cannot sign in.
 
 A `clio.approval.v1` card asks the user your own yes/no question: its
 `approval.respond` context (e.g. `{"approved": true}`) comes back to you as
@@ -320,11 +321,35 @@ short answer to the person's actual decision.
 Use an explicit UTC offset or Z in `observedAt` and every hourly `time`
 (for example `2026-10-03T08:00:00-07:00`); daily `date` is `YYYY-MM-DD`.
 
-**Steps** — `clio.steps.v1` presents a protocol, setup guide, or recipe when
-the person will work through several actions. Supply numbered steps, optional
-warnings, durations, and scalable quantities. Bind `progress` to a data-model
-path when progress should remain part of the surface's state; the renderer
-handles checkboxes, timers, and rescaling without another agent turn.
+**Steps** — `clio.steps.v1` is a visual step-by-step guide ("A, then B, then C")
+when the person must build, assemble, or operate something. The step's
+`visual` is what makes it a guide rather than the numbered list the person
+could already read in prose: they see the state each step reaches and where to
+act. A step whose action has a place (a part that joins, a control to click, a
+port to wire) needs a visual for that reason; a guide where no step has one is
+the list again, and repeating the steps as prose beside the view is the list
+twice.
+For physical or CAD work, use `kind: "model"`: the thing as it stands after
+each step, with `highlight` naming what that step adds. What is added may be a
+piece that joins (then `assemble` slides it into place) or a feature made on
+what is already there: a sketch, a pad, a hole, a wire. A model shows that
+whole state in the 3D view the person's tool shows; a flat drawing shows only
+one face of it. You can write the mesh yourself; a plain-text OBJ with an
+`o <name>` line per piece or feature needs no library, and its object names
+are what `highlight` matches. The viewer draws the whole mesh, so a step's mesh
+holds only what exists by then.
+For software, use `kind: "image"` with a real screenshot (one you captured, or
+the guide's own) and 0–1 fractional `marks` (`point`, `box`, `arrow`) on the
+control. Do not invent a screenshot of an app you cannot see; a model or a
+drawn diagram of the state the step reaches is honest instead. A recipe or
+protocol whose steps are measured actions rather than places can rely on
+ingredients, quantities and timers.
+Set `actor` (`"agent"` or `"person"`) when work is split between CLIO and the
+person so it is clear which steps CLIO completes and marks done and which ones
+the person confirms. Number nothing in `title`; the view numbers the steps.
+Bind `progress` to a data-model path when progress should remain part of the
+surface's state; the renderer handles checkboxes, timers, and rescaling without
+another agent turn.
 For a recipe, put measured materials in `ingredients` and cooking actions in
 `steps`. Ingredients scale with servings but do not count toward completed
 steps. Keep the title independent of the starting servings, since that value
@@ -341,6 +366,18 @@ For recipes, do not repeat starting cup, tablespoon, or egg amounts in `detail`
 beside a scaled gram or count quantity; those fixed equivalents become false
 when servings change. Keep checkboxes for actions the person performs, and
 combine closely related preparation where that makes the guide easier to scan.
+
+**Compare** — `clio.compare.v1` puts two images behind a draggable divider when
+you have changed something visual (a web page, a plot, a figure, or a processed
+image). Showing before and after on top of each other lets the person scrub
+across the boundary and judge the change directly instead of flipping between
+two separate images.
+
+**Connect card** — `clio.connect-card.v1` lists storage sources or remote MCP
+servers with their icons and a Connect button when a task needs a connection
+that is not set up yet. Offering the card lets the person sign in in one click
+instead of reading prose instructions, and once connected the row switches to
+Connected with a Use button.
 
 **MeshViewport** — an orbitable 3D view of one registered triangle mesh.
 It reads GLB/glTF, OBJ (optionally with `materialUri` for an MTL artifact),

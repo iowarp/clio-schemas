@@ -2,6 +2,54 @@
 
 ## Unreleased
 
+## [0.9.5] - 2026-12-10
+
+Description and instruction text only; the schema shape is unchanged from 0.9.3.
+
+### Changed
+
+- `clio.steps.v1` model visual: the field and instruction text now cover a single part
+  built feature by feature as well as jointed assemblies, say the mesh can be written as
+  OBJ, give each step its own model state, and give the reason for marks.
+
+## [0.9.4] - 2026-12-09
+
+Description and instruction text only; the schema shape is unchanged from 0.9.3.
+
+### Changed
+
+- `clio.steps.v1` guidance: a step's visual is the guide (the model state with the part
+  it adds highlighted, or a screenshot marked where to act), and sign-in steps use
+  `clio.connect-card.v1`.
+
+## [0.9.3] - 2026-12-09
+
+Additive: every 0.9.2 surface still validates. A reader on 0.9.2 refuses a surface that
+uses these, so ship a writer only behind readers that pin 0.9.3.
+
+### Added
+
+- `clio.steps.v1` `GuideStep`: optional `visual` (either `GuideStepModelVisual` with
+  `kind: "model"`, `meshUri`, optional `format`, `highlight`, `camera`, `assemble`, or
+  `GuideStepImageVisual` with `kind: "image"`, `uri`, optional `marks` of `point`/`box`/
+  `arrow` in 0..1 coordinates) and optional `actor` (`"person" | "agent"`), turning
+  `clio.steps.v1` into a visual step-by-step guide alongside existing optional scaling
+  and ingredients.
+
+## [0.9.2] - 2026-12-09
+
+Additive: every 0.9.1 surface still validates. A reader on 0.9.1 refuses a surface that
+uses these, so ship a writer only behind readers that pin 0.9.2.
+
+### Added
+
+- `clio.compare.v1`: interactive before/after image comparison (`before`, `after`,
+  optional `beforeLabel`, `afterLabel`, `title`, `caption`, `initialPosition`,
+  `orientation`) with a draggable split divider and keyboard slider.
+- `clio.connect-card.v1`: Connect card (`items` of `ConnectCardItem` with `id`, optional
+  `kind`, `name`, `description`, `connected`; optional `title`) listing remote MCP
+  servers or storage sources with app icons, Connected status, and Connect or Use buttons.
+
 ## [0.9.1] - 2026-12-08
 
 Additive: every 0.9.0 surface still validates. A reader on 0.9.0 refuses a surface that
