@@ -452,7 +452,11 @@ of sampled values. A NetCDF variable with a time (or other leading)
 dimension draws one frame and says which; bind `selection` to the shared
 `/selection/<key>` path with `selectionField` naming that dimension
 (`"time"`) and the field follows the chart, map or app view on that path.
-Grids with latitude and longitude coordinates are placed by them.
+Grids with latitude and longitude coordinates are placed by them. To draw
+categories over the field, set `overlay` to an integer variable of the same
+NetCDF or Zarr store on the same grid, as `{"variable": "classes",
+"opacity": 0.5}`: 0 and missing cells stay clear, each other value gets its
+own colour and a legend entry, and the overlay follows the same frame.
 
 **LayeredMap** — `clio.layered-map.v1` draws gridded fields, points, tracks
 and shapes on one flat map with one time axis. Each of up to 12 `layers` has

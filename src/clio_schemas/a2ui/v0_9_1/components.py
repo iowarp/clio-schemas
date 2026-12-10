@@ -730,6 +730,23 @@ MeshViewportComponent = _component_model(
     },
 )
 
+
+class RasterOverlay(_ClosedModel):
+    """A second, integer variable of the same store drawn over the grid by category."""
+
+    variable: str = Field(
+        min_length=1,
+        max_length=256,
+        description=(
+            "An integer variable of the same NetCDF or zipped Zarr store, on the same grid; "
+            "0 and missing cells stay clear, each other value gets a category colour."
+        ),
+    )
+    opacity: float | None = Field(
+        default=None, ge=0, le=1, description="Overlay opacity from 0 to 1; default 0.5."
+    )
+
+
 RasterViewportComponent = _component_model(
     "RasterViewportComponent",
     "clio.raster-viewport.v1",
@@ -742,6 +759,7 @@ RasterViewportComponent = _component_model(
         "title": DynamicString,
         "variable": str,
         "band": Annotated[int, Field(ge=1)],
+        "overlay": RasterOverlay,
         "selection": DynamicValue,
         "selectionField": str,
         "colormap": Literal["viridis", "magma", "plasma", "cividis", "turbo", "grayscale"],

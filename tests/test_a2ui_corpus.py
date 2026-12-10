@@ -1267,3 +1267,40 @@ def test_viewers_take_a_height_and_a_table_its_first_page_size() -> None:
     table = {"id": "t", "component": "clio.data-table.v1", "columns": ["a"], "rows": [{"a": 1}]}
     assert WORKSPACE_VALIDATORS["clio.data-table.v1"].is_valid({**table, "pageSize": 25})
     assert not WORKSPACE_VALIDATORS["clio.data-table.v1"].is_valid({**table, "pageSize": 7})
+
+
+def test_raster_viewport_overlay_names_a_variable_and_bounds_its_opacity() -> None:
+    """An overlay is a variable name plus an opacity in 0..1, in the schema and the model."""
+
+    from clio_schemas.a2ui.v0_9_1.components import RasterViewportComponent
+
+    raster = {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+    }
+    validator = WORKSPACE_VALIDATORS["clio.raster-viewport.v1"]
+    accepted: list[dict[str, Any]] = [
+        {"variable": "classes"},
+        {"variable": "classes", "opacity": 0.5},
+        {"variable": "classes", "opacity": 0},
+        {"variable": "classes", "opacity": 1.0},
+    ]
+    for overlay in accepted:
+        assert validator.is_valid({**raster, "overlay": overlay}), overlay
+        RasterViewportComponent.model_validate({**raster, "overlay": overlay})
+    refused: list[Any] = [
+        {},
+        {"opacity": 0.5},
+        {"variable": ""},
+        {"variable": "classes", "opacity": 1.5},
+        {"variable": "classes", "opacity": -0.1},
+        {"variable": "classes", "colormap": "turbo"},
+        "classes",
+    ]
+    for overlay in refused:
+        assert not validator.is_valid({**raster, "overlay": overlay}), overlay
+        with pytest.raises(ValidationError):
+            RasterViewportComponent.model_validate({**raster, "overlay": overlay})
+    assert validator.is_valid(raster)
