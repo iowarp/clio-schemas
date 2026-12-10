@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+## [0.9.5] - 2026-12-10
+
+Description and instruction text only; the schema shape is unchanged from 0.9.3.
+
+### Changed
+
+- `clio.steps.v1` model visual: the field and instruction text now cover a single part
+  built feature by feature as well as jointed assemblies, say the mesh can be written as
+  OBJ, give each step its own model state, and give the reason for marks.
+
+## [0.9.4] - 2026-12-09
+
+Description and instruction text only; the schema shape is unchanged from 0.9.3.
+
+### Changed
+
+- `clio.steps.v1` guidance: a step's visual is the guide (the model state with the part
+  it adds highlighted, or a screenshot marked where to act), and sign-in steps use
+  `clio.connect-card.v1`.
+
 ## [0.9.3] - 2026-12-09
 
 Additive: every 0.9.2 surface still validates. A reader on 0.9.2 refuses a surface that
