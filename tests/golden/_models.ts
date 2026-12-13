@@ -1054,8 +1054,9 @@ export interface UpdateComponentsPayload {
 export interface UpdateDataModelPayload {
   path?: Path1;
   surfaceId: Surfaceid6;
-  value?: unknown;
+  value?: Value;
 }
+export type Value = unknown;
 /**
  * One request setting the model accepts, how to enter it, and who says so.
  */

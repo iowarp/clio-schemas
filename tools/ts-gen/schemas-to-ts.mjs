@@ -101,10 +101,11 @@ function normalize(ts) {
 // collapse any `{$ref, ...siblings}` node to a bare `{$ref}`. This is a
 // type-generation-only transform; the canonical JSON Schema is untouched.
 //
-// It also drops the `title` of an annotation-only schema (pydantic's `Any`,
-// e.g. `{"title": "Value", "default": null}`): json-schema-to-typescript turns
-// any titled schema into an object interface, which would refuse the strings,
-// numbers, arrays and nulls the wire allows. Untitled, it compiles to `unknown`.
+// It also types an annotation-only schema (pydantic's `Any`, e.g.
+// `{"title": "Value", "default": null}`) as `unknown`: json-schema-to-typescript
+// otherwise compiles it to an object index type, which refuses the strings,
+// numbers, arrays and nulls the wire allows. The title stays so the numbering
+// of other same-titled types does not shift.
 const ANNOTATION_KEYS = new Set(["title", "default", "description", "examples", "deprecated"]);
 
 function flattenRefSiblings(node) {
@@ -120,8 +121,7 @@ function flattenRefSiblings(node) {
       typeof node.title === "string" &&
       keys.every((key) => ANNOTATION_KEYS.has(key))
     ) {
-      const { title: _title, ...rest } = node;
-      return rest;
+      return { ...node, tsType: "unknown" };
     }
     const out = {};
     for (const [key, value] of Object.entries(node)) {
