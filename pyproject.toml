@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "clio-schemas"
-version = "0.9.5"
+version = "0.9.7"
 description = "Canonical shared record schemas (pydantic v2) for clio-agent, clio-relay, and gact-tui."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -64,7 +64,7 @@ include = [
 line-length = 100
 target-version = "py312"
 # Vendored upstream artifacts (see scripts/vendor_a2ui_spec.py) must stay
-# byte-identical to google/A2UI at the pinned commit — sha256-checked by
+# byte-identical to google/A2UI at the pinned commit â€” sha256-checked by
 # SOURCE.json / tests/test_a2ui_vendored_integrity.py. Never lint/format them.
 extend-exclude = ["tests/a2ui_corpus"]
 

@@ -2,10 +2,11 @@
 
 ## Unreleased
 
-## [0.9.5] - 2026-12-10
+## [0.9.7] - 2026-12-13
 
-Additive: every 0.9.4 surface still validates. A reader on 0.9.4 refuses a surface that
-uses this, so ship a writer only behind readers that pin 0.9.5.
+Additive: every 0.9.6 surface still validates. A reader on 0.9.6 or older refuses a
+surface that uses this, so ship a writer only behind readers that pin 0.9.7. (Written as
+0.9.5 on its branch; renumbered when 0.9.5 and 0.9.6 were released from `develop` first.)
 
 ### Added
 
@@ -13,6 +14,36 @@ uses this, so ship a writer only behind readers that pin 0.9.5.
   optional `opacity` from 0 to 1, default 0.5): a second, integer variable of the same
   NetCDF or zipped Zarr store drawn over the grid with a categorical palette. 0 and
   missing cells are clear; the overlay follows the base's frame, extent and sampling.
+
+## [0.9.6] - 2026-12-10
+
+Additive. A reader on 0.9.5 or older refuses a Connect card item with `kind: "provider"`.
+
+### Added
+
+- `clio.connect-card.v1` items accept `kind: "provider"` for a model provider sign-in row
+  (for example `copilot`), matching the gact-tui renderer, which already draws provider
+  rows on the shared Connect card.
+
+## [0.9.5] - 2026-12-10
+
+Description and instruction text only; the schema shape is unchanged from 0.9.3.
+
+### Changed
+
+- `clio.steps.v1` model visual: the field and instruction text now cover a single part
+  built feature by feature as well as jointed assemblies, say the mesh can be written as
+  OBJ, give each step its own model state, and give the reason for marks.
+
+## [0.9.4] - 2026-12-09
+
+Description and instruction text only; the schema shape is unchanged from 0.9.3.
+
+### Changed
+
+- `clio.steps.v1` guidance: a step's visual is the guide (the model state with the part
+  it adds highlighted, or a screenshot marked where to act), and sign-in steps use
+  `clio.connect-card.v1`.
 
 ## [0.9.3] - 2026-12-09
 

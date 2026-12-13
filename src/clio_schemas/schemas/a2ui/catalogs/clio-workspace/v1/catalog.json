@@ -308,15 +308,16 @@
           "type": "string"
         },
         "id": {
-          "description": "Storage provider ID (e.g. \"google_drive\", \"github\") or remote MCP connector ID.",
+          "description": "Storage provider ID (e.g. \"google_drive\", \"github\"), model provider ID (e.g. \"copilot\"), or remote MCP connector ID.",
           "minLength": 1,
           "type": "string"
         },
         "kind": {
-          "description": "Whether this item is a storage source or a remote MCP server.",
+          "description": "Whether this item is a storage source, a model provider, or a remote MCP server.",
           "enum": [
             "source",
-            "mcp"
+            "mcp",
+            "provider"
           ],
           "type": "string"
         },
@@ -904,7 +905,7 @@
           "type": "string"
         },
         "visual": {
-          "description": "What the person sees for this step: a 3D model state with the part it adds highlighted (kind='model') or a screenshot marked where to act (kind='image'). Without one the step reads as plain prose.",
+          "description": "What the person sees for this step: the thing being made as it stands after the step, with what the step adds highlighted (kind='model'), or the screen marked where to act (kind='image'). Without one the step reads as plain prose.",
           "oneOf": [
             {
               "$ref": "#/$defs/GuideStepModelVisual"
@@ -996,7 +997,7 @@
           "type": "string"
         },
         "marks": {
-          "description": "Optional 0..1 fractional marks showing where to click, look, or drag.",
+          "description": "0..1 fractional marks on where to click, look, or drag. Without one the person searches the whole screen for the control the step names.",
           "items": {
             "$ref": "#/$defs/GuideStepImageMark"
           },
@@ -1019,7 +1020,7 @@
       "additionalProperties": false,
       "properties": {
         "assemble": {
-          "description": "When true, highlighted parts slide into place from an exploded offset.",
+          "description": "When true, highlighted parts slide into place from an exploded offset; for pieces that join, not for a feature made on one body.",
           "type": "boolean"
         },
         "camera": {
@@ -1043,7 +1044,7 @@
           "type": "string"
         },
         "highlight": {
-          "description": "Node or part names added or changed in this step.",
+          "description": "Mesh object names this step adds or changes: a piece that joins, or a feature such as a pad, hole or wire made on what is already there.",
           "items": {
             "maxLength": 128,
             "minLength": 1,
@@ -1059,7 +1060,7 @@
           "type": "string"
         },
         "meshUri": {
-          "description": "Registered mesh artifact URI for the model as it stands after this step.",
+          "description": "Registered mesh artifact URI for the thing as it stands after this step. You can write it yourself: a plain-text OBJ with an `o <name>` line per piece or feature needs no library.",
           "oneOf": [
             {
               "pattern": "^artifact://artifact_[A-Za-z0-9_-]+$",
@@ -4084,7 +4085,7 @@
           "type": "object"
         }
       ],
-      "description": "Card listing remote MCP servers or storage sources with app icons, Connected status, and Connect or Use buttons.",
+      "description": "Card listing remote MCP servers, storage sources or model providers with app icons, Connected status, and Connect or Use buttons.",
       "type": "object",
       "unevaluatedProperties": false
     },
@@ -6226,7 +6227,7 @@
           "type": "object"
         }
       ],
-      "description": "An interactive visual step-by-step guide (3D assembly models or marked screenshots) with checkable steps, person/agent ownership, timers, and optional scaled ingredients.",
+      "description": "An interactive visual step-by-step guide (a 3D model of what is being made, or marked screenshots) with checkable steps, person/agent ownership, timers, and optional scaled ingredients.",
       "type": "object",
       "unevaluatedProperties": false
     },

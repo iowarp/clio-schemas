@@ -363,11 +363,15 @@ act. A step whose action has a place (a part that joins, a control to click, a
 port to wire) needs a visual for that reason; a guide where no step has one is
 the list again, and repeating the steps as prose beside the view is the list
 twice.
-For physical or CAD work, use `kind: "model"`: one mesh, one named part per
-piece, `highlight` naming the part the step adds, and `assemble` so it slides
-into place. You can write that mesh yourself; a plain-text OBJ with an
-`o <part>` line per piece needs no library, and its object names are what
-`highlight` matches. Reuse the same mesh across steps and move the highlight.
+For physical or CAD work, use `kind: "model"`: the thing as it stands after
+each step, with `highlight` naming what that step adds. What is added may be a
+piece that joins (then `assemble` slides it into place) or a feature made on
+what is already there: a sketch, a pad, a hole, a wire. A model shows that
+whole state in the 3D view the person's tool shows; a flat drawing shows only
+one face of it. You can write the mesh yourself; a plain-text OBJ with an
+`o <name>` line per piece or feature needs no library, and its object names
+are what `highlight` matches. The viewer draws the whole mesh, so a step's mesh
+holds only what exists by then.
 For software, use `kind: "image"` with a real screenshot (one you captured, or
 the guide's own) and 0–1 fractional `marks` (`point`, `box`, `arrow`) on the
 control. Do not invent a screenshot of an app you cannot see; a model or a
@@ -403,11 +407,11 @@ image). Showing before and after on top of each other lets the person scrub
 across the boundary and judge the change directly instead of flipping between
 two separate images.
 
-**Connect card** — `clio.connect-card.v1` lists storage sources or remote MCP
-servers with their icons and a Connect button when a task needs a connection
-that is not set up yet. Offering the card lets the person sign in in one click
-instead of reading prose instructions, and once connected the row switches to
-Connected with a Use button.
+**Connect card** — `clio.connect-card.v1` lists storage sources, model providers
+(`kind: "provider"`) or remote MCP servers with their icons and a Connect button
+when a task needs a connection that is not set up yet. Offering the card lets the
+person sign in in one click instead of reading prose instructions, and once
+connected the row switches to Connected with a Use button.
 
 **MeshViewport** — an orbitable 3D view of one registered triangle mesh.
 It reads GLB/glTF, OBJ (optionally with `materialUri` for an MTL artifact),
