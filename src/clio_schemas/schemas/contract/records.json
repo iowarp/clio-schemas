@@ -3363,7 +3363,7 @@
       "id": "ConnectedSource/capabilities-claim-write-mode",
       "source": "reconstructed",
       "valid": false,
-      "modelOnly": "does not support the selected access mode",
+      "modelOnly": "Write enabled requires an actual writable source",
       "payload": {
         "id": "repository",
         "owner": {
