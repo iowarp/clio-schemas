@@ -24,7 +24,7 @@ import importlib.resources
 import json
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Annotated, Any, Literal, cast
+from typing import Annotated, Any, Literal, cast, get_args, get_origin
 
 from pydantic import (
     BaseModel,
@@ -103,32 +103,37 @@ def _known_function_names() -> frozenset[str]:
     return frozenset(basic["functions"]) | CLIO_FUNCTION_NAMES
 
 
+def _is_identity(annotation: Any) -> bool:
+    """A single-value ``Literal``: a discriminator, not a default."""
+
+    return get_origin(annotation) is Literal and len(get_args(annotation)) == 1
+
+
 class _ClosedModel(BaseModel):
     """Strict immutable model used at the trusted catalog boundary."""
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True, populate_by_name=True)
 
     @model_serializer(mode="wrap")
-    def _drop_unset_nulls(
-        self, handler: SerializerFunctionWrapHandler, info: SerializationInfo
-    ) -> Any:
-        """Omit optional properties that were never set rather than writing ``null``.
+    def _omit_unset(self, handler: SerializerFunctionWrapHandler, info: SerializationInfo) -> Any:
+        """Write only the properties that were set, plus the shape's identity.
 
-        The catalog types most optional properties non-null, so a default
-        ``None`` dumped as ``null`` would make a component this model wrote
-        fail the catalog it was read against. An explicit ``null`` on input
-        is kept: some properties accept it.
+        A default is the reader's to apply. Writing it can break the catalog
+        the component was read against: a default ``None`` where the catalog
+        types the property non-null, or ``_FunctionCall``'s ``returnType:
+        "boolean"`` inside an action, where the catalog requires ``"void"``.
+        A single-value ``Literal`` (``component``, a typed call's
+        ``returnType``) names the shape, so it is always written.
         """
 
         data = handler(self)
         if not isinstance(data, dict):
             return data
         for name, field in type(self).model_fields.items():
-            if name in self.model_fields_set or getattr(self, name) is not None:
+            if name in self.model_fields_set or _is_identity(field.annotation):
                 continue
             key = (field.serialization_alias or field.alias or name) if info.by_alias else name
-            if data.get(key, ...) is None:
-                del data[key]
+            data.pop(key, None)
         return data
 
 

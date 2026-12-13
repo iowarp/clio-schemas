@@ -3,7 +3,7 @@
   "rows": [
     {
       "model": "MessageBlock",
-      "id": "text-0",
+      "id": "MessageBlock/text-0",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -14,7 +14,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "reasoning-0",
+      "id": "MessageBlock/reasoning-0",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -25,7 +25,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "tool-0",
+      "id": "MessageBlock/tool-0",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -36,7 +36,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "plan-0",
+      "id": "MessageBlock/plan-0",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -47,7 +47,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "task-0",
+      "id": "MessageBlock/task-0",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -58,7 +58,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "subagent-0",
+      "id": "MessageBlock/subagent-0",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -69,7 +69,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "artifact-0",
+      "id": "MessageBlock/artifact-0",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -80,7 +80,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "resource-0",
+      "id": "MessageBlock/resource-0",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -95,7 +95,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "context_reference-0",
+      "id": "MessageBlock/context_reference-0",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -110,7 +110,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "action_card-0",
+      "id": "MessageBlock/action_card-0",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -130,7 +130,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "a2ui-0",
+      "id": "MessageBlock/a2ui-0",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -141,7 +141,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "citation-0",
+      "id": "MessageBlock/citation-0",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -153,7 +153,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "diff-0",
+      "id": "MessageBlock/diff-0",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -165,7 +165,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "error-0",
+      "id": "MessageBlock/error-0",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -178,7 +178,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "routing-0",
+      "id": "MessageBlock/routing-0",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -189,7 +189,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "injection-0",
+      "id": "MessageBlock/injection-0",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -201,7 +201,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "injection-1",
+      "id": "MessageBlock/injection-1",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -214,7 +214,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "notice-0",
+      "id": "MessageBlock/notice-0",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -226,7 +226,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "summarization-injection",
+      "id": "MessageBlock/summarization-injection",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -242,7 +242,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "variant-try-injection",
+      "id": "MessageBlock/variant-try-injection",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -256,7 +256,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "failed-compaction-notice",
+      "id": "MessageBlock/failed-compaction-notice",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -271,7 +271,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "injection-bad-trigger",
+      "id": "MessageBlock/injection-bad-trigger",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -287,7 +287,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "injection-unknown-field",
+      "id": "MessageBlock/injection-unknown-field",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -304,7 +304,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "notice-unknown-field",
+      "id": "MessageBlock/notice-unknown-field",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -320,7 +320,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "notice-has-no-variant-fields",
+      "id": "MessageBlock/notice-has-no-variant-fields",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -336,7 +336,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "injection-without-source",
+      "id": "MessageBlock/injection-without-source",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -347,7 +347,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "unknown-type",
+      "id": "MessageBlock/unknown-type",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -357,7 +357,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "reasoning-timed",
+      "id": "MessageBlock/reasoning-timed",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -371,7 +371,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "resource-plain",
+      "id": "MessageBlock/resource-plain",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -386,7 +386,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "resource-with-delivery",
+      "id": "MessageBlock/resource-with-delivery",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -408,7 +408,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "resource-integer-revision",
+      "id": "MessageBlock/resource-integer-revision",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -423,7 +423,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "resource-unknown-representation",
+      "id": "MessageBlock/resource-unknown-representation",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -441,7 +441,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "resource-extra-delivery-key",
+      "id": "MessageBlock/resource-extra-delivery-key",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -460,7 +460,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "resource-missing-workspace",
+      "id": "MessageBlock/resource-missing-workspace",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -474,7 +474,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "resource-extra-block-key",
+      "id": "MessageBlock/resource-extra-block-key",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -490,7 +490,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "context-reference-workspace-file",
+      "id": "MessageBlock/context-reference-workspace-file",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -509,7 +509,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "context-reference-agent-run",
+      "id": "MessageBlock/context-reference-agent-run",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -531,7 +531,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "notice-answer-hook-metadata",
+      "id": "MessageBlock/notice-answer-hook-metadata",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -549,7 +549,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "context-unknown-kind",
+      "id": "MessageBlock/context-unknown-kind",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -568,7 +568,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "context-integer-revision",
+      "id": "MessageBlock/context-integer-revision",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -587,7 +587,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "context-non-string-navigation",
+      "id": "MessageBlock/context-non-string-navigation",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -605,7 +605,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "context-missing-media-type",
+      "id": "MessageBlock/context-missing-media-type",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -623,7 +623,7 @@
     },
     {
       "model": "MessageBlock",
-      "id": "context-extra-notice-metadata-key",
+      "id": "MessageBlock/context-extra-notice-metadata-key",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -641,7 +641,7 @@
     },
     {
       "model": "ModelCapabilityTags",
-      "id": "jev-latest",
+      "id": "ModelCapabilityTags/jev-latest",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -726,7 +726,7 @@
     },
     {
       "model": "ModelCapabilityTags",
-      "id": "image-generator",
+      "id": "ModelCapabilityTags/image-generator",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -801,7 +801,7 @@
     },
     {
       "model": "ModelCapabilityTags",
-      "id": "sam3",
+      "id": "ModelCapabilityTags/sam3",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -842,7 +842,7 @@
     },
     {
       "model": "ModelCapabilityTags",
-      "id": "weather-surrogate",
+      "id": "ModelCapabilityTags/weather-surrogate",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -907,7 +907,7 @@
     },
     {
       "model": "ModelCapabilityTags",
-      "id": "chat",
+      "id": "ModelCapabilityTags/chat",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -1024,7 +1024,7 @@
     },
     {
       "model": "ModelCapabilityTags",
-      "id": "nothing-known",
+      "id": "ModelCapabilityTags/nothing-known",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -1033,7 +1033,7 @@
     },
     {
       "model": "ModelCapabilityTags",
-      "id": "several-sources",
+      "id": "ModelCapabilityTags/several-sources",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -1059,7 +1059,7 @@
     },
     {
       "model": "ModelCapabilityTags",
-      "id": "unknown-key",
+      "id": "ModelCapabilityTags/unknown-key",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -1145,7 +1145,7 @@
     },
     {
       "model": "ModelCapabilityTags",
-      "id": "tag-without-evidence",
+      "id": "ModelCapabilityTags/tag-without-evidence",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -1224,7 +1224,7 @@
     },
     {
       "model": "ModelCapabilityTags",
-      "id": "evidence-extra-key",
+      "id": "ModelCapabilityTags/evidence-extra-key",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -1310,7 +1310,7 @@
     },
     {
       "model": "ModelCapabilityTags",
-      "id": "task-not-a-hub-id",
+      "id": "ModelCapabilityTags/task-not-a-hub-id",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -1395,7 +1395,7 @@
     },
     {
       "model": "ModelCapabilityTags",
-      "id": "unknown-evidence-source",
+      "id": "ModelCapabilityTags/unknown-evidence-source",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -1480,7 +1480,7 @@
     },
     {
       "model": "ModelCapabilityTags",
-      "id": "classifier-claims-general-role",
+      "id": "ModelCapabilityTags/classifier-claims-general-role",
       "source": "reconstructed",
       "valid": false,
       "modelOnly": "contradicts model_type",
@@ -1566,7 +1566,7 @@
     },
     {
       "model": "ModelCapabilityTags",
-      "id": "chat-claims-surrogate-role",
+      "id": "ModelCapabilityTags/chat-claims-surrogate-role",
       "source": "reconstructed",
       "valid": false,
       "modelOnly": "contradicts model_type",
@@ -1684,7 +1684,7 @@
     },
     {
       "model": "ModelCapabilityTags",
-      "id": "repeated-task",
+      "id": "ModelCapabilityTags/repeated-task",
       "source": "reconstructed",
       "valid": false,
       "modelOnly": "repeats a value",
@@ -1716,7 +1716,7 @@
     },
     {
       "model": "ModelFacts",
-      "id": "openrouter-record",
+      "id": "ModelFacts/openrouter-record",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -1827,7 +1827,7 @@
     },
     {
       "model": "ModelFacts",
-      "id": "nothing-known",
+      "id": "ModelFacts/nothing-known",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -1841,7 +1841,7 @@
     },
     {
       "model": "ModelFacts",
-      "id": "subscription-price",
+      "id": "ModelFacts/subscription-price",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -1952,7 +1952,7 @@
     },
     {
       "model": "ModelFacts",
-      "id": "month-precision",
+      "id": "ModelFacts/month-precision",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -2063,7 +2063,7 @@
     },
     {
       "model": "ModelFacts",
-      "id": "subscription-price-with-number",
+      "id": "ModelFacts/subscription-price-with-number",
       "source": "reconstructed",
       "valid": false,
       "modelOnly": "per_1m",
@@ -2175,7 +2175,7 @@
     },
     {
       "model": "ModelFacts",
-      "id": "metered-price-without-number",
+      "id": "ModelFacts/metered-price-without-number",
       "source": "reconstructed",
       "valid": false,
       "modelOnly": "per_1m",
@@ -2287,7 +2287,7 @@
     },
     {
       "model": "ModelFacts",
-      "id": "precision-mismatch",
+      "id": "ModelFacts/precision-mismatch",
       "source": "reconstructed",
       "valid": false,
       "modelOnly": "precision",
@@ -2399,7 +2399,7 @@
     },
     {
       "model": "ModelFacts",
-      "id": "recent-without-release-date",
+      "id": "ModelFacts/recent-without-release-date",
       "source": "reconstructed",
       "valid": false,
       "modelOnly": "recent",
@@ -2499,7 +2499,7 @@
     },
     {
       "model": "ModelFacts",
-      "id": "fact-without-evidence",
+      "id": "ModelFacts/fact-without-evidence",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -2604,7 +2604,7 @@
     },
     {
       "model": "ModelFacts",
-      "id": "parameters-without-a-count",
+      "id": "ModelFacts/parameters-without-a-count",
       "source": "reconstructed",
       "valid": false,
       "modelOnly": "count",
@@ -2716,7 +2716,7 @@
     },
     {
       "model": "ModelFacts",
-      "id": "unknown-nested-key",
+      "id": "ModelFacts/unknown-nested-key",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -2828,7 +2828,7 @@
     },
     {
       "model": "AcceptedParameter",
-      "id": "temperature",
+      "id": "AcceptedParameter/temperature",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -2862,7 +2862,7 @@
     },
     {
       "model": "AcceptedParameter",
-      "id": "unbounded-integer",
+      "id": "AcceptedParameter/unbounded-integer",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -2896,7 +2896,7 @@
     },
     {
       "model": "AcceptedParameter",
-      "id": "enum",
+      "id": "AcceptedParameter/enum",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -2925,7 +2925,7 @@
     },
     {
       "model": "AcceptedParameter",
-      "id": "enum-with-default",
+      "id": "AcceptedParameter/enum-with-default",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -2954,7 +2954,7 @@
     },
     {
       "model": "AcceptedParameter",
-      "id": "enum-without-options",
+      "id": "AcceptedParameter/enum-without-options",
       "source": "reconstructed",
       "valid": false,
       "modelOnly": "options",
@@ -2980,10 +2980,10 @@
     },
     {
       "model": "AcceptedParameter",
-      "id": "enum-with-range",
+      "id": "AcceptedParameter/enum-with-range",
       "source": "reconstructed",
       "valid": false,
-      "modelOnly": "range",
+      "modelOnly": "no minimum, maximum or step",
       "payload": {
         "name": "verbosity",
         "label": "Verbosity",
@@ -3010,7 +3010,7 @@
     },
     {
       "model": "AcceptedParameter",
-      "id": "enum-default-not-an-option",
+      "id": "AcceptedParameter/enum-default-not-an-option",
       "source": "reconstructed",
       "valid": false,
       "modelOnly": "default",
@@ -3040,7 +3040,7 @@
     },
     {
       "model": "AcceptedParameter",
-      "id": "number-with-options",
+      "id": "AcceptedParameter/number-with-options",
       "source": "reconstructed",
       "valid": false,
       "modelOnly": "options",
@@ -3078,7 +3078,7 @@
     },
     {
       "model": "AcceptedParameter",
-      "id": "number-default-out-of-range",
+      "id": "AcceptedParameter/number-default-out-of-range",
       "source": "reconstructed",
       "valid": false,
       "modelOnly": "default",
@@ -3113,7 +3113,7 @@
     },
     {
       "model": "AcceptedParameter",
-      "id": "integer-default-not-whole",
+      "id": "AcceptedParameter/integer-default-not-whole",
       "source": "reconstructed",
       "valid": false,
       "modelOnly": "default",
@@ -3148,7 +3148,7 @@
     },
     {
       "model": "AcceptedParameter",
-      "id": "no-evidence",
+      "id": "AcceptedParameter/no-evidence",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -3166,7 +3166,7 @@
     },
     {
       "model": "AcceptedParameter",
-      "id": "unknown-key",
+      "id": "AcceptedParameter/unknown-key",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -3201,7 +3201,7 @@
     },
     {
       "model": "AcceptedParameter",
-      "id": "name-not-an-id",
+      "id": "AcceptedParameter/name-not-an-id",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -3235,7 +3235,7 @@
     },
     {
       "model": "ConnectedSource",
-      "id": "github-link-only",
+      "id": "ConnectedSource/github-link-only",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -3255,7 +3255,7 @@
     },
     {
       "model": "ConnectedSource",
-      "id": "obsidian-vault",
+      "id": "ConnectedSource/obsidian-vault",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -3276,7 +3276,7 @@
     },
     {
       "model": "ConnectedSource",
-      "id": "s3-read-only",
+      "id": "ConnectedSource/s3-read-only",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -3293,7 +3293,7 @@
     },
     {
       "model": "ConnectedSource",
-      "id": "ndp-read-only",
+      "id": "ConnectedSource/ndp-read-only",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -3310,7 +3310,7 @@
     },
     {
       "model": "ConnectedSource",
-      "id": "s3-write-enabled",
+      "id": "ConnectedSource/s3-write-enabled",
       "source": "reconstructed",
       "valid": false,
       "modelOnly": "read-only",
@@ -3335,7 +3335,7 @@
     },
     {
       "model": "ConnectedSource",
-      "id": "ndp-write-enabled",
+      "id": "ConnectedSource/ndp-write-enabled",
       "source": "reconstructed",
       "valid": false,
       "modelOnly": "read-only",
@@ -3360,9 +3360,10 @@
     },
     {
       "model": "ConnectedSource",
-      "id": "capabilities-claim-write-mode",
+      "id": "ConnectedSource/capabilities-claim-write-mode",
       "source": "reconstructed",
       "valid": false,
+      "modelOnly": "does not support the selected access mode",
       "payload": {
         "id": "repository",
         "owner": {
@@ -3381,7 +3382,7 @@
     },
     {
       "model": "HostStorageLocations",
-      "id": "posix-root",
+      "id": "HostStorageLocations/posix-root",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -3390,7 +3391,7 @@
     },
     {
       "model": "HostStorageLocations",
-      "id": "windows-models",
+      "id": "HostStorageLocations/windows-models",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -3399,52 +3400,57 @@
     },
     {
       "model": "HostStorageLocations",
-      "id": "filesystem-root",
+      "id": "HostStorageLocations/filesystem-root",
       "source": "reconstructed",
       "valid": false,
+      "modelOnly": "dedicated absolute storage directory",
       "payload": {
         "root": "/"
       }
     },
     {
       "model": "HostStorageLocations",
-      "id": "drive-root",
+      "id": "HostStorageLocations/drive-root",
       "source": "reconstructed",
       "valid": false,
+      "modelOnly": "dedicated absolute storage directory",
       "payload": {
         "root": "C:\\"
       }
     },
     {
       "model": "HostStorageLocations",
-      "id": "relative",
+      "id": "HostStorageLocations/relative",
       "source": "reconstructed",
       "valid": false,
+      "modelOnly": "dedicated absolute storage directory",
       "payload": {
         "root": "relative"
       }
     },
     {
       "model": "HostStorageLocations",
-      "id": "traversal",
+      "id": "HostStorageLocations/traversal",
       "source": "reconstructed",
       "valid": false,
+      "modelOnly": "dedicated absolute storage directory",
       "payload": {
         "root": "/data/../etc"
       }
     },
     {
       "model": "HostStorageLocations",
-      "id": "newline",
+      "id": "HostStorageLocations/newline",
       "source": "reconstructed",
       "valid": false,
+      "modelOnly": "control characters",
       "payload": {
         "root": "/data/\nsecret"
       }
     },
     {
       "model": "ContentSelection",
-      "id": "text",
+      "id": "ContentSelection/text",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -3461,7 +3467,7 @@
     },
     {
       "model": "ContentSelection",
-      "id": "surface-structured",
+      "id": "ContentSelection/surface-structured",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -3489,7 +3495,7 @@
     },
     {
       "model": "ContentSelection",
-      "id": "unknown-field",
+      "id": "ContentSelection/unknown-field",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -3507,7 +3513,7 @@
     },
     {
       "model": "ContentSelection",
-      "id": "reversed-text-range",
+      "id": "ContentSelection/reversed-text-range",
       "source": "reconstructed",
       "valid": false,
       "modelOnly": "end",
@@ -3525,7 +3531,7 @@
     },
     {
       "model": "KnowledgeSnapshot",
-      "id": "empty",
+      "id": "KnowledgeSnapshot/empty",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -3538,7 +3544,7 @@
     },
     {
       "model": "KnowledgeSnapshot",
-      "id": "credential-key",
+      "id": "KnowledgeSnapshot/credential-key",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -3552,7 +3558,7 @@
     },
     {
       "model": "KnowledgeNote",
-      "id": "note",
+      "id": "KnowledgeNote/note",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -3563,7 +3569,7 @@
     },
     {
       "model": "KnowledgeLink",
-      "id": "link",
+      "id": "KnowledgeLink/link",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -3573,7 +3579,7 @@
     },
     {
       "model": "KnowledgeGraphSnapshot",
-      "id": "graph",
+      "id": "KnowledgeGraphSnapshot/graph",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -3597,7 +3603,7 @@
     },
     {
       "model": "KnowledgeSnapshot",
-      "id": "one-note",
+      "id": "KnowledgeSnapshot/one-note",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -3621,7 +3627,7 @@
     },
     {
       "model": "AttentionProfile",
-      "id": "uniform-mean",
+      "id": "AttentionProfile/uniform-mean",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -3640,7 +3646,7 @@
     },
     {
       "model": "AttentionProfile",
-      "id": "decayed-max",
+      "id": "AttentionProfile/decayed-max",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -3659,7 +3665,7 @@
     },
     {
       "model": "AttentionProfile",
-      "id": "zero-decay",
+      "id": "AttentionProfile/zero-decay",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -3678,7 +3684,7 @@
     },
     {
       "model": "AttentionProfile",
-      "id": "unknown-key",
+      "id": "AttentionProfile/unknown-key",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -3698,7 +3704,7 @@
     },
     {
       "model": "AttentionEvidenceInspection",
-      "id": "one-selection",
+      "id": "AttentionEvidenceInspection/one-selection",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -3735,7 +3741,7 @@
     },
     {
       "model": "AttentionEvidenceInspection",
-      "id": "no-selections",
+      "id": "AttentionEvidenceInspection/no-selections",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -3762,7 +3768,7 @@
     },
     {
       "model": "AttentionEvidenceInspection",
-      "id": "too-many-selections",
+      "id": "AttentionEvidenceInspection/too-many-selections",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -4087,7 +4093,7 @@
     },
     {
       "model": "A2UIClientDataModel",
-      "id": "empty",
+      "id": "A2UIClientDataModel/empty",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -4097,7 +4103,7 @@
     },
     {
       "model": "A2UIClientDataModel",
-      "id": "one-surface",
+      "id": "A2UIClientDataModel/one-surface",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -4116,7 +4122,7 @@
     },
     {
       "model": "A2UIClientDataModel",
-      "id": "missing-surfaces",
+      "id": "A2UIClientDataModel/missing-surfaces",
       "source": "reconstructed",
       "valid": false,
       "payload": {
@@ -4125,7 +4131,7 @@
     },
     {
       "model": "A2UIAgentCapabilities",
-      "id": "workspace",
+      "id": "A2UIAgentCapabilities/workspace",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -4139,7 +4145,7 @@
     },
     {
       "model": "A2UIAgentCapabilities",
-      "id": "future-key",
+      "id": "A2UIAgentCapabilities/future-key",
       "source": "reconstructed",
       "valid": true,
       "payload": {
@@ -4150,7 +4156,7 @@
     },
     {
       "model": "ArtifactRecord",
-      "id": "legacy-golden",
+      "id": "ArtifactRecord/legacy-golden",
       "source": "clio-schemas:tests/legacy_golden_json/artifact_record.json",
       "valid": true,
       "payload": {
@@ -4197,7 +4203,7 @@
     },
     {
       "model": "ArtifactVersion",
-      "id": "legacy-golden",
+      "id": "ArtifactVersion/legacy-golden",
       "source": "clio-schemas:tests/legacy_golden_json/artifact_version.json",
       "valid": true,
       "payload": {
@@ -4234,7 +4240,7 @@
     },
     {
       "model": "IdentityEvidence",
-      "id": "legacy-golden",
+      "id": "IdentityEvidence/legacy-golden",
       "source": "clio-schemas:tests/legacy_golden_json/identity_evidence.json",
       "valid": true,
       "payload": {
@@ -4247,7 +4253,7 @@
     },
     {
       "model": "Instrument",
-      "id": "legacy-golden",
+      "id": "Instrument/legacy-golden",
       "source": "clio-schemas:tests/legacy_golden_json/instrument.json",
       "valid": true,
       "payload": {
@@ -4267,7 +4273,7 @@
     },
     {
       "model": "ProvEdge",
-      "id": "legacy-golden",
+      "id": "ProvEdge/legacy-golden",
       "source": "clio-schemas:tests/legacy_golden_json/prov_edge.json",
       "valid": true,
       "payload": {
@@ -4292,7 +4298,7 @@
     },
     {
       "model": "TransformRecord",
-      "id": "legacy-golden",
+      "id": "TransformRecord/legacy-golden",
       "source": "clio-schemas:tests/legacy_golden_json/transform_record.json",
       "valid": true,
       "payload": {
@@ -4395,7 +4401,7 @@
     },
     {
       "model": "EnvironmentRecord",
-      "id": "legacy-golden",
+      "id": "EnvironmentRecord/legacy-golden",
       "source": "clio-schemas:tests/legacy_golden_json/transform_record.json#environment",
       "valid": true,
       "payload": {

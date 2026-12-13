@@ -735,6 +735,7 @@
       "id": "TextField-enabled-includes-without-item",
       "source": "reconstructed",
       "valid": false,
+      "catalogOnly": "function-signature",
       "payload": {
         "version": "v0.9.1",
         "updateComponents": {

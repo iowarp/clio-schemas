@@ -19,6 +19,9 @@ fields, and the wheel ships a contract corpus.
   failed the vendored `client_to_server.json` it is meant to satisfy. The same fix
   covers `createSurface`'s `theme` and `sendDataModel`, `updateDataModel`'s `path`,
   and unset optional component properties.
+- Components no longer write defaults that were never set. An action's function call
+  used to dump `returnType: "boolean"`, which the catalog refuses for an action
+  (`void`). Client capabilities no longer write `inlineCatalogs: null`.
 
 ### Changed
 

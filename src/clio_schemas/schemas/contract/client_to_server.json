@@ -159,7 +159,6 @@
       "id": "action-bare-date-timestamp",
       "source": "reconstructed",
       "valid": false,
-      "modelOnly": "RFC 3339",
       "payload": {
         "version": "v0.9.1",
         "action": {

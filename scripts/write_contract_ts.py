@@ -54,7 +54,7 @@ def render() -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(description="Write generated-ts/contract.check.ts.")
     parser.add_argument("--out", type=Path, default=REPO_ROOT / "generated-ts")
     args = parser.parse_args()
     out: Path = args.out / "contract.check.ts"
