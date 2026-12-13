@@ -52,6 +52,8 @@ from pathlib import Path
 # script is byte-addressed by this commit, so re-running it is reproducible.
 A2UI_COMMIT = "0086493c40b119a4143fe15197006678467cad60"
 A2UI_REPOSITORY = "google/A2UI"
+#: sha256 of the upstream LICENSE at :data:`A2UI_COMMIT`. Update both together.
+A2UI_LICENSE_SHA256 = "cb64c585030539d0efa75d6b675a431db9c5cc92545c51e09462e92143f1a55c"
 
 _RAW_BASE = f"https://raw.githubusercontent.com/{A2UI_REPOSITORY}/{A2UI_COMMIT}"
 _API_CONTENTS_TEMPLATE = (
@@ -284,16 +286,10 @@ def _write_source_manifest(manifest_root: Path, files_meta: dict[str, dict[str, 
     return manifest_path
 
 
-def _write_license_and_notice() -> None:
-    """Download the upstream LICENSE and author the NOTICE file."""
+def _notice_text() -> str:
+    """The locally authored NOTICE, byte-for-byte."""
 
-    license_bytes = _http_get(f"{_RAW_BASE}/LICENSE")
-    PACKAGE_DATA_ROOT.mkdir(parents=True, exist_ok=True)
-    license_path = PACKAGE_DATA_ROOT / "LICENSE"
-    license_path.write_bytes(license_bytes)
-    print(f"vendored LICENSE -> {license_path}")
-
-    notice = (
+    return (
         "A2UI specification vendor notice\n"
         "=================================\n\n"
         f"The files under this directory are vendored verbatim from the\n"
@@ -307,8 +303,19 @@ def _write_license_and_notice() -> None:
         "scripts/vendor_a2ui_spec.py; verify it offline with\n"
         "scripts/vendor_a2ui_spec.py --verify.\n"
     )
+
+
+def _write_license_and_notice() -> None:
+    """Download the upstream LICENSE and author the NOTICE file."""
+
+    license_bytes = _http_get(f"{_RAW_BASE}/LICENSE")
+    PACKAGE_DATA_ROOT.mkdir(parents=True, exist_ok=True)
+    license_path = PACKAGE_DATA_ROOT / "LICENSE"
+    license_path.write_bytes(license_bytes)
+    print(f"vendored LICENSE -> {license_path} (sha256 {sha256_hex(license_bytes)})")
+
     notice_path = PACKAGE_DATA_ROOT / "NOTICE"
-    notice_path.write_text(notice, encoding="utf-8", newline="")
+    notice_path.write_text(_notice_text(), encoding="utf-8", newline="")
     print(f"wrote {notice_path}")
 
 
@@ -341,18 +348,46 @@ def download_and_write(files: list[VendoredFile]) -> None:
 _DEFAULT_MANIFEST_ROOTS = (PACKAGE_DATA_VERSION_ROOT, CORPUS_VERSION_ROOT)
 
 
-def verify(manifest_roots: tuple[Path, ...] = _DEFAULT_MANIFEST_ROOTS) -> int:
-    """Recompute sha256 of every vendored file and compare against SOURCE.json.
+def _verify_license_and_notice(root: Path) -> bool:
+    ok = True
+    license_path = root / "LICENSE"
+    if not license_path.is_file():
+        print(f"ERROR: missing {license_path}", file=sys.stderr)
+        ok = False
+    elif (actual := sha256_hex(license_path.read_bytes())) != A2UI_LICENSE_SHA256:
+        print(
+            f"ERROR: {license_path} sha256 {actual} is not the upstream "
+            f"LICENSE {A2UI_LICENSE_SHA256}",
+            file=sys.stderr,
+        )
+        ok = False
+    notice_path = root / "NOTICE"
+    if not notice_path.is_file() or notice_path.read_bytes() != _notice_text().encode("utf-8"):
+        print(
+            f"ERROR: {notice_path} is missing or differs from the vendored NOTICE", file=sys.stderr
+        )
+        ok = False
+    return ok
 
-    Performs no network access.
+
+def verify(
+    manifest_roots: tuple[Path, ...] = _DEFAULT_MANIFEST_ROOTS,
+    license_root: Path = PACKAGE_DATA_ROOT,
+) -> int:
+    """Check the vendored tree offline against its SOURCE.json manifests.
+
+    Every listed file must exist with its recorded sha256, no file may sit in a
+    vendored root without being listed, and the LICENSE and NOTICE beside the
+    tree must be the pinned upstream LICENSE and the NOTICE this script writes.
 
     Args:
         manifest_roots: Directories whose ``SOURCE.json`` manifests to check.
+        license_root: Directory holding the vendored ``LICENSE`` and ``NOTICE``.
 
     Returns:
-        ``0`` if every listed file exists and matches; ``1`` otherwise.
+        ``0`` if everything matches; ``1`` otherwise.
     """
-    ok = True
+    ok = _verify_license_and_notice(license_root)
     total_checked = 0
     for manifest_root in manifest_roots:
         manifest_path = manifest_root / SOURCE_MANIFEST_NAME
@@ -382,6 +417,13 @@ def verify(manifest_roots: tuple[Path, ...] = _DEFAULT_MANIFEST_ROOTS) -> int:
                     f"ERROR: sha256 mismatch for {file_path}: expected {expected}, got {actual}",
                     file=sys.stderr,
                 )
+                ok = False
+        listed = set(manifest.get("files", {})) | {SOURCE_MANIFEST_NAME}
+        for path in sorted(manifest_root.rglob("*")):
+            if not path.is_file() or "__pycache__" in path.parts:
+                continue
+            if _relative_key(path, manifest_root) not in listed:
+                print(f"ERROR: {path} is not listed in {manifest_path}", file=sys.stderr)
                 ok = False
 
     if ok:

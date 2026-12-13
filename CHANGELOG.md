@@ -2,6 +2,39 @@
 
 ## Unreleased
 
+The schema shape is unchanged. Writers stop emitting `null` for absent optional A2UI
+fields, and the wheel ships a contract corpus.
+
+### Added
+
+- `clio_schemas/schemas/contract/`, shipped in the wheel: the payloads clio-agent,
+  gact-tui and clio-relay exchange (server and client messages, client capabilities,
+  catalog sidecars, components and persisted records), with each row marked as
+  captured from a live run or a consumer fixture, or as reconstructed. Consumers can
+  run the same rows.
+
+### Fixed
+
+- `A2UIClientMessage` no longer dumps `"action": null` or `"error": null`; the dump
+  failed the vendored `client_to_server.json` it is meant to satisfy. The same fix
+  covers `createSurface`'s `theme` and `sendDataModel`, `updateDataModel`'s `path`,
+  and unset optional component properties.
+- Components no longer write defaults that were never set. An action's function call
+  used to dump `returnType: "boolean"`, which the catalog refuses for an action
+  (`void`). Client capabilities no longer write `inlineCatalogs: null`.
+- The generated TypeScript types `updateDataModel`'s `value` as `unknown`. It was an
+  object-only `Value` interface, which refused the strings, numbers, arrays and `null`
+  the wire allows.
+
+### Changed
+
+- CI is narrow and deep. The roughly 1,100 per-feature and per-bug tests are replaced
+  by the contract corpus, read and written back both ways in Python and typechecked
+  against the generated TypeScript. CI also runs the upstream A2UI corpus,
+  generated-TS freshness, the chart guard and preset fixtures gact-tui shares,
+  legacy-record parity, `vendor_a2ui_spec.py --verify` (which now also covers
+  untracked files, LICENSE and NOTICE), and a built-wheel install smoke.
+
 ## [0.9.6] - 2026-12-10
 
 Additive. A reader on 0.9.5 or older refuses a Connect card item with `kind: "provider"`.

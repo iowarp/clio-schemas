@@ -46,6 +46,7 @@ packages = ["src/clio_schemas"]
 artifacts = [
     "src/clio_schemas/schemas/*.json",
     "src/clio_schemas/schemas/a2ui/**",
+    "src/clio_schemas/schemas/contract/**",
     "src/clio_schemas/py.typed",
 ]
 
@@ -65,7 +66,7 @@ line-length = 100
 target-version = "py312"
 # Vendored upstream artifacts (see scripts/vendor_a2ui_spec.py) must stay
 # byte-identical to google/A2UI at the pinned commit — sha256-checked by
-# SOURCE.json / tests/test_a2ui_vendored_integrity.py. Never lint/format them.
+# SOURCE.json / `scripts/vendor_a2ui_spec.py --verify`. Never lint/format them.
 extend-exclude = ["tests/a2ui_corpus"]
 
 [tool.ruff.lint]

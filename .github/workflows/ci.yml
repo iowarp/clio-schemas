@@ -1,7 +1,10 @@
-# Own-repo CI for clio-schemas: lint, typecheck, prove the committed schema
-# artifacts are canonical (match the models under the locked pydantic + their
-# hashes), enforce the version-bump-on-schema-change rule, run the golden
-# round-trip test, and typecheck the generated TypeScript.
+# Own-repo CI for clio-schemas, narrow and deep:
+# - static: lint, typecheck, committed schemas and vendored A2UI files are exact,
+#   version pins and the version-bump rule, and the built wheel installs and
+#   reads its own contract corpus;
+# - contract: the shipped contract corpus (the payloads clio-agent, gact-tui and
+#   clio-relay exchange) read and written both ways in Python, generated TS is
+#   fresh, and the same corpus typechecks against the generated TS types.
 name: ci
 
 on:
@@ -42,6 +45,9 @@ jobs:
       - name: Committed schemas are canonical (models + hashes, locked pydantic)
         run: uv run python -m clio_schemas.export --verify
 
+      - name: Vendored A2UI files match their pinned upstream
+        run: uv run python scripts/vendor_a2ui_spec.py --verify
+
       - name: Version pins agree (pyproject == __version__)
         run: |
           PY=$(uv run python -c "import clio_schemas; print(clio_schemas.__version__)")
@@ -55,7 +61,33 @@ jobs:
           echo "comparing against last published tag: $BASE_TAG"
           uv run python scripts/check_version_bump.py --base "$BASE_TAG"
 
-  roundtrip:
+      - name: Built wheel installs and reads its contract corpus
+        run: |
+          uv build --wheel --out-dir "$RUNNER_TEMP/dist"
+          uv venv --python 3.12 "$RUNNER_TEMP/smoke"
+          uv pip install --python "$RUNNER_TEMP/smoke" "$RUNNER_TEMP"/dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/smoke/bin/python" - <<'PY'
+          import json
+          from importlib.resources import files
+
+          import clio_schemas
+          from clio_schemas.models import EXPORTED_MODELS
+
+          root = files("clio_schemas") / "schemas"
+          assert "site-packages" in str(root), root
+          by_name = {m.__name__: m for m in EXPORTED_MODELS}
+          rows = json.loads((root / "contract" / "records.json").read_text("utf-8"))["rows"]
+          for row in rows:
+              if row["valid"]:
+                  by_name[row["model"]].model_validate(row["payload"])
+          for name in ("server_to_client", "client_to_server", "client_capabilities",
+                       "catalog_sidecars", "components"):
+              json.loads((root / "contract" / f"{name}.json").read_text("utf-8"))
+          print("clio-schemas", clio_schemas.__version__, "wheel OK:", len(rows), "record rows")
+          PY
+
+  contract:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -76,9 +108,14 @@ jobs:
         working-directory: tools/ts-gen
         run: npm ci
 
-      - name: Golden round-trip test (copy schemas -> TS -> byte-compare dir)
-        run: uv run pytest -v
+      - name: Contract corpus, upstream A2UI corpus, generated-TS freshness
+        run: uv run pytest
 
-      - name: Generated TS typechecks
+      - name: Generate TS and the typed contract rows
+        run: |
+          (cd tools/ts-gen && npm run generate)
+          uv run python scripts/write_contract_ts.py
+
+      - name: Generated TS and the contract rows typecheck
         working-directory: tools/ts-gen
-        run: npm run check
+        run: npx tsc -p tsconfig.check.json

@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, SerializerFunctionWrapHandler, model_serializer
 
 from clio_schemas.a2ui.v0_9_1.catalog_file import FunctionDefinition
 
@@ -47,6 +47,15 @@ class _ClientCapabilitiesV09(BaseModel):
 
     supportedCatalogIds: list[str]
     inlineCatalogs: list[InlineCatalog] | None = None
+
+    @model_serializer(mode="wrap")
+    def _omit_absent_inline_catalogs(self, handler: SerializerFunctionWrapHandler) -> Any:
+        """``client_capabilities.json`` types ``inlineCatalogs`` as an array, never ``null``."""
+
+        data = handler(self)
+        if isinstance(data, dict) and data.get("inlineCatalogs", ...) is None:
+            del data["inlineCatalogs"]
+        return data
 
 
 class _AgentCapabilitiesV09(BaseModel):
