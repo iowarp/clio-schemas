@@ -22,6 +22,9 @@ fields, and the wheel ships a contract corpus.
 - Components no longer write defaults that were never set. An action's function call
   used to dump `returnType: "boolean"`, which the catalog refuses for an action
   (`void`). Client capabilities no longer write `inlineCatalogs: null`.
+- The generated TypeScript types `updateDataModel`'s `value` as `unknown`. It was an
+  object-only `Value` interface, which refused the strings, numbers, arrays and `null`
+  the wire allows.
 
 ### Changed
 
