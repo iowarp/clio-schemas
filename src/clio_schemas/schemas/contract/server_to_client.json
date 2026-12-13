@@ -1,0 +1,1061 @@
+{
+  "description": "A2UIServerMessage rows. Read: the vendored server_to_client.json (with the clio-workspace catalog), the model and every component model agree on `valid`. Write: model_dump(mode='json', by_alias=True) validates against both the committed JSON Schema and the wire schema and re-parses equal.",
+  "rows": [
+    {
+      "id": "rig-naca0012-wing-createSurface",
+      "source": "rig:sess_34f39b42a07d",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "createSurface": {
+          "surfaceId": "naca0012-wing",
+          "catalogId": "https://iowarp.ai/a2ui/catalogs/clio-workspace/v1"
+        }
+      }
+    },
+    {
+      "id": "rig-naca0012-wing-updateComponents",
+      "source": "rig:sess_34f39b42a07d",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "updateComponents": {
+          "surfaceId": "naca0012-wing",
+          "components": [
+            {
+              "id": "root",
+              "component": "clio.mesh-viewport.v1",
+              "meshUri": "artifact://artifact_a544f0a8435f49c9aa22fd4266f995fb",
+              "format": "stl",
+              "upAxis": "z",
+              "title": "NACA 0012 | 1000 mm chord, 400 mm span, 8° nose-up",
+              "height": 430,
+              "camera": {
+                "position": [
+                  1150,
+                  -1000,
+                  800
+                ],
+                "target": [
+                  500,
+                  200,
+                  -50
+                ],
+                "up": [
+                  0,
+                  0,
+                  1
+                ],
+                "fov": 38
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rig-wing-cfd-input-createSurface",
+      "source": "rig:sess_34f39b42a07d",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "createSurface": {
+          "surfaceId": "wing-cfd-input",
+          "catalogId": "https://iowarp.ai/a2ui/catalogs/clio-workspace/v1"
+        }
+      }
+    },
+    {
+      "id": "rig-wing-cfd-input-updateComponents",
+      "source": "rig:sess_34f39b42a07d",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "updateComponents": {
+          "surfaceId": "wing-cfd-input",
+          "components": [
+            {
+              "id": "root",
+              "component": "clio.mesh-viewport.v1",
+              "meshUri": "artifact://artifact_f4483d933fa54ceabbc8706ded895d37",
+              "format": "stl",
+              "height": 360,
+              "upAxis": "y",
+              "title": "CFD input geometry (chord units, not a flow result)",
+              "camera": {
+                "position": [
+                  3.2,
+                  2.95,
+                  3.35
+                ],
+                "target": [
+                  2.5,
+                  1.95,
+                  2
+                ],
+                "up": [
+                  0,
+                  1,
+                  0
+                ],
+                "fov": 35
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rig-cu100-seed-preview-createSurface",
+      "source": "rig:sess_5da4b78c2141",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "createSurface": {
+          "surfaceId": "cu100-seed-preview",
+          "catalogId": "https://iowarp.ai/a2ui/catalogs/clio-workspace/v1"
+        }
+      }
+    },
+    {
+      "id": "rig-cu100-seed-preview-updateComponents",
+      "source": "rig:sess_5da4b78c2141",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "updateComponents": {
+          "surfaceId": "cu100-seed-preview",
+          "components": [
+            {
+              "id": "root",
+              "component": "Image",
+              "url": "artifact://artifact_ddd71d0047da4090af796fd653e4dec9",
+              "description": "Four Cu(100) starting structures from the checked coordinates, not optimized or NEB frames",
+              "fit": "contain",
+              "variant": "largeFeature"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "relay-compute-create",
+      "source": "reconstructed:clio-relay-compute-page",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "createSurface": {
+          "surfaceId": "relay-sites",
+          "catalogId": "https://iowarp.ai/a2ui/catalogs/clio-relay-compute/v1"
+        }
+      }
+    },
+    {
+      "id": "relay-compute-page",
+      "source": "reconstructed:clio-relay-compute-page",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "updateComponents": {
+          "surfaceId": "relay-sites",
+          "components": [
+            {
+              "id": "root",
+              "component": "Column",
+              "children": [
+                "page-head",
+                "endpoints"
+              ]
+            },
+            {
+              "id": "page-head",
+              "component": "Row",
+              "children": [
+                "add-open",
+                "defaults-open"
+              ]
+            },
+            {
+              "id": "add-open-text",
+              "component": "Text",
+              "variant": "body",
+              "text": "Add endpoint"
+            },
+            {
+              "id": "add-open",
+              "component": "Button",
+              "child": "add-open-text",
+              "action": {
+                "event": {
+                  "name": "act",
+                  "context": {
+                    "token": "t1",
+                    "values": {
+                      "path": "/add"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "id": "defaults-open-icon",
+              "component": "Icon",
+              "name": "settings"
+            },
+            {
+              "id": "defaults-open",
+              "component": "Button",
+              "child": "defaults-open-icon",
+              "action": {
+                "event": {
+                  "name": "act",
+                  "context": {
+                    "token": "t1",
+                    "values": {
+                      "path": "/add"
+                    }
+                  }
+                }
+              },
+              "variant": "borderless",
+              "accessibility": {
+                "label": "Defaults for new endpoints"
+              }
+            },
+            {
+              "id": "add-dialog",
+              "component": "clio.dialog.v1",
+              "title": "Add endpoint",
+              "open": {
+                "path": "/dialogs/add"
+              },
+              "description": "Pick a site, then how relay reaches it. Test it, then save it.",
+              "trigger": "add-open",
+              "tabs": [
+                {
+                  "id": "catalog",
+                  "title": "Catalog",
+                  "icon": "book",
+                  "child": "catalog"
+                },
+                {
+                  "id": "saved",
+                  "title": "Saved",
+                  "icon": "bookmark",
+                  "child": "saved"
+                },
+                {
+                  "id": "own",
+                  "title": "Your own",
+                  "icon": "link",
+                  "child": "own"
+                }
+              ],
+              "activeTab": {
+                "path": "/add/tab"
+              },
+              "rail": {
+                "steps": [
+                  "Site",
+                  "Protocol",
+                  "Test",
+                  "Save"
+                ],
+                "step": 0,
+                "tabs": [
+                  "catalog"
+                ]
+              },
+              "test": {
+                "label": "Test",
+                "action": {
+                  "event": {
+                    "name": "act",
+                    "context": {
+                      "token": "t1",
+                      "values": {
+                        "path": "/add"
+                      }
+                    }
+                  }
+                }
+              },
+              "cancel": {
+                "label": "Cancel"
+              },
+              "confirm": {
+                "label": "Save endpoint",
+                "action": {
+                  "event": {
+                    "name": "act",
+                    "context": {
+                      "token": "t1",
+                      "values": {
+                        "path": "/add"
+                      }
+                    }
+                  }
+                },
+                "enabled": false
+              },
+              "onClose": {
+                "event": {
+                  "name": "close",
+                  "context": {
+                    "token": "t2"
+                  }
+                }
+              }
+            },
+            {
+              "id": "catalog",
+              "component": "Column",
+              "children": [
+                "add-site"
+              ]
+            },
+            {
+              "id": "add-site",
+              "component": "clio.picker.v1",
+              "label": "Site",
+              "value": {
+                "path": "/add/site"
+              },
+              "items": [
+                {
+                  "value": "alpha",
+                  "title": "Alpha",
+                  "subtitle": "A cluster",
+                  "chips": [
+                    "SSH",
+                    "Globus"
+                  ]
+                },
+                {
+                  "value": "beta",
+                  "title": "Beta",
+                  "subtitle": "",
+                  "meta": "Suggested"
+                }
+              ],
+              "search": "Search sites",
+              "limit": 4,
+              "empty": "No sites match",
+              "error": "Pick a site.",
+              "onPick": {
+                "event": {
+                  "name": "act",
+                  "context": {
+                    "token": "t1",
+                    "values": {
+                      "path": "/add"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "id": "saved",
+              "component": "Column",
+              "children": [
+                "add-saved-list"
+              ]
+            },
+            {
+              "id": "add-saved-list",
+              "component": "clio.picker.v1",
+              "label": "Computer",
+              "value": {
+                "path": "/add/saved"
+              },
+              "items": [
+                {
+                  "value": "clio:a",
+                  "title": "a",
+                  "group": "Made in CLIO",
+                  "cells": {
+                    "user": "me",
+                    "address": "a.example.org:2222",
+                    "protocol": "SSH"
+                  }
+                },
+                {
+                  "value": "ssh:b",
+                  "title": "b",
+                  "group": "From ~/.ssh/config",
+                  "cells": {
+                    "address": "b via gw",
+                    "status": "Tested"
+                  }
+                }
+              ],
+              "search": "Search computers",
+              "variant": "table",
+              "columns": [
+                {
+                  "id": "user",
+                  "title": "User"
+                },
+                {
+                  "id": "address",
+                  "title": "Address"
+                },
+                {
+                  "id": "protocol",
+                  "title": "Protocol",
+                  "filter": true
+                },
+                {
+                  "id": "status",
+                  "title": "Status",
+                  "filter": true
+                }
+              ],
+              "groups": [
+                {
+                  "title": "Made in CLIO"
+                },
+                {
+                  "title": "From ~/.ssh/config",
+                  "note": "Change these in ~/.ssh/config.",
+                  "collapsed": true
+                }
+              ],
+              "onPick": {
+                "event": {
+                  "name": "act",
+                  "context": {
+                    "token": "t1",
+                    "values": {
+                      "path": "/add"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "id": "own",
+              "component": "Column",
+              "children": [
+                "add-own-protocol"
+              ]
+            },
+            {
+              "id": "add-own-protocol",
+              "component": "clio.picker.v1",
+              "label": "Protocol",
+              "value": {
+                "path": "/add/site"
+              },
+              "items": [
+                {
+                  "value": "alpha",
+                  "title": "Alpha"
+                }
+              ],
+              "variant": "select",
+              "hint": "SSH or Globus",
+              "onPick": {
+                "event": {
+                  "name": "act",
+                  "context": {
+                    "token": "t1",
+                    "values": {
+                      "path": "/add"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "id": "defaults-dialog",
+              "component": "clio.dialog.v1",
+              "title": "Defaults for new endpoints",
+              "open": {
+                "path": "/dialogs/defaults"
+              },
+              "trigger": "defaults-open",
+              "content": "defaults-body",
+              "width": "narrow",
+              "cancel": {
+                "label": "Cancel"
+              },
+              "confirm": {
+                "label": "Save",
+                "action": {
+                  "event": {
+                    "name": "act",
+                    "context": {
+                      "token": "t1",
+                      "values": {
+                        "path": "/add"
+                      }
+                    }
+                  }
+                }
+              },
+              "status": {
+                "tone": "negative",
+                "text": "Could not save."
+              },
+              "accessibility": {
+                "label": "Defaults"
+              },
+              "weight": 1
+            },
+            {
+              "id": "defaults-body",
+              "component": "Column",
+              "children": []
+            },
+            {
+              "id": "endpoints",
+              "component": "clio.choice-table.v1",
+              "label": "Endpoints",
+              "columns": [
+                {
+                  "id": "protocol",
+                  "title": "Protocol",
+                  "help": "How relay reaches the endpoint.",
+                  "options": [
+                    {
+                      "value": "ssh",
+                      "label": "SSH",
+                      "icon": "terminal"
+                    },
+                    {
+                      "value": "globus",
+                      "label": "Globus",
+                      "icon": "public"
+                    }
+                  ]
+                },
+                {
+                  "id": "security",
+                  "title": "Security",
+                  "options": [
+                    {
+                      "value": "guarded",
+                      "label": "Guarded",
+                      "icon": "lock",
+                      "tone": "positive"
+                    },
+                    {
+                      "value": "open",
+                      "label": "Open",
+                      "icon": "lockOpen",
+                      "tone": "warning"
+                    }
+                  ]
+                }
+              ],
+              "rows": [
+                {
+                  "id": "alpha",
+                  "title": "Alpha",
+                  "subtitle": "alpha.example",
+                  "caption": "The last test found it ready",
+                  "error": "Could not save.",
+                  "values": {
+                    "protocol": "ssh",
+                    "security": "guarded"
+                  },
+                  "options": {
+                    "protocol": [
+                      "ssh"
+                    ]
+                  },
+                  "inherited": [
+                    "security"
+                  ],
+                  "context": {
+                    "token": "t3"
+                  },
+                  "menu": [
+                    {
+                      "id": "test",
+                      "label": "Test",
+                      "action": {
+                        "event": {
+                          "name": "act",
+                          "context": {
+                            "token": "t1",
+                            "values": {
+                              "path": "/add"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "id": "remove",
+                      "label": "Remove",
+                      "destructive": true,
+                      "action": {
+                        "event": {
+                          "name": "act",
+                          "context": {
+                            "token": "t1",
+                            "values": {
+                              "path": "/add"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ],
+              "onChoose": {
+                "event": {
+                  "name": "set",
+                  "context": {}
+                }
+              },
+              "empty": "No endpoints yet"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "TextField-enabled-literal",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "updateComponents": {
+          "surfaceId": "relay-sites",
+          "components": [
+            {
+              "id": "limit",
+              "component": "TextField",
+              "label": "Limit",
+              "variant": "number",
+              "value": {
+                "path": "/add/limit"
+              },
+              "enabled": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "TextField-enabled-bound",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "updateComponents": {
+          "surfaceId": "relay-sites",
+          "components": [
+            {
+              "id": "limit",
+              "component": "TextField",
+              "label": "Limit",
+              "variant": "number",
+              "value": {
+                "path": "/add/limit"
+              },
+              "enabled": {
+                "path": "/add/limitOn"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "TextField-enabled-includes",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "updateComponents": {
+          "surfaceId": "relay-sites",
+          "components": [
+            {
+              "id": "limit",
+              "component": "TextField",
+              "label": "Limit",
+              "variant": "number",
+              "value": {
+                "path": "/add/limit"
+              },
+              "enabled": {
+                "call": "includes",
+                "args": {
+                  "value": {
+                    "path": "/add/spend"
+                  },
+                  "item": "above"
+                },
+                "returnType": "boolean"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "TextField-enabled-includes-literal-list",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "updateComponents": {
+          "surfaceId": "relay-sites",
+          "components": [
+            {
+              "id": "limit",
+              "component": "TextField",
+              "label": "Limit",
+              "variant": "number",
+              "value": {
+                "path": "/add/limit"
+              },
+              "enabled": {
+                "call": "includes",
+                "args": {
+                  "value": [
+                    "a",
+                    "above"
+                  ],
+                  "item": "above"
+                },
+                "returnType": "boolean"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "TextField-enabled-includes-without-item",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "version": "v0.9.1",
+        "updateComponents": {
+          "surfaceId": "relay-sites",
+          "components": [
+            {
+              "id": "limit",
+              "component": "TextField",
+              "label": "Limit",
+              "variant": "number",
+              "value": {
+                "path": "/add/limit"
+              },
+              "enabled": {
+                "call": "includes",
+                "args": {
+                  "value": {
+                    "path": "/add/spend"
+                  }
+                },
+                "returnType": "boolean"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "TextField-enabled-unknown-function",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "version": "v0.9.1",
+        "updateComponents": {
+          "surfaceId": "relay-sites",
+          "components": [
+            {
+              "id": "limit",
+              "component": "TextField",
+              "label": "Limit",
+              "variant": "number",
+              "value": {
+                "path": "/add/limit"
+              },
+              "enabled": {
+                "call": "contains",
+                "args": {
+                  "value": {
+                    "path": "/add/spend"
+                  },
+                  "item": "x"
+                },
+                "returnType": "boolean"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "createSurface-theme",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "createSurface": {
+          "surfaceId": "s",
+          "catalogId": "https://iowarp.ai/a2ui/catalogs/clio-workspace/v1",
+          "theme": {
+            "primaryColor": "#000000"
+          },
+          "sendDataModel": true
+        }
+      }
+    },
+    {
+      "id": "updateDataModel-set",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "updateDataModel": {
+          "surfaceId": "s",
+          "path": "/selection/stations",
+          "value": {
+            "field": "station",
+            "values": [
+              "GNSS01",
+              7
+            ],
+            "source": "chart_1"
+          }
+        }
+      }
+    },
+    {
+      "id": "updateDataModel-replace-with-null",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "updateDataModel": {
+          "surfaceId": "s",
+          "path": "/k",
+          "value": null
+        }
+      }
+    },
+    {
+      "id": "updateDataModel-delete",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "version": "v0.9",
+        "updateDataModel": {
+          "surfaceId": "s",
+          "path": "/k"
+        }
+      }
+    },
+    {
+      "id": "updateDataModel-whole-model",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "updateDataModel": {
+          "surfaceId": "s",
+          "value": {
+            "iso": 0.4
+          }
+        }
+      }
+    },
+    {
+      "id": "deleteSurface",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "deleteSurface": {
+          "surfaceId": "s"
+        }
+      }
+    },
+    {
+      "id": "no-operation",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "version": "v0.9.1"
+      }
+    },
+    {
+      "id": "two-operations",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "version": "v0.9.1",
+        "createSurface": {
+          "surfaceId": "s",
+          "catalogId": "https://iowarp.ai/a2ui/catalogs/clio-workspace/v1"
+        },
+        "deleteSurface": {
+          "surfaceId": "s"
+        }
+      }
+    },
+    {
+      "id": "unknown-version",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "version": "v0.8",
+        "deleteSurface": {
+          "surfaceId": "s"
+        }
+      }
+    },
+    {
+      "id": "component-outside-the-catalog",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "version": "v0.9.1",
+        "updateComponents": {
+          "surfaceId": "s",
+          "components": [
+            {
+              "id": "root",
+              "component": "Checkbox",
+              "label": "x",
+              "value": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "createSurface-theme-not-a-color-0",
+      "source": "reconstructed",
+      "valid": false,
+      "catalogOnly": "theme",
+      "payload": {
+        "version": "v0.9.1",
+        "createSurface": {
+          "surfaceId": "s",
+          "catalogId": "https://iowarp.ai/a2ui/catalogs/clio-workspace/v1",
+          "theme": {
+            "primaryColor": "#000000",
+            "agentDisplayName": "CLIO Security"
+          }
+        }
+      }
+    },
+    {
+      "id": "createSurface-theme-not-a-color-1",
+      "source": "reconstructed",
+      "valid": false,
+      "catalogOnly": "theme",
+      "payload": {
+        "version": "v0.9.1",
+        "createSurface": {
+          "surfaceId": "s",
+          "catalogId": "https://iowarp.ai/a2ui/catalogs/clio-workspace/v1",
+          "theme": {
+            "iconUrl": "javascript:alert(1)"
+          }
+        }
+      }
+    },
+    {
+      "id": "createSurface-theme-not-a-color-2",
+      "source": "reconstructed",
+      "valid": false,
+      "catalogOnly": "theme",
+      "payload": {
+        "version": "v0.9.1",
+        "createSurface": {
+          "surfaceId": "s",
+          "catalogId": "https://iowarp.ai/a2ui/catalogs/clio-workspace/v1",
+          "theme": {
+            "anything": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "chart-table-map-share-one-selection",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "updateComponents": {
+          "surfaceId": "s",
+          "components": [
+            {
+              "id": "root",
+              "component": "Column",
+              "children": [
+                "chart",
+                "table",
+                "map"
+              ]
+            },
+            {
+              "id": "chart",
+              "component": "clio.chart.v1",
+              "preset": "trajectories",
+              "xField": "t",
+              "xType": "temporal",
+              "yField": "disp_mm",
+              "entityField": "station",
+              "dataUri": "artifact://artifact_runs01",
+              "dataQuery": {
+                "columns": [
+                  "t",
+                  "disp_mm",
+                  "station"
+                ],
+                "limit": 5000
+              },
+              "selection": {
+                "path": "/selection/stations"
+              }
+            },
+            {
+              "id": "table",
+              "component": "clio.data-table.v1",
+              "columns": [
+                "station"
+              ],
+              "rows": [
+                {
+                  "station": "GNSS01"
+                }
+              ],
+              "selection": {
+                "path": "/selection/stations"
+              },
+              "selectionField": "station"
+            },
+            {
+              "id": "map",
+              "component": "clio.map.v1",
+              "points": [
+                {
+                  "id": "GNSS01",
+                  "label": "GNSS01",
+                  "latitude": 34.1,
+                  "longitude": -118.3
+                }
+              ],
+              "selection": {
+                "path": "/selection/stations"
+              },
+              "selectionField": "station"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

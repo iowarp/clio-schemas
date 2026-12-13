@@ -1,0 +1,5095 @@
+{
+  "description": "Component rows. `valid` means the clio-workspace catalog and the component model agree; `modelOnly` names a rule only the model enforces, `catalogOnly` one only the rendered catalog enforces.",
+  "rows": [
+    {
+      "id": "Text-dynamic-binding",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "text_1",
+        "component": "Text",
+        "text": {
+          "path": "/summary"
+        },
+        "accessibility": {
+          "label": {
+            "path": "/summaryLabel"
+          }
+        }
+      }
+    },
+    {
+      "id": "Button-event-action",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "button_1",
+        "component": "Button",
+        "child": "text_1",
+        "action": {
+          "event": {
+            "name": "agent.submit",
+            "context": {
+              "prompt": {
+                "path": "/prompt"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "MeshViewport-bound-field-toggle",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "vp_1",
+        "component": "clio.mesh-viewport.v1",
+        "title": "Baseline",
+        "meshUri": "artifact://artifact_abc123",
+        "field": "S_MISES",
+        "showField": {
+          "path": "/showStress"
+        },
+        "syncGroup": "compare",
+        "upAxis": "y"
+      }
+    },
+    {
+      "id": "MeshViewport-threshold-frames-camera",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "vp_2",
+        "component": "clio.mesh-viewport.v1",
+        "meshUri": "artifact://artifact_design",
+        "field": "DENSITY",
+        "frame": {
+          "path": "/cycle"
+        },
+        "thresholdField": "DENSITY",
+        "thresholdMin": {
+          "path": "/iso"
+        },
+        "thresholdMax": 1,
+        "camera": {
+          "path": "/camera"
+        }
+      }
+    },
+    {
+      "id": "Slider-fractional-step",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "iso",
+        "component": "clio.slider.v1",
+        "label": "Density threshold",
+        "min": 0,
+        "max": 1,
+        "step": 0.01,
+        "unit": "",
+        "value": {
+          "path": "/iso"
+        }
+      }
+    },
+    {
+      "id": "Grid-columns-gap-at-the-inclusive-max",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "grid_1",
+        "component": "Grid",
+        "children": [
+          "text_1"
+        ],
+        "columns": 12,
+        "gap": 12
+      }
+    },
+    {
+      "id": "DataTable-selection-bound",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "t1",
+        "component": "clio.data-table.v1",
+        "columns": [
+          "station"
+        ],
+        "rows": [
+          {
+            "station": "GNSS01"
+          }
+        ],
+        "selection": {
+          "path": "/selection/stations"
+        },
+        "selectionField": "station"
+      }
+    },
+    {
+      "id": "DataTable-selection-legacy-string",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "t1",
+        "component": "clio.data-table.v1",
+        "columns": [
+          "station"
+        ],
+        "rows": [
+          {
+            "station": "GNSS01"
+          }
+        ],
+        "selection": "single"
+      }
+    },
+    {
+      "id": "Map-selected-and-selection-bound",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "map1",
+        "component": "clio.map.v1",
+        "points": [
+          {
+            "id": "s1",
+            "label": "GNSS01",
+            "latitude": 34.1,
+            "longitude": -118.3
+          }
+        ],
+        "selected": "s1",
+        "selection": {
+          "path": "/selection/stations"
+        },
+        "selectionField": "station"
+      }
+    },
+    {
+      "id": "Chart-study-measurements-source",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "law",
+        "component": "clio.chart.v1",
+        "preset": "scatter",
+        "xField": "condition.n",
+        "yField": "value",
+        "entityField": "branch",
+        "dataUri": "study://e_abc123/measurements"
+      }
+    },
+    {
+      "id": "DataTable-study-records-source",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "board",
+        "component": "clio.data-table.v1",
+        "dataUri": "study://e_abc123/records/board"
+      }
+    },
+    {
+      "id": "MeshViewport-meshUri-bound-to-selection",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "vp_sel",
+        "component": "clio.mesh-viewport.v1",
+        "meshUri": {
+          "path": "/selection/case/values/0"
+        }
+      }
+    },
+    {
+      "id": "Workflow-node-opens-a-view-and-selected-is-bound",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "tree",
+        "component": "clio.workflow.v1",
+        "nodes": [
+          {
+            "id": "b1",
+            "label": "Branch 1",
+            "action": {
+              "functionCall": {
+                "call": "openView",
+                "args": {
+                  "view": "e_0123456789ab"
+                },
+                "returnType": "void"
+              }
+            }
+          }
+        ],
+        "edges": [],
+        "selected": {
+          "path": "/selection/branch/values/0"
+        }
+      }
+    },
+    {
+      "id": "Button-openView-with-selection",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "go",
+        "component": "Button",
+        "child": "label",
+        "action": {
+          "functionCall": {
+            "call": "openView",
+            "args": {
+              "view": "artifact://artifact_dash1",
+              "selection": {
+                "key": "case",
+                "field": "case",
+                "values": [
+                  "c07"
+                ]
+              }
+            },
+            "returnType": "void"
+          }
+        }
+      }
+    },
+    {
+      "id": "DataTable-named-artifact-at-latest",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "status",
+        "component": "clio.data-table.v1",
+        "dataUri": "artifact://ws_lab/data/status.csv@latest"
+      }
+    },
+    {
+      "id": "Chart-named-artifact-at-latest",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "temps",
+        "component": "clio.chart.v1",
+        "preset": "scatter",
+        "xField": "t",
+        "yField": "nozzle_c",
+        "entityField": "printer",
+        "dataUri": "artifact://ws_lab/data/status.csv@latest"
+      }
+    },
+    {
+      "id": "Grid-gap-exceeds-the-client-cap",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "grid_1",
+        "component": "Grid",
+        "children": [
+          "text_1"
+        ],
+        "gap": 13
+      }
+    },
+    {
+      "id": "Grid-columns-exceeds-the-client-cap",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "grid_1",
+        "component": "Grid",
+        "children": [
+          "text_1"
+        ],
+        "columns": 13
+      }
+    },
+    {
+      "id": "List-unsupported-property",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "list_1",
+        "component": "List",
+        "children": [
+          "text_1"
+        ],
+        "listStyle": "invented"
+      }
+    },
+    {
+      "id": "TextField-unsupported-property",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "field_1",
+        "component": "TextField",
+        "label": "Query",
+        "value": "value",
+        "isValid": true
+      }
+    },
+    {
+      "id": "MeshViewport-filesystem-path",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "vp_1",
+        "component": "clio.mesh-viewport.v1",
+        "meshUri": "/scratch/run/part.glb"
+      }
+    },
+    {
+      "id": "MeshViewport-inline-geometry",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "vp_1",
+        "component": "clio.mesh-viewport.v1",
+        "meshUri": "artifact://artifact_abc123",
+        "vertices": [
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "DataTable-selection-literal-object",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "t1",
+        "component": "clio.data-table.v1",
+        "columns": [
+          "station"
+        ],
+        "rows": [
+          {
+            "station": "GNSS01"
+          }
+        ],
+        "selection": {
+          "field": "station",
+          "values": [
+            "GNSS01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "Map-selection-literal-object",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "map1",
+        "component": "clio.map.v1",
+        "points": [
+          {
+            "id": "s1",
+            "label": "GNSS01",
+            "latitude": 34.1,
+            "longitude": -118.3
+          }
+        ],
+        "selection": {
+          "field": "station",
+          "values": [
+            "GNSS01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "Map-selection-malformed-binding",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "map1",
+        "component": "clio.map.v1",
+        "points": [
+          {
+            "id": "s1",
+            "label": "GNSS01",
+            "latitude": 34.1,
+            "longitude": -118.3
+          }
+        ],
+        "selection": {
+          "path": "/selection/stations",
+          "extra": 1
+        }
+      }
+    },
+    {
+      "id": "DataTable-unknown-study-source",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "bad",
+        "component": "clio.data-table.v1",
+        "dataUri": "study://e_abc123/notes"
+      }
+    },
+    {
+      "id": "MeshViewport-meshUri-not-an-artifact",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "vp_bad",
+        "component": "clio.mesh-viewport.v1",
+        "meshUri": "https://example.com/mesh.stl"
+      }
+    },
+    {
+      "id": "DataTable-named-artifact-at-a-version",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "pinned_name",
+        "component": "clio.data-table.v1",
+        "dataUri": "artifact://ws_lab/data/status.csv@v3"
+      }
+    },
+    {
+      "id": "DataTable-named-artifact-without-latest",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "bare_name",
+        "component": "clio.data-table.v1",
+        "dataUri": "artifact://ws_lab/data/status.csv"
+      }
+    },
+    {
+      "id": "TextField-required-check",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "field_1",
+        "component": "TextField",
+        "label": "Name",
+        "checks": [
+          {
+            "condition": {
+              "call": "required",
+              "args": {
+                "value": {
+                  "path": "/name"
+                }
+              },
+              "returnType": "boolean"
+            },
+            "message": "Required"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Text-formatString-call",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "text_1",
+        "component": "Text",
+        "text": {
+          "call": "formatString",
+          "args": {
+            "value": "x"
+          },
+          "returnType": "string"
+        }
+      }
+    },
+    {
+      "id": "Text-unknown-function",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "text_1",
+        "component": "Text",
+        "text": {
+          "call": "nope",
+          "args": {},
+          "returnType": "string"
+        }
+      }
+    },
+    {
+      "id": "TextField-validationRegexp",
+      "source": "reconstructed",
+      "valid": false,
+      "catalogOnly": "redos",
+      "payload": {
+        "id": "f",
+        "component": "TextField",
+        "label": "Phone",
+        "validationRegexp": "^(a+)+$"
+      }
+    },
+    {
+      "id": "Button-regex-check",
+      "source": "reconstructed",
+      "valid": false,
+      "catalogOnly": "redos",
+      "payload": {
+        "id": "b",
+        "component": "Button",
+        "child": "t",
+        "action": {
+          "event": {
+            "name": "go"
+          }
+        },
+        "checks": [
+          {
+            "condition": {
+              "call": "regex",
+              "args": {
+                "value": "aaaa!",
+                "pattern": "^(a+)+$"
+              }
+            },
+            "message": "m"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Map-inline-valid",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "m",
+        "component": "clio.map.v1",
+        "points": [
+          {
+            "id": "p",
+            "label": "GNSS01",
+            "latitude": 34.1,
+            "longitude": -118.3
+          }
+        ]
+      }
+    },
+    {
+      "id": "Map-dataUri-valid",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "m",
+        "component": "clio.map.v1",
+        "dataUri": "artifact://artifact_stations01",
+        "latitudeField": "lat",
+        "longitudeField": "lon",
+        "labelField": "station"
+      }
+    },
+    {
+      "id": "Map-dataUri-with-dataQuery-and-optional-fields",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "m",
+        "component": "clio.map.v1",
+        "dataUri": "artifact://artifact_stations01",
+        "latitudeField": "lat",
+        "longitudeField": "lon",
+        "labelField": "station",
+        "idField": "id",
+        "detailField": "detail",
+        "categoryField": "network",
+        "dataQuery": {
+          "limit": 500,
+          "filter": [
+            {
+              "column": "network",
+              "op": "eq",
+              "value": "CI"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "Map-both-points-and-dataUri-invalid",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "m",
+        "component": "clio.map.v1",
+        "points": [
+          {
+            "id": "p",
+            "label": "GNSS01",
+            "latitude": 34.1,
+            "longitude": -118.3
+          }
+        ],
+        "dataUri": "artifact://artifact_stations01",
+        "latitudeField": "lat",
+        "longitudeField": "lon",
+        "labelField": "station"
+      }
+    },
+    {
+      "id": "Map-neither-points-nor-dataUri-invalid",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "m",
+        "component": "clio.map.v1"
+      }
+    },
+    {
+      "id": "Map-dataUri-missing-longitudeField-and-labelField",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "m",
+        "component": "clio.map.v1",
+        "dataUri": "artifact://artifact_stations01",
+        "latitudeField": "lat"
+      }
+    },
+    {
+      "id": "Map-dataQuery-without-dataUri-invalid",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "m",
+        "component": "clio.map.v1",
+        "points": [
+          {
+            "id": "p",
+            "label": "GNSS01",
+            "latitude": 34.1,
+            "longitude": -118.3
+          }
+        ],
+        "dataQuery": {
+          "limit": 5
+        }
+      }
+    },
+    {
+      "id": "Map-selection-bound-without-selectionField-invalid",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "m",
+        "component": "clio.map.v1",
+        "points": [
+          {
+            "id": "p",
+            "label": "GNSS01",
+            "latitude": 34.1,
+            "longitude": -118.3
+          }
+        ],
+        "selection": {
+          "path": "/selection/stations"
+        }
+      }
+    },
+    {
+      "id": "Map-selection-bound-with-selectionField-valid",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "m",
+        "component": "clio.map.v1",
+        "points": [
+          {
+            "id": "p",
+            "label": "GNSS01",
+            "latitude": 34.1,
+            "longitude": -118.3
+          }
+        ],
+        "selection": {
+          "path": "/selection/stations"
+        },
+        "selectionField": "station"
+      }
+    },
+    {
+      "id": "Table-inline-valid",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "t",
+        "component": "clio.data-table.v1",
+        "columns": [
+          "station"
+        ],
+        "rows": [
+          {
+            "station": "GNSS01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Table-dataUri-valid-columns-omitted",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "t",
+        "component": "clio.data-table.v1",
+        "dataUri": "artifact://artifact_stations01"
+      }
+    },
+    {
+      "id": "Table-dataUri-with-dataQuery",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "t",
+        "component": "clio.data-table.v1",
+        "dataUri": "artifact://artifact_stations01",
+        "dataQuery": {
+          "columns": [
+            "station",
+            "displacement_mm"
+          ],
+          "limit": 500
+        }
+      }
+    },
+    {
+      "id": "Table-both-rows-and-dataUri-invalid",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "t",
+        "component": "clio.data-table.v1",
+        "columns": [
+          "station"
+        ],
+        "rows": [
+          {
+            "station": "GNSS01"
+          }
+        ],
+        "dataUri": "artifact://artifact_stations01"
+      }
+    },
+    {
+      "id": "Table-neither-rows-nor-dataUri-invalid",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "t",
+        "component": "clio.data-table.v1"
+      }
+    },
+    {
+      "id": "Table-inline-rows-missing-required-columns",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "t",
+        "component": "clio.data-table.v1",
+        "rows": [
+          {
+            "station": "GNSS01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Table-dataQuery-without-dataUri-invalid",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "t",
+        "component": "clio.data-table.v1",
+        "columns": [
+          "station"
+        ],
+        "rows": [
+          {
+            "station": "GNSS01"
+          }
+        ],
+        "dataQuery": {
+          "limit": 5
+        }
+      }
+    },
+    {
+      "id": "Table-selection-bound-without-selectionField-invalid",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "t",
+        "component": "clio.data-table.v1",
+        "columns": [
+          "station"
+        ],
+        "rows": [
+          {
+            "station": "GNSS01"
+          }
+        ],
+        "selection": {
+          "path": "/selection/stations"
+        }
+      }
+    },
+    {
+      "id": "Table-selection-bound-with-selectionField-valid",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "t",
+        "component": "clio.data-table.v1",
+        "columns": [
+          "station"
+        ],
+        "rows": [
+          {
+            "station": "GNSS01"
+          }
+        ],
+        "selection": {
+          "path": "/selection/stations"
+        },
+        "selectionField": "station"
+      }
+    },
+    {
+      "id": "Table-selection-legacy-string-needs-no-selectionField",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "t",
+        "component": "clio.data-table.v1",
+        "columns": [
+          "station"
+        ],
+        "rows": [
+          {
+            "station": "GNSS01"
+          }
+        ],
+        "selection": "single"
+      }
+    },
+    {
+      "id": "Workflow-inline-valid",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "w",
+        "component": "clio.workflow.v1",
+        "nodes": [
+          {
+            "id": "fetch",
+            "label": "Fetch"
+          }
+        ],
+        "edges": []
+      }
+    },
+    {
+      "id": "Workflow-dataUri-valid",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "w",
+        "component": "clio.workflow.v1",
+        "dataUri": "artifact://artifact_stations01"
+      }
+    },
+    {
+      "id": "Workflow-both-inline-and-dataUri-invalid",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "w",
+        "component": "clio.workflow.v1",
+        "nodes": [
+          {
+            "id": "fetch",
+            "label": "Fetch"
+          }
+        ],
+        "edges": [],
+        "dataUri": "artifact://artifact_stations01"
+      }
+    },
+    {
+      "id": "Workflow-neither-inline-nor-dataUri-invalid",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "w",
+        "component": "clio.workflow.v1"
+      }
+    },
+    {
+      "id": "Workflow-nodes-without-edges-invalid",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "w",
+        "component": "clio.workflow.v1",
+        "nodes": [
+          {
+            "id": "fetch",
+            "label": "Fetch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Code-inline-valid",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "c",
+        "component": "clio.code.v1",
+        "code": "print(1)",
+        "language": "python"
+      }
+    },
+    {
+      "id": "Code-dataUri-valid",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "c",
+        "component": "clio.code.v1",
+        "dataUri": "artifact://artifact_stations01",
+        "language": "python"
+      }
+    },
+    {
+      "id": "Code-both-code-and-dataUri-invalid",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "c",
+        "component": "clio.code.v1",
+        "code": "print(1)",
+        "dataUri": "artifact://artifact_stations01",
+        "language": "python"
+      }
+    },
+    {
+      "id": "Code-neither-code-nor-dataUri-invalid",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "c",
+        "component": "clio.code.v1",
+        "language": "python"
+      }
+    },
+    {
+      "id": "Code-dataUri-missing-required-language",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "c",
+        "component": "clio.code.v1",
+        "dataUri": "artifact://artifact_stations01"
+      }
+    },
+    {
+      "id": "Mermaid-inline-valid",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "d",
+        "component": "clio.mermaid.v1",
+        "source": "graph TD; A-->B;"
+      }
+    },
+    {
+      "id": "Mermaid-dataUri-valid",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "d",
+        "component": "clio.mermaid.v1",
+        "dataUri": "artifact://artifact_stations01"
+      }
+    },
+    {
+      "id": "Mermaid-both-source-and-dataUri-invalid",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "d",
+        "component": "clio.mermaid.v1",
+        "source": "graph TD;",
+        "dataUri": "artifact://artifact_stations01"
+      }
+    },
+    {
+      "id": "Mermaid-neither-source-nor-dataUri-invalid",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "d",
+        "component": "clio.mermaid.v1"
+      }
+    },
+    {
+      "id": "Diff-inline-valid",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "df",
+        "component": "clio.diff.v1",
+        "path": "src/model.py",
+        "diff": "@@ -1 +1 @@"
+      }
+    },
+    {
+      "id": "Diff-dataUri-valid",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "df",
+        "component": "clio.diff.v1",
+        "path": "src/model.py",
+        "dataUri": "artifact://artifact_stations01"
+      }
+    },
+    {
+      "id": "Diff-both-diff-and-dataUri-invalid",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "df",
+        "component": "clio.diff.v1",
+        "path": "src/model.py",
+        "diff": "@@ -1 +1 @@",
+        "dataUri": "artifact://artifact_stations01"
+      }
+    },
+    {
+      "id": "Diff-neither-diff-nor-dataUri-invalid",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "df",
+        "component": "clio.diff.v1",
+        "path": "src/model.py"
+      }
+    },
+    {
+      "id": "Diff-missing-required-path",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "df",
+        "component": "clio.diff.v1",
+        "diff": "@@ -1 +1 @@"
+      }
+    },
+    {
+      "id": "DataQuery-shape-0",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "t",
+        "component": "clio.data-table.v1",
+        "dataUri": "artifact://artifact_stations01",
+        "dataQuery": {
+          "limit": 500
+        }
+      }
+    },
+    {
+      "id": "DataQuery-shape-1",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "t",
+        "component": "clio.data-table.v1",
+        "dataUri": "artifact://artifact_stations01",
+        "dataQuery": {
+          "columns": [
+            "a",
+            "b"
+          ],
+          "limit": 10
+        }
+      }
+    },
+    {
+      "id": "DataQuery-shape-2",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "t",
+        "component": "clio.data-table.v1",
+        "dataUri": "artifact://artifact_stations01",
+        "dataQuery": {
+          "columns": [
+            "station",
+            "t",
+            "v",
+            "network"
+          ],
+          "filter": [
+            {
+              "column": "network",
+              "op": "in",
+              "value": [
+                "CI",
+                "NC"
+              ]
+            }
+          ],
+          "aggregate": {
+            "groupBy": [
+              "station"
+            ],
+            "metrics": [
+              {
+                "column": "v",
+                "fn": "mean"
+              }
+            ]
+          },
+          "downsample": {
+            "mode": "per_entity_lttb",
+            "entityColumn": "station",
+            "x": "t",
+            "y": "v"
+          },
+          "limit": 5000
+        }
+      }
+    },
+    {
+      "id": "DataQuery-shape-3",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "t",
+        "component": "clio.data-table.v1",
+        "dataUri": "artifact://artifact_stations01",
+        "dataQuery": {
+          "limit": 0
+        }
+      }
+    },
+    {
+      "id": "DataQuery-shape-4",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "t",
+        "component": "clio.data-table.v1",
+        "dataUri": "artifact://artifact_stations01",
+        "dataQuery": {
+          "columns": []
+        }
+      }
+    },
+    {
+      "id": "DataQuery-shape-5",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "t",
+        "component": "clio.data-table.v1",
+        "dataUri": "artifact://artifact_stations01",
+        "dataQuery": {
+          "downsample": {
+            "mode": "per_entity_lttb"
+          }
+        }
+      }
+    },
+    {
+      "id": "map-full",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "m",
+        "component": "clio.layered-map.v1",
+        "layers": [
+          {
+            "id": "sst",
+            "kind": "grid",
+            "label": "SST",
+            "gridUri": "artifact://artifact_grid01",
+            "variable": "analysed_sst",
+            "colormap": "balance",
+            "valueRange": [
+              -3,
+              3
+            ]
+          },
+          {
+            "id": "ev",
+            "kind": "tracks",
+            "label": "Events",
+            "dataUri": "artifact://artifact_table01",
+            "latitudeField": "lat",
+            "longitudeField": "lon",
+            "idField": "event",
+            "trackField": "event",
+            "timeField": "time"
+          }
+        ],
+        "time": {
+          "path": "/selection/time"
+        },
+        "timeField": "time",
+        "selection": {
+          "path": "/selection/event"
+        },
+        "selectionField": "event",
+        "draw": {
+          "mode": "path",
+          "value": {
+            "path": "/view/path"
+          }
+        }
+      }
+    },
+    {
+      "id": "map-editable",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "m",
+        "component": "clio.layered-map.v1",
+        "layers": [
+          {
+            "id": "st",
+            "kind": "points",
+            "label": "Stations",
+            "dataUri": "artifact://artifact_table01",
+            "latitudeField": "lat",
+            "longitudeField": "lon",
+            "idField": "name",
+            "editable": true
+          }
+        ],
+        "edits": {
+          "path": "/view/stations"
+        }
+      }
+    },
+    {
+      "id": "map-grid-two-sources",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "m",
+        "component": "clio.layered-map.v1",
+        "layers": [
+          {
+            "id": "sst",
+            "kind": "grid",
+            "label": "SST",
+            "gridUri": "artifact://artifact_grid01",
+            "variable": "analysed_sst",
+            "colormap": "balance",
+            "valueRange": [
+              -3,
+              3
+            ],
+            "dataUri": "artifact://artifact_table01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "map-grid-no-variable",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "m",
+        "component": "clio.layered-map.v1",
+        "layers": [
+          {
+            "id": "sst",
+            "kind": "grid",
+            "label": "SST",
+            "gridUri": "artifact://artifact_grid01",
+            "colormap": "balance",
+            "valueRange": [
+              -3,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "map-tracks-no-track",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "m",
+        "component": "clio.layered-map.v1",
+        "layers": [
+          {
+            "id": "ev",
+            "kind": "tracks",
+            "label": "Events",
+            "dataUri": "artifact://artifact_table01",
+            "latitudeField": "lat",
+            "longitudeField": "lon",
+            "idField": "event",
+            "timeField": "time"
+          }
+        ]
+      }
+    },
+    {
+      "id": "map-editable-tracks",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "m",
+        "component": "clio.layered-map.v1",
+        "layers": [
+          {
+            "id": "ev",
+            "kind": "tracks",
+            "label": "Events",
+            "dataUri": "artifact://artifact_table01",
+            "latitudeField": "lat",
+            "longitudeField": "lon",
+            "idField": "event",
+            "trackField": "event",
+            "timeField": "time",
+            "editable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "section-full",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "s",
+        "component": "clio.section.v1",
+        "sectionUri": "artifact://artifact_grid01",
+        "variables": [
+          "CT",
+          "SA"
+        ],
+        "contourInterval": 0.5,
+        "selection": {
+          "path": "/selection/profile"
+        },
+        "selectionField": "profile",
+        "pointer": {
+          "path": "/view/point"
+        }
+      }
+    },
+    {
+      "id": "section-no-uri",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "s",
+        "component": "clio.section.v1"
+      }
+    },
+    {
+      "id": "profiles-uri",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "p",
+        "component": "clio.profile-stack.v1",
+        "dataUri": "artifact://artifact_table01",
+        "profileField": "profile",
+        "verticalField": "pressure",
+        "valueField": "CT",
+        "variables": [
+          "CT",
+          "SA"
+        ],
+        "overlayField": "model",
+        "excluded": {
+          "path": "/view/excluded"
+        }
+      }
+    },
+    {
+      "id": "profiles-inline",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "p",
+        "component": "clio.profile-stack.v1",
+        "data": [
+          {
+            "profile": "a",
+            "pressure": 10,
+            "CT": 20.1
+          }
+        ],
+        "profileField": "profile",
+        "verticalField": "pressure",
+        "valueField": "CT"
+      }
+    },
+    {
+      "id": "profiles-both",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "p",
+        "component": "clio.profile-stack.v1",
+        "data": [
+          {
+            "profile": "a"
+          }
+        ],
+        "dataUri": "artifact://artifact_table01",
+        "profileField": "profile",
+        "verticalField": "pressure",
+        "valueField": "CT"
+      }
+    },
+    {
+      "id": "profiles-neither",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "p",
+        "component": "clio.profile-stack.v1",
+        "profileField": "profile",
+        "verticalField": "pressure",
+        "valueField": "CT"
+      }
+    },
+    {
+      "id": "profiles-no-profile-field",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "p",
+        "component": "clio.profile-stack.v1",
+        "dataUri": "artifact://artifact_table01",
+        "verticalField": "pressure",
+        "valueField": "CT"
+      }
+    },
+    {
+      "id": "map-time-bound-without-timeField",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "timeField",
+      "payload": {
+        "id": "m",
+        "component": "clio.layered-map.v1",
+        "layers": [
+          {
+            "id": "sst",
+            "kind": "grid",
+            "label": "SST",
+            "gridUri": "artifact://artifact_grid01",
+            "variable": "analysed_sst",
+            "colormap": "balance",
+            "valueRange": [
+              -3,
+              3
+            ]
+          }
+        ],
+        "time": {
+          "path": "/selection/time"
+        }
+      }
+    },
+    {
+      "id": "map-duplicate-layer-ids",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "unique",
+      "payload": {
+        "id": "m",
+        "component": "clio.layered-map.v1",
+        "layers": [
+          {
+            "id": "sst",
+            "kind": "grid",
+            "label": "SST",
+            "gridUri": "artifact://artifact_grid01",
+            "variable": "analysed_sst",
+            "colormap": "balance",
+            "valueRange": [
+              -3,
+              3
+            ]
+          },
+          {
+            "id": "sst",
+            "kind": "grid",
+            "label": "SST",
+            "gridUri": "artifact://artifact_grid01",
+            "variable": "analysed_sst",
+            "colormap": "balance",
+            "valueRange": [
+              -3,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "map-edits-need-an-editable-layer",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "edits",
+      "payload": {
+        "id": "m",
+        "component": "clio.layered-map.v1",
+        "layers": [
+          {
+            "id": "st",
+            "kind": "points",
+            "label": "Stations",
+            "dataUri": "artifact://artifact_table01",
+            "latitudeField": "lat",
+            "longitudeField": "lon",
+            "idField": "name",
+            "editable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "map-reversed-valueRange",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "valueRange",
+      "payload": {
+        "id": "m",
+        "component": "clio.layered-map.v1",
+        "layers": [
+          {
+            "id": "sst",
+            "kind": "grid",
+            "label": "SST",
+            "gridUri": "artifact://artifact_grid01",
+            "variable": "analysed_sst",
+            "colormap": "balance",
+            "valueRange": [
+              3,
+              -3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "McpApp-call-only",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "app",
+        "component": "clio.mcp-app.v1",
+        "server": "viewer",
+        "tool": "open_view"
+      }
+    },
+    {
+      "id": "McpApp-channels-arguments-height",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "app",
+        "component": "clio.mcp-app.v1",
+        "server": "viewer",
+        "tool": "open_view",
+        "arguments": {
+          "file": "run.vtu",
+          "steps": 24,
+          "follow": true,
+          "range": [
+            0,
+            1
+          ]
+        },
+        "state": [
+          {
+            "key": "time",
+            "path": "/selection/time",
+            "tool": "set_time"
+          },
+          {
+            "key": "camera",
+            "path": "/views/camera"
+          }
+        ],
+        "height": 480,
+        "weight": 2
+      }
+    },
+    {
+      "id": "McpApp-with-recording",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "app",
+        "component": "clio.mcp-app.v1",
+        "server": "viewer",
+        "tool": "open_view",
+        "recordingUri": "artifact://artifact_helene_clip"
+      }
+    },
+    {
+      "id": "McpApp-missing-tool",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "app",
+        "component": "clio.mcp-app.v1",
+        "server": "viewer"
+      }
+    },
+    {
+      "id": "McpApp-bad-server-name",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "app",
+        "component": "clio.mcp-app.v1",
+        "server": "has space",
+        "tool": "open_view"
+      }
+    },
+    {
+      "id": "McpApp-channel-missing-path",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "app",
+        "component": "clio.mcp-app.v1",
+        "server": "viewer",
+        "tool": "open_view",
+        "state": [
+          {
+            "key": "time"
+          }
+        ]
+      }
+    },
+    {
+      "id": "McpApp-relative-path",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "app",
+        "component": "clio.mcp-app.v1",
+        "server": "viewer",
+        "tool": "open_view",
+        "state": [
+          {
+            "key": "time",
+            "path": "time"
+          }
+        ]
+      }
+    },
+    {
+      "id": "McpApp-bad-key",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "app",
+        "component": "clio.mcp-app.v1",
+        "server": "viewer",
+        "tool": "open_view",
+        "state": [
+          {
+            "key": "1x",
+            "path": "/x"
+          }
+        ]
+      }
+    },
+    {
+      "id": "McpApp-channel-extra-property",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "app",
+        "component": "clio.mcp-app.v1",
+        "server": "viewer",
+        "tool": "open_view",
+        "state": [
+          {
+            "key": "t",
+            "path": "/t",
+            "tool": "x",
+            "every": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "McpApp-recording-not-registered",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "app",
+        "component": "clio.mcp-app.v1",
+        "server": "viewer",
+        "tool": "open_view",
+        "recordingUri": "videos/clip.mp4"
+      }
+    },
+    {
+      "id": "McpApp-no-inline-view",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "app",
+        "component": "clio.mcp-app.v1",
+        "server": "viewer",
+        "tool": "open_view",
+        "html": "<p>inline</p>"
+      }
+    },
+    {
+      "id": "McpApp-duplicate-channel-key",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "state channel keys must be distinct",
+      "payload": {
+        "id": "app",
+        "component": "clio.mcp-app.v1",
+        "server": "viewer",
+        "tool": "open_view",
+        "state": [
+          {
+            "key": "a",
+            "path": "/a"
+          },
+          {
+            "key": "a",
+            "path": "/b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "McpApp-duplicate-channel-path",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "state channel paths must be distinct",
+      "payload": {
+        "id": "app",
+        "component": "clio.mcp-app.v1",
+        "server": "viewer",
+        "tool": "open_view",
+        "state": [
+          {
+            "key": "a",
+            "path": "/a"
+          },
+          {
+            "key": "b",
+            "path": "/a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ChoiceTable-minimal-inline",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "c",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "access",
+            "title": "Access",
+            "help": "Who may use it.",
+            "options": [
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              },
+              {
+                "value": "locked",
+                "label": "Locked",
+                "description": "Needs a key.",
+                "icon": "verifiedUser",
+                "tone": "positive"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "editable": false,
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "https",
+                "label": "HTTPS",
+                "icon": "public"
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "a",
+            "title": "Alpha",
+            "subtitle": "alpha.example",
+            "icon": "dns",
+            "values": {
+              "access": "locked",
+              "protocol": "ssh"
+            },
+            "inherited": [
+              "access"
+            ],
+            "context": {
+              "kind": "endpoint"
+            },
+            "menu": [
+              {
+                "id": "rm",
+                "label": "Remove",
+                "destructive": true,
+                "action": {
+                  "event": {
+                    "name": "choose",
+                    "context": {
+                      "token": "t1"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ChoiceTable-everything",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "c",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "access",
+            "title": "Access",
+            "help": "Who may use it.",
+            "options": [
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              },
+              {
+                "value": "locked",
+                "label": "Locked",
+                "description": "Needs a key.",
+                "icon": "verifiedUser",
+                "tone": "positive"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "editable": false,
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "https",
+                "label": "HTTPS",
+                "icon": "public"
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "a",
+            "title": "Alpha",
+            "subtitle": "alpha.example",
+            "icon": "dns",
+            "values": {
+              "access": "locked",
+              "protocol": "ssh"
+            },
+            "inherited": [
+              "access"
+            ],
+            "context": {
+              "kind": "endpoint"
+            },
+            "menu": [
+              {
+                "id": "rm",
+                "label": "Remove",
+                "destructive": true,
+                "action": {
+                  "event": {
+                    "name": "choose",
+                    "context": {
+                      "token": "t1"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "defaults": {
+          "title": "Defaults",
+          "values": {
+            "access": "open"
+          },
+          "context": {
+            "d": 1
+          }
+        },
+        "onChoose": {
+          "event": {
+            "name": "choose",
+            "context": {
+              "token": "t1"
+            }
+          }
+        },
+        "rowMenu": [
+          {
+            "id": "edit",
+            "label": "Edit",
+            "action": {
+              "event": {
+                "name": "choose",
+                "context": {
+                  "token": "t1"
+                }
+              }
+            }
+          }
+        ],
+        "add": {
+          "label": "Add endpoint",
+          "action": {
+            "event": {
+              "name": "choose",
+              "context": {
+                "token": "t1"
+              }
+            }
+          }
+        },
+        "empty": "No endpoints yet.",
+        "accessibility": {
+          "label": "Endpoint settings"
+        },
+        "weight": 1
+      }
+    },
+    {
+      "id": "ChoiceTable-no-rows",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "c",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "access",
+            "title": "Access",
+            "help": "Who may use it.",
+            "options": [
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              },
+              {
+                "value": "locked",
+                "label": "Locked",
+                "description": "Needs a key.",
+                "icon": "verifiedUser",
+                "tone": "positive"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "editable": false,
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "https",
+                "label": "HTTPS",
+                "icon": "public"
+              }
+            ]
+          }
+        ],
+        "rows": []
+      }
+    },
+    {
+      "id": "ChoiceTable-bound-rows",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "c",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "access",
+            "title": "Access",
+            "help": "Who may use it.",
+            "options": [
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              },
+              {
+                "value": "locked",
+                "label": "Locked",
+                "description": "Needs a key.",
+                "icon": "verifiedUser",
+                "tone": "positive"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "editable": false,
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "https",
+                "label": "HTTPS",
+                "icon": "public"
+              }
+            ]
+          }
+        ],
+        "rows": {
+          "path": "/endpoints"
+        }
+      }
+    },
+    {
+      "id": "ChoiceTable-null-rows",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "c",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "access",
+            "title": "Access",
+            "help": "Who may use it.",
+            "options": [
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              },
+              {
+                "value": "locked",
+                "label": "Locked",
+                "description": "Needs a key.",
+                "icon": "verifiedUser",
+                "tone": "positive"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "editable": false,
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "https",
+                "label": "HTTPS",
+                "icon": "public"
+              }
+            ]
+          }
+        ],
+        "rows": null
+      }
+    },
+    {
+      "id": "ChoiceTable-missing-rows",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "c",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "access",
+            "title": "Access",
+            "help": "Who may use it.",
+            "options": [
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              },
+              {
+                "value": "locked",
+                "label": "Locked",
+                "description": "Needs a key.",
+                "icon": "verifiedUser",
+                "tone": "positive"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "editable": false,
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "https",
+                "label": "HTTPS",
+                "icon": "public"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ChoiceTable-bad-binding",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "c",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "access",
+            "title": "Access",
+            "help": "Who may use it.",
+            "options": [
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              },
+              {
+                "value": "locked",
+                "label": "Locked",
+                "description": "Needs a key.",
+                "icon": "verifiedUser",
+                "tone": "positive"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "editable": false,
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "https",
+                "label": "HTTPS",
+                "icon": "public"
+              }
+            ]
+          }
+        ],
+        "rows": {
+          "path": "/e",
+          "extra": 1
+        }
+      }
+    },
+    {
+      "id": "ChoiceTable-unknown-row-key",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "c",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "access",
+            "title": "Access",
+            "help": "Who may use it.",
+            "options": [
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              },
+              {
+                "value": "locked",
+                "label": "Locked",
+                "description": "Needs a key.",
+                "icon": "verifiedUser",
+                "tone": "positive"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "editable": false,
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "https",
+                "label": "HTTPS",
+                "icon": "public"
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "a",
+            "title": "Alpha",
+            "subtitle": "alpha.example",
+            "icon": "dns",
+            "values": {
+              "access": "locked",
+              "protocol": "ssh"
+            },
+            "inherited": [
+              "access"
+            ],
+            "context": {
+              "kind": "endpoint"
+            },
+            "menu": [
+              {
+                "id": "rm",
+                "label": "Remove",
+                "destructive": true,
+                "action": {
+                  "event": {
+                    "name": "choose",
+                    "context": {
+                      "token": "t1"
+                    }
+                  }
+                }
+              }
+            ],
+            "bogus": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ChoiceTable-defaults-without-title",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "c",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "access",
+            "title": "Access",
+            "help": "Who may use it.",
+            "options": [
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              },
+              {
+                "value": "locked",
+                "label": "Locked",
+                "description": "Needs a key.",
+                "icon": "verifiedUser",
+                "tone": "positive"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "editable": false,
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "https",
+                "label": "HTTPS",
+                "icon": "public"
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "a",
+            "title": "Alpha",
+            "subtitle": "alpha.example",
+            "icon": "dns",
+            "values": {
+              "access": "locked",
+              "protocol": "ssh"
+            },
+            "inherited": [
+              "access"
+            ],
+            "context": {
+              "kind": "endpoint"
+            },
+            "menu": [
+              {
+                "id": "rm",
+                "label": "Remove",
+                "destructive": true,
+                "action": {
+                  "event": {
+                    "name": "choose",
+                    "context": {
+                      "token": "t1"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "defaults": {
+          "values": {}
+        }
+      }
+    },
+    {
+      "id": "ChoiceTable-add-without-action",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "c",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "access",
+            "title": "Access",
+            "help": "Who may use it.",
+            "options": [
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              },
+              {
+                "value": "locked",
+                "label": "Locked",
+                "description": "Needs a key.",
+                "icon": "verifiedUser",
+                "tone": "positive"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "editable": false,
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "https",
+                "label": "HTTPS",
+                "icon": "public"
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "a",
+            "title": "Alpha",
+            "subtitle": "alpha.example",
+            "icon": "dns",
+            "values": {
+              "access": "locked",
+              "protocol": "ssh"
+            },
+            "inherited": [
+              "access"
+            ],
+            "context": {
+              "kind": "endpoint"
+            },
+            "menu": [
+              {
+                "id": "rm",
+                "label": "Remove",
+                "destructive": true,
+                "action": {
+                  "event": {
+                    "name": "choose",
+                    "context": {
+                      "token": "t1"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "add": {
+          "label": "Add"
+        }
+      }
+    },
+    {
+      "id": "ChoiceTable-string-action",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "c",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "access",
+            "title": "Access",
+            "help": "Who may use it.",
+            "options": [
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              },
+              {
+                "value": "locked",
+                "label": "Locked",
+                "description": "Needs a key.",
+                "icon": "verifiedUser",
+                "tone": "positive"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "editable": false,
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "https",
+                "label": "HTTPS",
+                "icon": "public"
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "a",
+            "title": "Alpha",
+            "subtitle": "alpha.example",
+            "icon": "dns",
+            "values": {
+              "access": "locked",
+              "protocol": "ssh"
+            },
+            "inherited": [
+              "access"
+            ],
+            "context": {
+              "kind": "endpoint"
+            },
+            "menu": [
+              {
+                "id": "rm",
+                "label": "Remove",
+                "destructive": true,
+                "action": {
+                  "event": {
+                    "name": "choose",
+                    "context": {
+                      "token": "t1"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "onChoose": "choose"
+      }
+    },
+    {
+      "id": "ChoiceTable-model-only-0-column-ids",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "column ids",
+      "payload": {
+        "id": "c",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "access",
+            "title": "Access",
+            "help": "Who may use it.",
+            "options": [
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              },
+              {
+                "value": "locked",
+                "label": "Locked",
+                "description": "Needs a key.",
+                "icon": "verifiedUser",
+                "tone": "positive"
+              }
+            ]
+          },
+          {
+            "id": "access",
+            "title": "Access",
+            "help": "Who may use it.",
+            "options": [
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              },
+              {
+                "value": "locked",
+                "label": "Locked",
+                "description": "Needs a key.",
+                "icon": "verifiedUser",
+                "tone": "positive"
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "a",
+            "title": "Alpha",
+            "subtitle": "alpha.example",
+            "icon": "dns",
+            "values": {
+              "access": "locked",
+              "protocol": "ssh"
+            },
+            "inherited": [
+              "access"
+            ],
+            "context": {
+              "kind": "endpoint"
+            },
+            "menu": [
+              {
+                "id": "rm",
+                "label": "Remove",
+                "destructive": true,
+                "action": {
+                  "event": {
+                    "name": "choose",
+                    "context": {
+                      "token": "t1"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ChoiceTable-model-only-1-row-ids",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "row ids",
+      "payload": {
+        "id": "c",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "access",
+            "title": "Access",
+            "help": "Who may use it.",
+            "options": [
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              },
+              {
+                "value": "locked",
+                "label": "Locked",
+                "description": "Needs a key.",
+                "icon": "verifiedUser",
+                "tone": "positive"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "editable": false,
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "https",
+                "label": "HTTPS",
+                "icon": "public"
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "a",
+            "title": "Alpha",
+            "subtitle": "alpha.example",
+            "icon": "dns",
+            "values": {
+              "access": "locked",
+              "protocol": "ssh"
+            },
+            "inherited": [
+              "access"
+            ],
+            "context": {
+              "kind": "endpoint"
+            },
+            "menu": [
+              {
+                "id": "rm",
+                "label": "Remove",
+                "destructive": true,
+                "action": {
+                  "event": {
+                    "name": "choose",
+                    "context": {
+                      "token": "t1"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "a",
+            "title": "Alpha",
+            "subtitle": "alpha.example",
+            "icon": "dns",
+            "values": {
+              "access": "locked",
+              "protocol": "ssh"
+            },
+            "inherited": [
+              "access"
+            ],
+            "context": {
+              "kind": "endpoint"
+            },
+            "menu": [
+              {
+                "id": "rm",
+                "label": "Remove",
+                "destructive": true,
+                "action": {
+                  "event": {
+                    "name": "choose",
+                    "context": {
+                      "token": "t1"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ChoiceTable-model-only-2-speed",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "speed",
+      "payload": {
+        "id": "c",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "access",
+            "title": "Access",
+            "help": "Who may use it.",
+            "options": [
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              },
+              {
+                "value": "locked",
+                "label": "Locked",
+                "description": "Needs a key.",
+                "icon": "verifiedUser",
+                "tone": "positive"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "editable": false,
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "https",
+                "label": "HTTPS",
+                "icon": "public"
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "a",
+            "title": "Alpha",
+            "subtitle": "alpha.example",
+            "icon": "dns",
+            "values": {
+              "speed": "fast"
+            },
+            "inherited": [
+              "access"
+            ],
+            "context": {
+              "kind": "endpoint"
+            },
+            "menu": [
+              {
+                "id": "rm",
+                "label": "Remove",
+                "destructive": true,
+                "action": {
+                  "event": {
+                    "name": "choose",
+                    "context": {
+                      "token": "t1"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ChoiceTable-model-only-3-speed",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "speed",
+      "payload": {
+        "id": "c",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "access",
+            "title": "Access",
+            "help": "Who may use it.",
+            "options": [
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              },
+              {
+                "value": "locked",
+                "label": "Locked",
+                "description": "Needs a key.",
+                "icon": "verifiedUser",
+                "tone": "positive"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "editable": false,
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "https",
+                "label": "HTTPS",
+                "icon": "public"
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "a",
+            "title": "Alpha",
+            "subtitle": "alpha.example",
+            "icon": "dns",
+            "values": {
+              "access": "locked",
+              "protocol": "ssh"
+            },
+            "inherited": [
+              "speed"
+            ],
+            "context": {
+              "kind": "endpoint"
+            },
+            "menu": [
+              {
+                "id": "rm",
+                "label": "Remove",
+                "destructive": true,
+                "action": {
+                  "event": {
+                    "name": "choose",
+                    "context": {
+                      "token": "t1"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ChoiceTable-model-only-4-speed",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "speed",
+      "payload": {
+        "id": "c",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "access",
+            "title": "Access",
+            "help": "Who may use it.",
+            "options": [
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              },
+              {
+                "value": "locked",
+                "label": "Locked",
+                "description": "Needs a key.",
+                "icon": "verifiedUser",
+                "tone": "positive"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "editable": false,
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "https",
+                "label": "HTTPS",
+                "icon": "public"
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "a",
+            "title": "Alpha",
+            "subtitle": "alpha.example",
+            "icon": "dns",
+            "values": {
+              "access": "locked",
+              "protocol": "ssh"
+            },
+            "inherited": [
+              "access"
+            ],
+            "context": {
+              "kind": "endpoint"
+            },
+            "menu": [
+              {
+                "id": "rm",
+                "label": "Remove",
+                "destructive": true,
+                "action": {
+                  "event": {
+                    "name": "choose",
+                    "context": {
+                      "token": "t1"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "defaults": {
+          "title": "D",
+          "values": {
+            "speed": "fast"
+          }
+        }
+      }
+    },
+    {
+      "id": "ChoiceTable-model-only-5-option-values-must-be-unique",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "option values must be unique",
+      "payload": {
+        "id": "c",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "access",
+            "title": "Access",
+            "help": "Who may use it.",
+            "options": [
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              },
+              {
+                "value": "locked",
+                "label": "Locked",
+                "description": "Needs a key.",
+                "icon": "verifiedUser",
+                "tone": "positive"
+              },
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              },
+              {
+                "value": "locked",
+                "label": "Locked",
+                "description": "Needs a key.",
+                "icon": "verifiedUser",
+                "tone": "positive"
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "a",
+            "title": "Alpha",
+            "subtitle": "alpha.example",
+            "icon": "dns",
+            "values": {
+              "access": "locked",
+              "protocol": "ssh"
+            },
+            "inherited": [
+              "access"
+            ],
+            "context": {
+              "kind": "endpoint"
+            },
+            "menu": [
+              {
+                "id": "rm",
+                "label": "Remove",
+                "destructive": true,
+                "action": {
+                  "event": {
+                    "name": "choose",
+                    "context": {
+                      "token": "t1"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "Dialog-minimal",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "d",
+        "component": "clio.dialog.v1",
+        "title": "Add endpoint",
+        "open": {
+          "path": "/dialogs/add"
+        }
+      }
+    },
+    {
+      "id": "Dialog-relay-add-tabbed",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "d",
+        "component": "clio.dialog.v1",
+        "title": "Add endpoint",
+        "open": {
+          "path": "/dialogs/add"
+        },
+        "description": "Pick a site, then how relay reaches it. Test it, then save it.",
+        "trigger": "add-open",
+        "tabs": [
+          {
+            "id": "catalog",
+            "title": "Catalog",
+            "icon": "book",
+            "child": "catalog"
+          },
+          {
+            "id": "saved",
+            "title": "Saved",
+            "icon": "bookmark",
+            "child": "saved"
+          },
+          {
+            "id": "own",
+            "title": "Your own",
+            "icon": "link",
+            "child": "own"
+          }
+        ],
+        "activeTab": {
+          "path": "/add/tab"
+        },
+        "rail": {
+          "steps": [
+            "Site",
+            "Protocol",
+            "Test",
+            "Save"
+          ],
+          "step": 0,
+          "tabs": [
+            "catalog"
+          ]
+        },
+        "test": {
+          "label": "Test",
+          "action": {
+            "event": {
+              "name": "act",
+              "context": {
+                "token": "t1",
+                "values": {
+                  "path": "/add"
+                }
+              }
+            }
+          }
+        },
+        "cancel": {
+          "label": "Cancel"
+        },
+        "confirm": {
+          "label": "Save endpoint",
+          "action": {
+            "event": {
+              "name": "act",
+              "context": {
+                "token": "t1",
+                "values": {
+                  "path": "/add"
+                }
+              }
+            }
+          },
+          "enabled": false
+        },
+        "onClose": {
+          "event": {
+            "name": "close",
+            "context": {
+              "token": "t2"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Dialog-relay-add-testing",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "d",
+        "component": "clio.dialog.v1",
+        "title": "Add endpoint",
+        "open": {
+          "path": "/dialogs/add"
+        },
+        "content": "add-test",
+        "rail": {
+          "steps": [
+            "Site",
+            "Protocol",
+            "Test",
+            "Save"
+          ],
+          "step": 3
+        },
+        "status": {
+          "tone": "warning",
+          "text": "Needs your sign-in",
+          "detail": "The token expired.",
+          "action": {
+            "label": "Sign in",
+            "action": {
+              "functionCall": {
+                "call": "openUrl",
+                "args": {
+                  "url": "https://example.org/login"
+                }
+              }
+            }
+          }
+        },
+        "test": {
+          "label": "Test again",
+          "action": {
+            "event": {
+              "name": "act",
+              "context": {
+                "token": "t1",
+                "values": {
+                  "path": "/add"
+                }
+              }
+            }
+          },
+          "enabled": true,
+          "keyboard": "Ctrl+Shift+Enter"
+        },
+        "cancel": {
+          "label": "Back",
+          "action": {
+            "event": {
+              "name": "act",
+              "context": {
+                "token": "t1",
+                "values": {
+                  "path": "/add"
+                }
+              }
+            }
+          }
+        },
+        "confirm": {
+          "label": "Save endpoint",
+          "action": {
+            "event": {
+              "name": "act",
+              "context": {
+                "token": "t1",
+                "values": {
+                  "path": "/add"
+                }
+              }
+            }
+          },
+          "enabled": true,
+          "tone": "default"
+        }
+      }
+    },
+    {
+      "id": "Dialog-relay-defaults",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "d",
+        "component": "clio.dialog.v1",
+        "title": "Defaults for new endpoints",
+        "open": {
+          "path": "/dialogs/defaults"
+        },
+        "trigger": "defaults-open",
+        "content": "defaults-body",
+        "width": "narrow",
+        "cancel": {
+          "label": "Cancel"
+        },
+        "confirm": {
+          "label": "Save",
+          "action": {
+            "event": {
+              "name": "act",
+              "context": {
+                "token": "t1",
+                "values": {
+                  "path": "/add"
+                }
+              }
+            }
+          }
+        },
+        "status": {
+          "tone": "negative",
+          "text": "Could not save."
+        },
+        "accessibility": {
+          "label": "Defaults"
+        },
+        "weight": 1
+      }
+    },
+    {
+      "id": "Dialog-busy-status",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "d",
+        "component": "clio.dialog.v1",
+        "title": "Add endpoint",
+        "open": {
+          "path": "/dialogs/add"
+        },
+        "status": {
+          "tone": "busy",
+          "text": "Testing"
+        }
+      }
+    },
+    {
+      "id": "Dialog-missing-open",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "d",
+        "component": "clio.dialog.v1",
+        "title": "Add endpoint"
+      }
+    },
+    {
+      "id": "Dialog-literal-open",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "d",
+        "component": "clio.dialog.v1",
+        "title": "Add endpoint",
+        "open": true
+      }
+    },
+    {
+      "id": "Dialog-tab-without-child",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "d",
+        "component": "clio.dialog.v1",
+        "title": "Add endpoint",
+        "open": {
+          "path": "/dialogs/add"
+        },
+        "tabs": [
+          {
+            "id": "t",
+            "title": "T"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Dialog-confirm-without-action",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "d",
+        "component": "clio.dialog.v1",
+        "title": "Add endpoint",
+        "open": {
+          "path": "/dialogs/add"
+        },
+        "confirm": {
+          "label": "Save"
+        }
+      }
+    },
+    {
+      "id": "Dialog-cancel-without-label",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "d",
+        "component": "clio.dialog.v1",
+        "title": "Add endpoint",
+        "open": {
+          "path": "/dialogs/add"
+        },
+        "cancel": {
+          "action": {
+            "event": {
+              "name": "act",
+              "context": {
+                "token": "t1",
+                "values": {
+                  "path": "/add"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Dialog-wide",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "d",
+        "component": "clio.dialog.v1",
+        "title": "Add endpoint",
+        "open": {
+          "path": "/dialogs/add"
+        },
+        "width": "wide"
+      }
+    },
+    {
+      "id": "Dialog-unknown-key",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "d",
+        "component": "clio.dialog.v1",
+        "title": "Add endpoint",
+        "open": {
+          "path": "/dialogs/add"
+        },
+        "bogus": true
+      }
+    },
+    {
+      "id": "Picker-minimal",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "p",
+        "component": "clio.picker.v1",
+        "label": "Site",
+        "value": {
+          "path": "/add/site"
+        },
+        "items": [
+          {
+            "value": "alpha",
+            "title": "Alpha"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Picker-no-items",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "p",
+        "component": "clio.picker.v1",
+        "label": "Site",
+        "value": {
+          "path": "/add/site"
+        },
+        "items": []
+      }
+    },
+    {
+      "id": "Picker-relay-sites",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "p",
+        "component": "clio.picker.v1",
+        "label": "Site",
+        "value": {
+          "path": "/add/site"
+        },
+        "items": [
+          {
+            "value": "alpha",
+            "title": "Alpha",
+            "subtitle": "A cluster",
+            "chips": [
+              "SSH",
+              "Globus"
+            ]
+          },
+          {
+            "value": "beta",
+            "title": "Beta",
+            "subtitle": "",
+            "meta": "Suggested"
+          }
+        ],
+        "search": "Search sites",
+        "limit": 4,
+        "empty": "No sites match",
+        "error": "Pick a site.",
+        "onPick": {
+          "event": {
+            "name": "act",
+            "context": {
+              "token": "t1",
+              "values": {
+                "path": "/add"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Picker-relay-saved",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "p",
+        "component": "clio.picker.v1",
+        "label": "Computer",
+        "value": {
+          "path": "/add/saved"
+        },
+        "items": [
+          {
+            "value": "clio:a",
+            "title": "a",
+            "chips": [
+              "SSH"
+            ],
+            "group": "Saved SSH hosts"
+          },
+          {
+            "value": "ssh:b",
+            "title": "b",
+            "subtitle": "me@b",
+            "group": "From ~/.ssh/config"
+          }
+        ],
+        "onPick": {
+          "event": {
+            "name": "act",
+            "context": {
+              "token": "t1",
+              "values": {
+                "path": "/add"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Picker-relay-select",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "p",
+        "component": "clio.picker.v1",
+        "label": "Protocol",
+        "value": {
+          "path": "/add/site"
+        },
+        "items": [
+          {
+            "value": "alpha",
+            "title": "Alpha"
+          }
+        ],
+        "variant": "select",
+        "hint": "SSH or Globus",
+        "onPick": {
+          "event": {
+            "name": "act",
+            "context": {
+              "token": "t1",
+              "values": {
+                "path": "/add"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Picker-missing-value",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "p",
+        "component": "clio.picker.v1",
+        "label": "Site",
+        "items": [
+          {
+            "value": "alpha",
+            "title": "Alpha"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Picker-literal-value",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "p",
+        "component": "clio.picker.v1",
+        "label": "Site",
+        "value": "alpha",
+        "items": [
+          {
+            "value": "alpha",
+            "title": "Alpha"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Picker-string-action",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "p",
+        "component": "clio.picker.v1",
+        "label": "Site",
+        "value": {
+          "path": "/add/site"
+        },
+        "items": [
+          {
+            "value": "alpha",
+            "title": "Alpha"
+          }
+        ],
+        "onPick": "pick"
+      }
+    },
+    {
+      "id": "Picker-relay-saved-table",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "p",
+        "component": "clio.picker.v1",
+        "label": "Computer",
+        "value": {
+          "path": "/add/saved"
+        },
+        "items": [
+          {
+            "value": "clio:a",
+            "title": "a",
+            "group": "Made in CLIO",
+            "cells": {
+              "user": "me",
+              "address": "a.example.org:2222",
+              "protocol": "SSH"
+            }
+          },
+          {
+            "value": "ssh:b",
+            "title": "b",
+            "group": "From ~/.ssh/config",
+            "cells": {
+              "address": "b via gw",
+              "status": "Tested"
+            }
+          }
+        ],
+        "search": "Search computers",
+        "variant": "table",
+        "columns": [
+          {
+            "id": "user",
+            "title": "User"
+          },
+          {
+            "id": "address",
+            "title": "Address"
+          },
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "filter": true
+          },
+          {
+            "id": "status",
+            "title": "Status",
+            "filter": true
+          }
+        ],
+        "groups": [
+          {
+            "title": "Made in CLIO"
+          },
+          {
+            "title": "From ~/.ssh/config",
+            "note": "Change these in ~/.ssh/config.",
+            "collapsed": true
+          }
+        ],
+        "onPick": {
+          "event": {
+            "name": "act",
+            "context": {
+              "token": "t1",
+              "values": {
+                "path": "/add"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Picker-table-without-columns",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "p",
+        "component": "clio.picker.v1",
+        "label": "Site",
+        "value": {
+          "path": "/add/site"
+        },
+        "items": [
+          {
+            "value": "alpha",
+            "title": "Alpha"
+          }
+        ],
+        "variant": "table"
+      }
+    },
+    {
+      "id": "Picker-columns-without-table",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "p",
+        "component": "clio.picker.v1",
+        "label": "Site",
+        "value": {
+          "path": "/add/site"
+        },
+        "items": [
+          {
+            "value": "alpha",
+            "title": "Alpha"
+          }
+        ],
+        "columns": [
+          {
+            "id": "user",
+            "title": "User"
+          },
+          {
+            "id": "address",
+            "title": "Address"
+          },
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "filter": true
+          },
+          {
+            "id": "status",
+            "title": "Status",
+            "filter": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "Dialog-model-only-0",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "tab ids",
+      "payload": {
+        "id": "d",
+        "component": "clio.dialog.v1",
+        "title": "Add endpoint",
+        "open": {
+          "path": "/dialogs/add"
+        },
+        "tabs": [
+          {
+            "id": "catalog",
+            "title": "Catalog",
+            "icon": "book",
+            "child": "catalog"
+          },
+          {
+            "id": "catalog",
+            "title": "Catalog",
+            "icon": "book",
+            "child": "catalog"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Dialog-model-only-1",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "x",
+      "payload": {
+        "id": "d",
+        "component": "clio.dialog.v1",
+        "title": "Add endpoint",
+        "open": {
+          "path": "/dialogs/add"
+        },
+        "tabs": [
+          {
+            "id": "catalog",
+            "title": "Catalog",
+            "icon": "book",
+            "child": "catalog"
+          },
+          {
+            "id": "saved",
+            "title": "Saved",
+            "icon": "bookmark",
+            "child": "saved"
+          },
+          {
+            "id": "own",
+            "title": "Your own",
+            "icon": "link",
+            "child": "own"
+          }
+        ],
+        "rail": {
+          "steps": [
+            "A",
+            "B"
+          ],
+          "step": 0,
+          "tabs": [
+            "x"
+          ]
+        }
+      }
+    },
+    {
+      "id": "Dialog-model-only-2",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "catalog",
+      "payload": {
+        "id": "d",
+        "component": "clio.dialog.v1",
+        "title": "Add endpoint",
+        "open": {
+          "path": "/dialogs/add"
+        },
+        "rail": {
+          "steps": [
+            "A",
+            "B"
+          ],
+          "step": 0,
+          "tabs": [
+            "catalog"
+          ]
+        }
+      }
+    },
+    {
+      "id": "Picker-model-only-0",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "key",
+      "payload": {
+        "id": "p",
+        "component": "clio.picker.v1",
+        "label": "Site",
+        "value": {
+          "path": "/add/site"
+        },
+        "items": [
+          {
+            "value": "x",
+            "title": "X",
+            "cells": {
+              "key": "k"
+            }
+          }
+        ],
+        "variant": "table",
+        "columns": [
+          {
+            "id": "user",
+            "title": "User"
+          },
+          {
+            "id": "address",
+            "title": "Address"
+          },
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "filter": true
+          },
+          {
+            "id": "status",
+            "title": "Status",
+            "filter": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "Picker-model-only-1",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "column ids",
+      "payload": {
+        "id": "p",
+        "component": "clio.picker.v1",
+        "label": "Site",
+        "value": {
+          "path": "/add/site"
+        },
+        "items": [
+          {
+            "value": "alpha",
+            "title": "Alpha"
+          }
+        ],
+        "variant": "table",
+        "columns": [
+          {
+            "id": "user",
+            "title": "User"
+          },
+          {
+            "id": "user",
+            "title": "User"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Picker-model-only-2",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "group titles",
+      "payload": {
+        "id": "p",
+        "component": "clio.picker.v1",
+        "label": "Site",
+        "value": {
+          "path": "/add/site"
+        },
+        "items": [
+          {
+            "value": "alpha",
+            "title": "Alpha"
+          }
+        ],
+        "groups": [
+          {
+            "title": "g"
+          },
+          {
+            "title": "g"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ChoiceTable-row-options-relay-row",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "endpoints",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "help": "How relay reaches the endpoint.",
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "globus",
+                "label": "Globus",
+                "icon": "public"
+              }
+            ]
+          },
+          {
+            "id": "security",
+            "title": "Security",
+            "options": [
+              {
+                "value": "guarded",
+                "label": "Guarded",
+                "icon": "lock",
+                "tone": "positive"
+              },
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "alpha",
+            "title": "Alpha",
+            "subtitle": "alpha.example",
+            "caption": "The last test found it ready",
+            "error": "Could not save.",
+            "values": {
+              "protocol": "ssh",
+              "security": "guarded"
+            },
+            "options": {
+              "protocol": [
+                "ssh"
+              ]
+            },
+            "inherited": [
+              "security"
+            ],
+            "context": {
+              "token": "t3"
+            },
+            "menu": [
+              {
+                "id": "test",
+                "label": "Test",
+                "action": {
+                  "event": {
+                    "name": "act",
+                    "context": {
+                      "token": "t1",
+                      "values": {
+                        "path": "/add"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "id": "remove",
+                "label": "Remove",
+                "destructive": true,
+                "action": {
+                  "event": {
+                    "name": "act",
+                    "context": {
+                      "token": "t1",
+                      "values": {
+                        "path": "/add"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "onChoose": {
+          "event": {
+            "name": "set",
+            "context": {}
+          }
+        },
+        "empty": "No endpoints yet"
+      }
+    },
+    {
+      "id": "ChoiceTable-row-options-relay-no-rows",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "endpoints",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "help": "How relay reaches the endpoint.",
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "globus",
+                "label": "Globus",
+                "icon": "public"
+              }
+            ]
+          },
+          {
+            "id": "security",
+            "title": "Security",
+            "options": [
+              {
+                "value": "guarded",
+                "label": "Guarded",
+                "icon": "lock",
+                "tone": "positive"
+              },
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              }
+            ]
+          }
+        ],
+        "rows": [],
+        "onChoose": {
+          "event": {
+            "name": "set",
+            "context": {}
+          }
+        },
+        "empty": "No endpoints yet"
+      }
+    },
+    {
+      "id": "ChoiceTable-row-options-empty-options",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "endpoints",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "help": "How relay reaches the endpoint.",
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "globus",
+                "label": "Globus",
+                "icon": "public"
+              }
+            ]
+          },
+          {
+            "id": "security",
+            "title": "Security",
+            "options": [
+              {
+                "value": "guarded",
+                "label": "Guarded",
+                "icon": "lock",
+                "tone": "positive"
+              },
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "alpha",
+            "title": "Alpha",
+            "subtitle": "alpha.example",
+            "caption": "The last test found it ready",
+            "error": "Could not save.",
+            "values": {
+              "protocol": "ssh",
+              "security": "guarded"
+            },
+            "options": {},
+            "inherited": [
+              "security"
+            ],
+            "context": {
+              "token": "t3"
+            },
+            "menu": [
+              {
+                "id": "test",
+                "label": "Test",
+                "action": {
+                  "event": {
+                    "name": "act",
+                    "context": {
+                      "token": "t1",
+                      "values": {
+                        "path": "/add"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "id": "remove",
+                "label": "Remove",
+                "destructive": true,
+                "action": {
+                  "event": {
+                    "name": "act",
+                    "context": {
+                      "token": "t1",
+                      "values": {
+                        "path": "/add"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "onChoose": {
+          "event": {
+            "name": "set",
+            "context": {}
+          }
+        },
+        "empty": "No endpoints yet"
+      }
+    },
+    {
+      "id": "ChoiceTable-row-options-no-offer",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "endpoints",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "help": "How relay reaches the endpoint.",
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "globus",
+                "label": "Globus",
+                "icon": "public"
+              }
+            ]
+          },
+          {
+            "id": "security",
+            "title": "Security",
+            "options": [
+              {
+                "value": "guarded",
+                "label": "Guarded",
+                "icon": "lock",
+                "tone": "positive"
+              },
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "alpha",
+            "title": "Alpha",
+            "subtitle": "alpha.example",
+            "caption": "The last test found it ready",
+            "error": "Could not save.",
+            "values": {
+              "protocol": "ssh",
+              "security": "guarded"
+            },
+            "options": {
+              "protocol": []
+            },
+            "inherited": [
+              "security"
+            ],
+            "context": {
+              "token": "t3"
+            },
+            "menu": [
+              {
+                "id": "test",
+                "label": "Test",
+                "action": {
+                  "event": {
+                    "name": "act",
+                    "context": {
+                      "token": "t1",
+                      "values": {
+                        "path": "/add"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "id": "remove",
+                "label": "Remove",
+                "destructive": true,
+                "action": {
+                  "event": {
+                    "name": "act",
+                    "context": {
+                      "token": "t1",
+                      "values": {
+                        "path": "/add"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "onChoose": {
+          "event": {
+            "name": "set",
+            "context": {}
+          }
+        },
+        "empty": "No endpoints yet"
+      }
+    },
+    {
+      "id": "ChoiceTable-row-options-options-not-list",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "endpoints",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "help": "How relay reaches the endpoint.",
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "globus",
+                "label": "Globus",
+                "icon": "public"
+              }
+            ]
+          },
+          {
+            "id": "security",
+            "title": "Security",
+            "options": [
+              {
+                "value": "guarded",
+                "label": "Guarded",
+                "icon": "lock",
+                "tone": "positive"
+              },
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "alpha",
+            "title": "Alpha",
+            "subtitle": "alpha.example",
+            "caption": "The last test found it ready",
+            "error": "Could not save.",
+            "values": {
+              "protocol": "ssh",
+              "security": "guarded"
+            },
+            "options": {
+              "protocol": "ssh"
+            },
+            "inherited": [
+              "security"
+            ],
+            "context": {
+              "token": "t3"
+            },
+            "menu": [
+              {
+                "id": "test",
+                "label": "Test",
+                "action": {
+                  "event": {
+                    "name": "act",
+                    "context": {
+                      "token": "t1",
+                      "values": {
+                        "path": "/add"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "id": "remove",
+                "label": "Remove",
+                "destructive": true,
+                "action": {
+                  "event": {
+                    "name": "act",
+                    "context": {
+                      "token": "t1",
+                      "values": {
+                        "path": "/add"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "onChoose": {
+          "event": {
+            "name": "set",
+            "context": {}
+          }
+        },
+        "empty": "No endpoints yet"
+      }
+    },
+    {
+      "id": "ChoiceTable-row-options-undeclared-0",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "speed",
+      "payload": {
+        "id": "endpoints",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "help": "How relay reaches the endpoint.",
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "globus",
+                "label": "Globus",
+                "icon": "public"
+              }
+            ]
+          },
+          {
+            "id": "security",
+            "title": "Security",
+            "options": [
+              {
+                "value": "guarded",
+                "label": "Guarded",
+                "icon": "lock",
+                "tone": "positive"
+              },
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "alpha",
+            "title": "Alpha",
+            "subtitle": "alpha.example",
+            "caption": "The last test found it ready",
+            "error": "Could not save.",
+            "values": {
+              "protocol": "ssh",
+              "security": "guarded"
+            },
+            "options": {
+              "speed": [
+                "fast"
+              ]
+            },
+            "inherited": [
+              "security"
+            ],
+            "context": {
+              "token": "t3"
+            },
+            "menu": [
+              {
+                "id": "test",
+                "label": "Test",
+                "action": {
+                  "event": {
+                    "name": "act",
+                    "context": {
+                      "token": "t1",
+                      "values": {
+                        "path": "/add"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "id": "remove",
+                "label": "Remove",
+                "destructive": true,
+                "action": {
+                  "event": {
+                    "name": "act",
+                    "context": {
+                      "token": "t1",
+                      "values": {
+                        "path": "/add"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "onChoose": {
+          "event": {
+            "name": "set",
+            "context": {}
+          }
+        },
+        "empty": "No endpoints yet"
+      }
+    },
+    {
+      "id": "ChoiceTable-row-options-undeclared-1",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "tapis",
+      "payload": {
+        "id": "endpoints",
+        "component": "clio.choice-table.v1",
+        "label": "Endpoints",
+        "columns": [
+          {
+            "id": "protocol",
+            "title": "Protocol",
+            "help": "How relay reaches the endpoint.",
+            "options": [
+              {
+                "value": "ssh",
+                "label": "SSH",
+                "icon": "terminal"
+              },
+              {
+                "value": "globus",
+                "label": "Globus",
+                "icon": "public"
+              }
+            ]
+          },
+          {
+            "id": "security",
+            "title": "Security",
+            "options": [
+              {
+                "value": "guarded",
+                "label": "Guarded",
+                "icon": "lock",
+                "tone": "positive"
+              },
+              {
+                "value": "open",
+                "label": "Open",
+                "icon": "lockOpen",
+                "tone": "warning"
+              }
+            ]
+          }
+        ],
+        "rows": [
+          {
+            "id": "alpha",
+            "title": "Alpha",
+            "subtitle": "alpha.example",
+            "caption": "The last test found it ready",
+            "error": "Could not save.",
+            "values": {
+              "protocol": "ssh",
+              "security": "guarded"
+            },
+            "options": {
+              "protocol": [
+                "ssh",
+                "tapis"
+              ]
+            },
+            "inherited": [
+              "security"
+            ],
+            "context": {
+              "token": "t3"
+            },
+            "menu": [
+              {
+                "id": "test",
+                "label": "Test",
+                "action": {
+                  "event": {
+                    "name": "act",
+                    "context": {
+                      "token": "t1",
+                      "values": {
+                        "path": "/add"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "id": "remove",
+                "label": "Remove",
+                "destructive": true,
+                "action": {
+                  "event": {
+                    "name": "act",
+                    "context": {
+                      "token": "t1",
+                      "values": {
+                        "path": "/add"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "onChoose": {
+          "event": {
+            "name": "set",
+            "context": {}
+          }
+        },
+        "empty": "No endpoints yet"
+      }
+    },
+    {
+      "id": "MeshViewport-literal-camera",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "v",
+        "component": "clio.mesh-viewport.v1",
+        "meshUri": "artifact://artifact_a",
+        "camera": {
+          "position": [
+            30,
+            90,
+            -170
+          ],
+          "target": [
+            30,
+            1.4,
+            32.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "MeshViewport-literal-camera-full",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "v",
+        "component": "clio.mesh-viewport.v1",
+        "meshUri": "artifact://artifact_a",
+        "camera": {
+          "position": [
+            0,
+            0,
+            50
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "fov": 35,
+          "zoom": 1
+        }
+      }
+    },
+    {
+      "id": "MeshViewport-bound-camera",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "v",
+        "component": "clio.mesh-viewport.v1",
+        "meshUri": "artifact://artifact_a",
+        "camera": {
+          "path": "/camera"
+        }
+      }
+    },
+    {
+      "id": "MeshViewport-camera-2d-position",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "v",
+        "component": "clio.mesh-viewport.v1",
+        "meshUri": "artifact://artifact_a",
+        "camera": {
+          "position": [
+            0,
+            0
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "MeshViewport-camera-without-target",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "v",
+        "component": "clio.mesh-viewport.v1",
+        "meshUri": "artifact://artifact_a",
+        "camera": {
+          "position": [
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "Map-bound-camera",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "map",
+        "component": "clio.map.v1",
+        "camera": {
+          "path": "/camera"
+        },
+        "points": [
+          {
+            "id": "p",
+            "label": "Point",
+            "latitude": 0,
+            "longitude": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "Map-literal-camera",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "map",
+        "component": "clio.map.v1",
+        "camera": {
+          "longitude": -87.63,
+          "latitude": 41.88,
+          "zoom": 8
+        },
+        "points": [
+          {
+            "id": "p",
+            "label": "Point",
+            "latitude": 0,
+            "longitude": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "Tabs-bound-activeTab",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "root",
+        "component": "Tabs",
+        "activeTab": {
+          "path": "/tab"
+        },
+        "tabs": [
+          {
+            "title": "Overview",
+            "child": "overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Carousel-bound-activeChild",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "root",
+        "component": "Carousel",
+        "children": [
+          "first",
+          "second"
+        ],
+        "activeChild": {
+          "path": "/guide/slide"
+        }
+      }
+    },
+    {
+      "id": "Carousel-nested-content",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "root",
+        "component": "Carousel",
+        "children": [
+          {
+            "id": "image"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Video-artifact-url",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "clip",
+        "component": "Video",
+        "url": "artifact://artifact_clip"
+      }
+    },
+    {
+      "id": "Video-bound-url",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "clip",
+        "component": "Video",
+        "url": {
+          "path": "/clip"
+        }
+      }
+    },
+    {
+      "id": "Mermaid-source",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "diagram",
+        "component": "clio.mermaid.v1",
+        "source": "flowchart LR\nA-->B"
+      }
+    },
+    {
+      "id": "Mermaid-source-and-dataUri",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "diagram",
+        "component": "clio.mermaid.v1",
+        "source": "flowchart LR\nA-->B",
+        "dataUri": "artifact://artifact_example"
+      }
+    },
+    {
+      "id": "Chart-spec-href-0",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "forbidden_key",
+      "payload": {
+        "id": "c",
+        "component": "clio.chart.v1",
+        "data": [
+          {
+            "t": 0,
+            "v": 1
+          }
+        ],
+        "spec": {
+          "mark": {
+            "type": "point",
+            "href": "javascript:alert(1)"
+          },
+          "encoding": {
+            "x": {
+              "field": "t",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "v",
+              "type": "quantitative"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Chart-spec-href-1",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "forbidden_key",
+      "payload": {
+        "id": "c",
+        "component": "clio.chart.v1",
+        "data": [
+          {
+            "t": 0,
+            "v": 1
+          }
+        ],
+        "spec": {
+          "mark": "point",
+          "encoding": {
+            "x": {
+              "field": "t",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "v",
+              "type": "quantitative"
+            },
+            "href": {
+              "field": "v",
+              "type": "nominal"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "Chart-aggregate-name-collides-with-groupBy",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "collide with groupBy",
+      "payload": {
+        "id": "ch",
+        "component": "clio.chart.v1",
+        "preset": "scatter",
+        "xField": "run",
+        "yField": "v_mean",
+        "entityField": "run",
+        "dataUri": "artifact://artifact_runs01",
+        "dataQuery": {
+          "columns": [
+            "run",
+            "v_mean"
+          ],
+          "aggregate": {
+            "groupBy": [
+              "run",
+              "v_mean"
+            ],
+            "metrics": [
+              {
+                "column": "v",
+                "fn": "mean"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

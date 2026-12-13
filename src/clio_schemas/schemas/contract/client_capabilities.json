@@ -1,0 +1,75 @@
+{
+  "description": "A2UIClientCapabilities rows, against the vendored client_capabilities.json.",
+  "rows": [
+    {
+      "id": "rig-sess_34f39b42a07d",
+      "source": "rig:sess_34f39b42a07d",
+      "valid": true,
+      "payload": {
+        "v0.9": {
+          "supportedCatalogIds": [
+            "https://iowarp.ai/a2ui/catalogs/clio-workspace/v1",
+            "https://iowarp.ai/a2ui/catalogs/clio-relay-compute/v1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "clio-agent-client-metadata",
+      "source": "clio-agent:tests/fixtures/a2ui_client_metadata/client_capabilities_body.json",
+      "valid": true,
+      "payload": {
+        "v0.9": {
+          "supportedCatalogIds": [
+            "https://iowarp.ai/a2ui/catalogs/clio-workspace/v1",
+            "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json"
+          ]
+        }
+      }
+    },
+    {
+      "id": "extension-key",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "v0.9": {
+          "supportedCatalogIds": [
+            "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json"
+          ],
+          "future": "ignored-by-schema-not-us"
+        }
+      }
+    },
+    {
+      "id": "inline-catalog",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "v0.9": {
+          "supportedCatalogIds": [],
+          "inlineCatalogs": [
+            {
+              "catalogId": "c",
+              "components": {
+                "Anything": true
+              },
+              "theme": {
+                "free": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "catalog-ids-not-a-list",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "v0.9": {
+          "supportedCatalogIds": "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json"
+        }
+      }
+    }
+  ]
+}

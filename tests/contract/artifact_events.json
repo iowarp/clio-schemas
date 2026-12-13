@@ -1,0 +1,301 @@
+{
+  "description": "artifact.created / artifact.version.added payloads captured from a live CLIO run (paths scrubbed). ArtifactVersion reads each one.",
+  "rows": [
+    {
+      "id": "artifact.created-artifact_a544f0a8435f49c9aa22fd4266f995fb-v1",
+      "source": "rig:sess_34f39b42a07d",
+      "event": "artifact.created",
+      "payload": {
+        "annotation": "",
+        "artifact_id": "artifact_a544f0a8435f49c9aa22fd4266f995fb",
+        "created_at": "2026-12-13T13:09:50.701441+00:00",
+        "custody": "cas",
+        "event_id": "sem_642733dd142b462d",
+        "evidence": {
+          "authority": "",
+          "evidence_class": "hashed-at-use",
+          "mtime": 1797167387.8464718
+        },
+        "kind": "model",
+        "mechanism": "model",
+        "name": "naca0012_wing.stl",
+        "path": "/workspace/wing/naca0012_wing.stl",
+        "producer": {
+          "agent_id": "standard",
+          "call_id": "call_0f76fd910ead",
+          "designation": "agent-proposed",
+          "purpose": "deliverable",
+          "session_id": "sess_34f39b42a07d",
+          "tool": "create_artifact",
+          "turn_id": "turn_085dac863a3a4f84af8493d834717f5c"
+        },
+        "sha256": "041e90cb9d3f2f169b9d889abdf451314c224a352072b27f77e770226f97ee5d",
+        "size_bytes": 420084,
+        "version": 1,
+        "workspace_id": "ws_986d0cfd3fd8"
+      }
+    },
+    {
+      "id": "artifact.created-artifact_d2132016674c44439548753ffaa1ef50-v1",
+      "source": "rig:sess_34f39b42a07d",
+      "event": "artifact.created",
+      "payload": {
+        "annotation": "",
+        "artifact_id": "artifact_d2132016674c44439548753ffaa1ef50",
+        "created_at": "2026-12-13T13:09:53.394793+00:00",
+        "custody": "cas",
+        "event_id": "sem_e80649eabb2149d4",
+        "evidence": {
+          "authority": "",
+          "evidence_class": "hashed-at-use",
+          "mtime": 1797167393.382222
+        },
+        "kind": "config",
+        "mechanism": "harness",
+        "name": "naca0012-wing.json",
+        "path": "/clio-home/state/workspaces/d51d2784b61c3b2ca2f99a74/a2ui/naca0012-wing.json",
+        "producer": {
+          "designation": "a2ui-surface-definition",
+          "session_id": "sess_34f39b42a07d",
+          "surface_id": "naca0012-wing"
+        },
+        "sha256": "3c822f59d83a1a6106c8cdb69b001e8d0dbeffc6b9a96a8e72d3c54b82a95d09",
+        "size_bytes": 529,
+        "version": 1,
+        "workspace_id": "ws_986d0cfd3fd8"
+      }
+    },
+    {
+      "id": "artifact.created-artifact_69d780c066ef48ee86bc203473f07525-v1",
+      "source": "rig:sess_34f39b42a07d",
+      "event": "artifact.created",
+      "payload": {
+        "annotation": "",
+        "artifact_id": "artifact_69d780c066ef48ee86bc203473f07525",
+        "created_at": "2026-12-13T13:09:56.855309+00:00",
+        "custody": "cas",
+        "event_id": "sem_08bef5c52e7a4043",
+        "evidence": {
+          "authority": "",
+          "evidence_class": "hashed-at-use",
+          "mtime": 1797167370.1272714
+        },
+        "kind": "script",
+        "mechanism": "model",
+        "name": "naca0012_wing.py",
+        "path": "/workspace/wing/naca0012_wing.py",
+        "producer": {
+          "agent_id": "standard",
+          "call_id": "call_ca0f9092a12c",
+          "designation": "agent-proposed",
+          "purpose": "intermediate",
+          "session_id": "sess_34f39b42a07d",
+          "tool": "create_artifact",
+          "turn_id": "turn_085dac863a3a4f84af8493d834717f5c"
+        },
+        "sha256": "1871edf3573c17f56f4d65b632444b618f94fe30ca64e00e510b40a16e1ad0ef",
+        "size_bytes": 3658,
+        "version": 1,
+        "workspace_id": "ws_986d0cfd3fd8"
+      }
+    },
+    {
+      "id": "artifact.created-artifact_9c804b10d0024fd69b16b0fc356866f6-v1",
+      "source": "rig:sess_34f39b42a07d",
+      "event": "artifact.created",
+      "payload": {
+        "annotation": "Updated plan document",
+        "artifact_id": "artifact_9c804b10d0024fd69b16b0fc356866f6",
+        "created_at": "2026-12-13T13:11:15.729789+00:00",
+        "custody": "cas",
+        "event_id": "sem_ba7b498f94c649d3",
+        "evidence": {
+          "authority": "",
+          "evidence_class": "hashed-at-use",
+          "mtime": 1797167475.6949513
+        },
+        "kind": "report",
+        "mechanism": "harness",
+        "name": "let-s-design-a-wing-section-in-cad-a-naca-0012-airfoil-with-34f39b42a07d.md",
+        "path": "/clio-home/state/workspaces/d51d2784b61c3b2ca2f99a74/plans/let-s-design-a-wing-section-in-cad-a-naca-0012-airfoil-with-34f39b42a07d.md",
+        "producer": {
+          "designation": "plan-update",
+          "session_id": "sess_34f39b42a07d",
+          "summary": "Updated plan document",
+          "tool": "plan_update",
+          "turn_id": "user_d2f0ca3ba430b53cb7954a115dc2751c87efe61940b02802da791a4c2951d5b0"
+        },
+        "sha256": "5f7b0dea9d573f0940f0888ea26677071373437794933245763a281514b9145f",
+        "size_bytes": 774,
+        "version": 1,
+        "workspace_id": "ws_986d0cfd3fd8"
+      }
+    },
+    {
+      "id": "artifact.version.added-artifact_9abec711f58445dfaa97291151043c8d-v2",
+      "source": "rig:sess_34f39b42a07d",
+      "event": "artifact.version.added",
+      "payload": {
+        "annotation": "Updated plan document",
+        "artifact_id": "artifact_9abec711f58445dfaa97291151043c8d",
+        "created_at": "2026-12-13T13:17:28.139592+00:00",
+        "custody": "cas",
+        "custody_gap": null,
+        "event_id": "sem_cec5341a4f62412a",
+        "evidence": {
+          "authority": "",
+          "evidence_class": "hashed-at-use",
+          "mtime": 1797167848.1266308
+        },
+        "kind": "report",
+        "kind_warning": "",
+        "mechanism": "harness",
+        "name": "let-s-design-a-wing-section-in-cad-a-naca-0012-airfoil-with-34f39b42a07d.md",
+        "path": "/clio-home/state/workspaces/d51d2784b61c3b2ca2f99a74/plans/let-s-design-a-wing-section-in-cad-a-naca-0012-airfoil-with-34f39b42a07d.md",
+        "prior_sha256": "5f7b0dea9d573f0940f0888ea26677071373437794933245763a281514b9145f",
+        "prior_version": 1,
+        "producer": {
+          "designation": "plan-update",
+          "session_id": "sess_34f39b42a07d",
+          "summary": "Updated plan document",
+          "tool": "plan_update",
+          "turn_id": "user_d2f0ca3ba430b53cb7954a115dc2751c87efe61940b02802da791a4c2951d5b0"
+        },
+        "sha256": "95e69da2d5c3df8f370085ca6107ccde58fffc784f3bd69a2d881455aa6cd9da",
+        "size_bytes": 13587,
+        "version": 2,
+        "workspace_id": "ws_986d0cfd3fd8"
+      }
+    },
+    {
+      "id": "artifact.created-artifact_0a1823e371794fe7b746ea6e90f67861-v1",
+      "source": "rig:sess_34f39b42a07d",
+      "event": "artifact.created",
+      "payload": {
+        "annotation": "",
+        "artifact_id": "artifact_0a1823e371794fe7b746ea6e90f67861",
+        "created_at": "2026-12-13T13:27:42.363449+00:00",
+        "custody": "cas",
+        "event_id": "sem_93133acc06804edf",
+        "evidence": {
+          "authority": "",
+          "evidence_class": "hashed-at-use",
+          "mtime": 1797168372.2452233
+        },
+        "kind": "script",
+        "mechanism": "tool-schema",
+        "name": "package.py",
+        "path": "/workspace/wing/wing_flow_jobs/wing_flow_jobs/_spack/packages/xcompact3d/package.py",
+        "producer": {
+          "call_id": "call_942f2843a994",
+          "designation": "used-script",
+          "session_id": "sess_34f39b42a07d",
+          "tool": "fs_read_file",
+          "turn_id": "turn_e94d8adeccea49c887b1011da46af9a9"
+        },
+        "sha256": "a954d6bb388dbd7698be9a702602cc3a495dbe9de14a2d772cfa13873d1b95d2",
+        "size_bytes": 1245,
+        "version": 1,
+        "workspace_id": "ws_986d0cfd3fd8"
+      }
+    },
+    {
+      "id": "artifact.created-artifact_08bbddbb2ae248bc930ee8e8b5e776ca-v1",
+      "source": "rig:sess_5da4b78c2141",
+      "event": "artifact.created",
+      "payload": {
+        "annotation": "",
+        "artifact_id": "artifact_08bbddbb2ae248bc930ee8e8b5e776ca",
+        "created_at": "2026-12-13T18:24:57.886559+00:00",
+        "custody": "cas",
+        "event_id": "sem_27b07fd4dfe04913",
+        "evidence": {
+          "authority": "",
+          "evidence_class": "hashed-at-use",
+          "mtime": 1797186297.8114831
+        },
+        "kind": "image",
+        "mechanism": "harness",
+        "name": "look_NTWCclJDdr5CSFQm.png",
+        "path": "/clio-home/state/workspaces/a9fe0bef92042bd2c062e615/app-view-looks/look_NTWCclJDdr5CSFQm.png",
+        "producer": {
+          "designation": "app_view_look",
+          "purpose": "verification",
+          "session_id": "sess_5da4b78c2141"
+        },
+        "sha256": "5db620b7d1726fa27403f5b42a691432a551d9366a4c437f9e1fbc7955e6e067",
+        "size_bytes": 9328,
+        "version": 1,
+        "workspace_id": "ws_e9dd9778989b"
+      }
+    },
+    {
+      "id": "artifact.created-artifact_bc8f08fff3c143f28ab75fa044add945-v1",
+      "source": "rig:sess_5da4b78c2141",
+      "event": "artifact.created",
+      "payload": {
+        "annotation": "",
+        "artifact_id": "artifact_bc8f08fff3c143f28ab75fa044add945",
+        "created_at": "2026-12-13T18:25:16.384008+00:00",
+        "custody": "cas",
+        "event_id": "sem_6c4befd18ecf480f",
+        "evidence": {
+          "authority": "",
+          "evidence_class": "hashed-at-use",
+          "mtime": 1797186313.3129737
+        },
+        "kind": "other",
+        "mechanism": "model",
+        "name": "Cu100-starting-models.zip",
+        "path": "/workspace/copper/cu100/Cu100-starting-models.zip",
+        "producer": {
+          "agent_id": "alembic",
+          "call_id": "call_44c5402ae02b",
+          "designation": "agent-proposed",
+          "purpose": "deliverable",
+          "session_id": "sess_5da4b78c2141",
+          "tool": "create_artifact",
+          "turn_id": "turn_1bdad98bad7b4007a24dc4daf065d78d"
+        },
+        "sha256": "254b40d93236f5b95759112713384482f59286eb795ef239a0f7d135623fc86a",
+        "size_bytes": 5547,
+        "version": 1,
+        "workspace_id": "ws_e9dd9778989b"
+      }
+    },
+    {
+      "id": "artifact.created-artifact_ddd71d0047da4090af796fd653e4dec9-v1",
+      "source": "rig:sess_5da4b78c2141",
+      "event": "artifact.created",
+      "payload": {
+        "annotation": "",
+        "artifact_id": "artifact_ddd71d0047da4090af796fd653e4dec9",
+        "created_at": "2026-12-13T18:25:51.806055+00:00",
+        "custody": "cas",
+        "event_id": "sem_08e13b0adce64616",
+        "evidence": {
+          "authority": "",
+          "evidence_class": "hashed-at-use",
+          "mtime": 1797186346.1143355
+        },
+        "kind": "image",
+        "mechanism": "model",
+        "name": "Cu100-starting-geometries.png",
+        "path": "/workspace/copper/cu100/Cu100-starting-geometries.png",
+        "producer": {
+          "agent_id": "alembic",
+          "call_id": "call_313bcbc2c996",
+          "designation": "agent-proposed",
+          "purpose": "deliverable",
+          "session_id": "sess_5da4b78c2141",
+          "tool": "create_artifact",
+          "turn_id": "turn_1bdad98bad7b4007a24dc4daf065d78d"
+        },
+        "sha256": "4482017dec8739cdc62b7922c0d3bf934666eb12c58e4664fd963ee33538135e",
+        "size_bytes": 71650,
+        "version": 1,
+        "workspace_id": "ws_e9dd9778989b"
+      }
+    }
+  ]
+}

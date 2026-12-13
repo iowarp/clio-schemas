@@ -239,9 +239,18 @@ uv run pytest
 cd tools/ts-gen && npm ci && npm run check   # generate TypeScript and type-check it
 ```
 
-`tests/golden/` holds the expected TypeScript output. `tests/test_roundtrip.py`
+`tests/golden/` holds the expected TypeScript output. `tests/test_generated.py`
 regenerates it and fails on any difference, which catches a change to a model,
 a schema or the generator that nobody meant to make.
+
+`src/clio_schemas/schemas/contract/` is the contract corpus: the payloads
+clio-agent, gact-tui and clio-relay exchange, each row marked captured (a live
+run or a consumer's committed fixture) or reconstructed. It ships in the wheel
+so the consumers can run the same rows. `tests/test_contract.py` reads every
+row with the models and the JSON Schemas and writes the valid ones back;
+`scripts/write_contract_ts.py` types the same rows against the generated
+TypeScript, which `tsc -p tools/ts-gen/tsconfig.check.json` checks. A new
+payload shape or a fixed bug gets a row there, not a new test.
 
 ### Adding a model
 

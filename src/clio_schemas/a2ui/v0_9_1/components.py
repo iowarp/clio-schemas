@@ -31,8 +31,11 @@ from pydantic import (
     ConfigDict,
     Field,
     JsonValue,
+    SerializationInfo,
+    SerializerFunctionWrapHandler,
     create_model,
     field_validator,
+    model_serializer,
     model_validator,
 )
 
@@ -104,6 +107,29 @@ class _ClosedModel(BaseModel):
     """Strict immutable model used at the trusted catalog boundary."""
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True, populate_by_name=True)
+
+    @model_serializer(mode="wrap")
+    def _drop_unset_nulls(
+        self, handler: SerializerFunctionWrapHandler, info: SerializationInfo
+    ) -> Any:
+        """Omit optional properties that were never set rather than writing ``null``.
+
+        The catalog types most optional properties non-null, so a default
+        ``None`` dumped as ``null`` would make a component this model wrote
+        fail the catalog it was read against. An explicit ``null`` on input
+        is kept: some properties accept it.
+        """
+
+        data = handler(self)
+        if not isinstance(data, dict):
+            return data
+        for name, field in type(self).model_fields.items():
+            if name in self.model_fields_set or getattr(self, name) is not None:
+                continue
+            key = (field.serialization_alias or field.alias or name) if info.by_alias else name
+            if data.get(key, ...) is None:
+                del data[key]
+        return data
 
 
 class _DataBinding(_ClosedModel):

@@ -1,0 +1,4419 @@
+{
+  "description": "Record rows for the exported models, keyed by `model`.",
+  "rows": [
+    {
+      "model": "MessageBlock",
+      "id": "text-0",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "block_1",
+        "type": "text",
+        "text": "answer"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "reasoning-0",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "block_1",
+        "type": "reasoning",
+        "text": "reasoning"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "tool-0",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "block_1",
+        "type": "tool",
+        "tool_id": "tool_1"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "plan-0",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "block_1",
+        "type": "plan",
+        "title": "Plan"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "task-0",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "block_1",
+        "type": "task",
+        "task_id": "task_1"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "subagent-0",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "block_1",
+        "type": "subagent",
+        "subagent_id": "agent_1"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "artifact-0",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "block_1",
+        "type": "artifact",
+        "artifact_id": "artifact_1"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "resource-0",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "block_1",
+        "type": "resource",
+        "resource_id": "res_1",
+        "resource_revision": "1",
+        "workspace_id": "ws_1",
+        "name": "data.csv",
+        "media_type": "text/csv"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "context_reference-0",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "block_1",
+        "type": "context_reference",
+        "ref_kind": "workspace_file",
+        "ref_id": "data.csv",
+        "label": "data.csv",
+        "revision": "sha256:1",
+        "media_type": "text/csv"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "action_card-0",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "block_1",
+        "type": "action_card",
+        "title": "Review",
+        "actions": [
+          {
+            "id": "approve",
+            "label": "Approve",
+            "behavior": {
+              "kind": "approval.respond"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "a2ui-0",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "block_1",
+        "type": "a2ui",
+        "surface_id": "surface_1"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "citation-0",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "block_1",
+        "type": "citation",
+        "label": "Source",
+        "uri": "https://example.test"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "diff-0",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "block_1",
+        "type": "diff",
+        "path": "file.py",
+        "unified_diff": "@@"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "error-0",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "block_1",
+        "type": "error",
+        "code": "failed",
+        "message": "Failed",
+        "recoverable": false
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "routing-0",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "block_1",
+        "type": "routing",
+        "label": "Compacted"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "injection-0",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "block_1",
+        "type": "injection",
+        "source": "todos",
+        "text": "- [ ] load the data"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "injection-1",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "block_1",
+        "type": "injection",
+        "source": "path_hint",
+        "text": "did you mean a.csv?",
+        "call_id": "c1"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "notice-0",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "block_1",
+        "type": "notice",
+        "source": "compaction_failed",
+        "text": "Compaction failed."
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "summarization-injection",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "b",
+        "type": "injection",
+        "source": "summarization",
+        "text": "Summary of the earlier conversation.",
+        "call_id": "",
+        "trigger": "auto",
+        "compaction_id": "cmp_1",
+        "sequence": 3
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "variant-try-injection",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "b",
+        "type": "injection",
+        "source": "refine_advice",
+        "text": "Tighten the axis labels.",
+        "variants_id": "var_1",
+        "try_index": 2
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "failed-compaction-notice",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "n",
+        "type": "notice",
+        "source": "compaction_failed",
+        "text": "Compaction failed: the provider timed out.",
+        "code": "provider_timeout",
+        "trigger": "manual",
+        "compaction_id": "cmp_2"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "injection-bad-trigger",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "b",
+        "type": "injection",
+        "source": "summarization",
+        "text": "Summary of the earlier conversation.",
+        "call_id": "",
+        "trigger": "scheduled",
+        "compaction_id": "cmp_1",
+        "sequence": 3
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "injection-unknown-field",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "b",
+        "type": "injection",
+        "source": "summarization",
+        "text": "Summary of the earlier conversation.",
+        "call_id": "",
+        "trigger": "auto",
+        "compaction_id": "cmp_1",
+        "sequence": 3,
+        "invented": true
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "notice-unknown-field",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "n",
+        "type": "notice",
+        "source": "compaction_failed",
+        "text": "Compaction failed: the provider timed out.",
+        "code": "provider_timeout",
+        "trigger": "manual",
+        "compaction_id": "cmp_2",
+        "invented": true
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "notice-has-no-variant-fields",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "n",
+        "type": "notice",
+        "source": "compaction_failed",
+        "text": "Compaction failed: the provider timed out.",
+        "code": "provider_timeout",
+        "trigger": "manual",
+        "compaction_id": "cmp_2",
+        "variants_id": "var_1"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "injection-without-source",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "b",
+        "type": "injection",
+        "text": "no source"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "unknown-type",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "block_1",
+        "type": "future"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "reasoning-timed",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "r",
+        "type": "reasoning",
+        "text": "Inspecting the file.",
+        "started_at": "2026-10-15T00:00:00Z",
+        "completed_at": "2026-10-15T00:00:12Z",
+        "duration_ms": 12000.0
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "resource-plain",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "part_1",
+        "type": "resource",
+        "resource_id": "res_1",
+        "resource_revision": "3",
+        "workspace_id": "ws_1",
+        "name": "spectra.h5",
+        "media_type": "application/x-hdf5"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "resource-with-delivery",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "part_1",
+        "type": "resource",
+        "resource_id": "res_1",
+        "resource_revision": "3",
+        "workspace_id": "ws_1",
+        "name": "spectra.h5",
+        "media_type": "application/x-hdf5",
+        "delivery": {
+          "representation": "bounded_tools",
+          "evidence_source": "probe",
+          "reason": "Too large to inline; read through the HDF5 tools."
+        },
+        "agent_id": "main",
+        "sequence": 4
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "resource-integer-revision",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "part_1",
+        "type": "resource",
+        "resource_id": "res_1",
+        "resource_revision": 3,
+        "workspace_id": "ws_1",
+        "name": "spectra.h5",
+        "media_type": "application/x-hdf5"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "resource-unknown-representation",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "part_1",
+        "type": "resource",
+        "resource_id": "res_1",
+        "resource_revision": "3",
+        "workspace_id": "ws_1",
+        "name": "spectra.h5",
+        "media_type": "application/x-hdf5",
+        "delivery": {
+          "representation": "inline"
+        }
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "resource-extra-delivery-key",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "part_1",
+        "type": "resource",
+        "resource_id": "res_1",
+        "resource_revision": "3",
+        "workspace_id": "ws_1",
+        "name": "spectra.h5",
+        "media_type": "application/x-hdf5",
+        "delivery": {
+          "representation": "native",
+          "detail": "x"
+        }
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "resource-missing-workspace",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "part_1",
+        "type": "resource",
+        "resource_id": "res_1",
+        "resource_revision": "3",
+        "name": "spectra.h5",
+        "media_type": "application/x-hdf5"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "resource-extra-block-key",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "part_1",
+        "type": "resource",
+        "resource_id": "res_1",
+        "resource_revision": "3",
+        "workspace_id": "ws_1",
+        "name": "spectra.h5",
+        "media_type": "application/x-hdf5",
+        "uri": "file:///tmp/spectra.h5"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "context-reference-workspace-file",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "part_ref_1",
+        "type": "context_reference",
+        "ref_kind": "workspace_file",
+        "ref_id": "data/spectra.h5",
+        "label": "spectra.h5",
+        "revision": "sha256:9f2c",
+        "media_type": "application/x-hdf5",
+        "navigation": {
+          "workspace_id": "ws_1",
+          "path": "data/spectra.h5"
+        }
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "context-reference-agent-run",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "part_ref_1",
+        "type": "context_reference",
+        "ref_kind": "agent_run",
+        "ref_id": "task_7",
+        "label": "Independent audit",
+        "revision": "sha256:9f2c",
+        "media_type": "application/json",
+        "navigation": {
+          "workspace_id": "ws_1",
+          "task_id": "task_7",
+          "session_id": "sess_2"
+        },
+        "agent_id": "main",
+        "sequence": 2
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "notice-answer-hook-metadata",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "part_answer_hook_1a2b3c4d5e",
+        "type": "notice",
+        "source": "answer_hook",
+        "text": "The answer was revised by the citations hook.",
+        "code": "answer_revised",
+        "metadata": {
+          "hook": "citations",
+          "revises": "part_answer_9"
+        },
+        "agent_id": "main"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "context-unknown-kind",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "part_ref_1",
+        "type": "context_reference",
+        "ref_kind": "url",
+        "ref_id": "data/spectra.h5",
+        "label": "spectra.h5",
+        "revision": "sha256:9f2c",
+        "media_type": "application/x-hdf5",
+        "navigation": {
+          "workspace_id": "ws_1",
+          "path": "data/spectra.h5"
+        }
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "context-integer-revision",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "part_ref_1",
+        "type": "context_reference",
+        "ref_kind": "workspace_file",
+        "ref_id": "data/spectra.h5",
+        "label": "spectra.h5",
+        "revision": 3,
+        "media_type": "application/x-hdf5",
+        "navigation": {
+          "workspace_id": "ws_1",
+          "path": "data/spectra.h5"
+        }
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "context-non-string-navigation",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "part_ref_1",
+        "type": "context_reference",
+        "ref_kind": "workspace_file",
+        "ref_id": "data/spectra.h5",
+        "label": "spectra.h5",
+        "revision": "sha256:9f2c",
+        "media_type": "application/x-hdf5",
+        "navigation": {
+          "line": 4
+        }
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "context-missing-media-type",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "part_ref_1",
+        "type": "context_reference",
+        "ref_kind": "workspace_file",
+        "ref_id": "data/spectra.h5",
+        "label": "spectra.h5",
+        "revision": "sha256:9f2c",
+        "navigation": {
+          "workspace_id": "ws_1",
+          "path": "data/spectra.h5"
+        }
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "context-extra-notice-metadata-key",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "part_answer_hook_1a2b3c4d5e",
+        "type": "notice",
+        "source": "answer_hook",
+        "text": "The answer was revised by the citations hook.",
+        "code": "answer_revised",
+        "metadata": {
+          "hook": "citations",
+          "score": "1"
+        },
+        "agent_id": "main"
+      }
+    },
+    {
+      "model": "ModelCapabilityTags",
+      "id": "jev-latest",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "model_key": "~typesafe/jev-latest",
+        "model_type": {
+          "value": "classification",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "role": {
+          "value": "surrogate",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "tasks": [
+          {
+            "value": "text-classification",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "input_modalities": [
+          {
+            "value": "text",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "output_modalities": [
+          {
+            "value": "scores",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "free": {
+          "value": false,
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "router": {
+          "value": false,
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "model": "ModelCapabilityTags",
+      "id": "image-generator",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "model_key": "black-forest-labs/flux-2",
+        "model_type": {
+          "value": "image_generation",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "role": {
+          "value": "surrogate",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "tasks": [
+          {
+            "value": "text-to-image",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "input_modalities": [
+          {
+            "value": "text",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          },
+          {
+            "value": "image",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "output_modalities": [
+          {
+            "value": "image",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "ModelCapabilityTags",
+      "id": "sam3",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "model_key": "sam3",
+        "model_type": {
+          "value": "segmentation",
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "role": {
+          "value": "surrogate",
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "tasks": [
+          {
+            "value": "mask-generation",
+            "evidence": [
+              {
+                "source": "server_report",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "ModelCapabilityTags",
+      "id": "weather-surrogate",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "model_key": "microsoft/aurora",
+        "model_type": {
+          "value": "scientific_surrogate",
+          "evidence": [
+            {
+              "source": "overlay",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "role": {
+          "value": "surrogate",
+          "evidence": [
+            {
+              "source": "overlay",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "tasks": [
+          {
+            "value": "clio:weather-emulation",
+            "evidence": [
+              {
+                "source": "overlay",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "output_modalities": [
+          {
+            "value": "tensor",
+            "evidence": [
+              {
+                "source": "overlay",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "domains": [
+          {
+            "value": "climate",
+            "evidence": [
+              {
+                "source": "overlay",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "ModelCapabilityTags",
+      "id": "chat",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "model_key": "google/gemma-4-31B-it",
+        "model_type": {
+          "value": "chat",
+          "evidence": [
+            {
+              "source": "overlay",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "role": {
+          "value": "general",
+          "evidence": [
+            {
+              "source": "overlay",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "tasks": [
+          {
+            "value": "image-text-to-text",
+            "evidence": [
+              {
+                "source": "hf_repo",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "input_modalities": [
+          {
+            "value": "text",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          },
+          {
+            "value": "image",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          },
+          {
+            "value": "video",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "output_modalities": [
+          {
+            "value": "text",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "capabilities": [
+          {
+            "value": "tool_calling",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          },
+          {
+            "value": "reasoning",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          },
+          {
+            "value": "structured_output",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "ModelCapabilityTags",
+      "id": "nothing-known",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "model_key": "allenai/Llama-3.1-Tulu-3-405B"
+      }
+    },
+    {
+      "model": "ModelCapabilityTags",
+      "id": "several-sources",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "model_key": "m",
+        "input_modalities": [
+          {
+            "value": "image",
+            "evidence": [
+              {
+                "source": "overlay",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              },
+              {
+                "source": "hf_repo",
+                "detail": "pipeline_tag",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "ModelCapabilityTags",
+      "id": "unknown-key",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "model_key": "~typesafe/jev-latest",
+        "model_type": {
+          "value": "classification",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "role": {
+          "value": "surrogate",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "tasks": [
+          {
+            "value": "text-classification",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "input_modalities": [
+          {
+            "value": "text",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "output_modalities": [
+          {
+            "value": "scores",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "free": {
+          "value": false,
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "router": {
+          "value": false,
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "guessed": true
+      }
+    },
+    {
+      "model": "ModelCapabilityTags",
+      "id": "tag-without-evidence",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "model_key": "~typesafe/jev-latest",
+        "model_type": {
+          "value": "classification",
+          "evidence": []
+        },
+        "role": {
+          "value": "surrogate",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "tasks": [
+          {
+            "value": "text-classification",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "input_modalities": [
+          {
+            "value": "text",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "output_modalities": [
+          {
+            "value": "scores",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "free": {
+          "value": false,
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "router": {
+          "value": false,
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "model": "ModelCapabilityTags",
+      "id": "evidence-extra-key",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "model_key": "~typesafe/jev-latest",
+        "model_type": {
+          "value": "classification",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00",
+              "raw": "decisions"
+            }
+          ]
+        },
+        "role": {
+          "value": "surrogate",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "tasks": [
+          {
+            "value": "text-classification",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "input_modalities": [
+          {
+            "value": "text",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "output_modalities": [
+          {
+            "value": "scores",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "free": {
+          "value": false,
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "router": {
+          "value": false,
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "model": "ModelCapabilityTags",
+      "id": "task-not-a-hub-id",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "model_key": "~typesafe/jev-latest",
+        "model_type": {
+          "value": "classification",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "role": {
+          "value": "surrogate",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "tasks": [
+          {
+            "value": "classification",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "input_modalities": [
+          {
+            "value": "text",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "output_modalities": [
+          {
+            "value": "scores",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "free": {
+          "value": false,
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "router": {
+          "value": false,
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "model": "ModelCapabilityTags",
+      "id": "unknown-evidence-source",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "model_key": "~typesafe/jev-latest",
+        "model_type": {
+          "value": "classification",
+          "evidence": [
+            {
+              "source": "unknown",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "role": {
+          "value": "surrogate",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "tasks": [
+          {
+            "value": "text-classification",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "input_modalities": [
+          {
+            "value": "text",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "output_modalities": [
+          {
+            "value": "scores",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "free": {
+          "value": false,
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "router": {
+          "value": false,
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "model": "ModelCapabilityTags",
+      "id": "classifier-claims-general-role",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "contradicts model_type",
+      "payload": {
+        "model_key": "~typesafe/jev-latest",
+        "model_type": {
+          "value": "classification",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "role": {
+          "value": "general",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "tasks": [
+          {
+            "value": "text-classification",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "input_modalities": [
+          {
+            "value": "text",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "output_modalities": [
+          {
+            "value": "scores",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "free": {
+          "value": false,
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "router": {
+          "value": false,
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "model": "ModelCapabilityTags",
+      "id": "chat-claims-surrogate-role",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "contradicts model_type",
+      "payload": {
+        "model_key": "google/gemma-4-31B-it",
+        "model_type": {
+          "value": "chat",
+          "evidence": [
+            {
+              "source": "overlay",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "role": {
+          "value": "surrogate",
+          "evidence": [
+            {
+              "source": "overlay",
+              "detail": "architecture.output_modalities",
+              "observed_at": "2026-09-26T00:00:00+00:00"
+            }
+          ]
+        },
+        "tasks": [
+          {
+            "value": "image-text-to-text",
+            "evidence": [
+              {
+                "source": "hf_repo",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "input_modalities": [
+          {
+            "value": "text",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          },
+          {
+            "value": "image",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          },
+          {
+            "value": "video",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "output_modalities": [
+          {
+            "value": "text",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ],
+        "capabilities": [
+          {
+            "value": "tool_calling",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          },
+          {
+            "value": "reasoning",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          },
+          {
+            "value": "structured_output",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "ModelCapabilityTags",
+      "id": "repeated-task",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "repeats a value",
+      "payload": {
+        "model_key": "m",
+        "tasks": [
+          {
+            "value": "text-generation",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          },
+          {
+            "value": "text-generation",
+            "evidence": [
+              {
+                "source": "openrouter",
+                "detail": "architecture.output_modalities",
+                "observed_at": "2026-09-26T00:00:00+00:00"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "model": "ModelFacts",
+      "id": "openrouter-record",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "model_key": "qwen/qwen3.6-35b-a3b",
+        "description": {
+          "value": {
+            "text": "Ranked by [Artificial Analysis](https://artificialanalysis.ai/).",
+            "plain": "Ranked by Artificial Analysis.",
+            "links": [
+              {
+                "text": "Artificial Analysis",
+                "url": "https://artificialanalysis.ai/"
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter description",
+              "observed_at": ""
+            }
+          ]
+        },
+        "released_at": {
+          "value": {
+            "date": "2026-04-21",
+            "precision": "day"
+          },
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter created=1776747900",
+              "observed_at": ""
+            }
+          ]
+        },
+        "recent": {
+          "value": true,
+          "window_months": 6,
+          "as_of": "2026-09-26",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter created=1776747900",
+              "observed_at": ""
+            }
+          ]
+        },
+        "pricing": {
+          "value": {
+            "unit": "usd_per_1m_tokens",
+            "input": {
+              "kind": "usd",
+              "per_1m": 0.15
+            },
+            "output": {
+              "kind": "usd",
+              "per_1m": 1.5
+            }
+          },
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "openrouter pricing",
+              "observed_at": ""
+            }
+          ],
+          "alternatives": [
+            {
+              "value": {
+                "unit": "usd_per_1m_tokens",
+                "input": {
+                  "kind": "usd",
+                  "per_1m": 0.2
+                },
+                "output": {
+                  "kind": "usd",
+                  "per_1m": 2.0
+                }
+              },
+              "evidence": [
+                {
+                  "source": "litellm",
+                  "detail": "litellm list price",
+                  "observed_at": ""
+                }
+              ]
+            }
+          ]
+        },
+        "parameters": {
+          "value": {
+            "total": 35951822704,
+            "active": null,
+            "experts_total": 256,
+            "experts_active": 8,
+            "precision": "exact"
+          },
+          "evidence": [
+            {
+              "source": "hf_repo",
+              "detail": "safetensors.total",
+              "observed_at": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "model": "ModelFacts",
+      "id": "nothing-known",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "model_key": "m",
+        "description": null,
+        "released_at": null,
+        "recent": null,
+        "pricing": null,
+        "parameters": null
+      }
+    },
+    {
+      "model": "ModelFacts",
+      "id": "subscription-price",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "model_key": "qwen/qwen3.6-35b-a3b",
+        "description": {
+          "value": {
+            "text": "Ranked by [Artificial Analysis](https://artificialanalysis.ai/).",
+            "plain": "Ranked by Artificial Analysis.",
+            "links": [
+              {
+                "text": "Artificial Analysis",
+                "url": "https://artificialanalysis.ai/"
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter description",
+              "observed_at": ""
+            }
+          ]
+        },
+        "released_at": {
+          "value": {
+            "date": "2026-04-21",
+            "precision": "day"
+          },
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter created=1776747900",
+              "observed_at": ""
+            }
+          ]
+        },
+        "recent": {
+          "value": true,
+          "window_months": 6,
+          "as_of": "2026-09-26",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter created=1776747900",
+              "observed_at": ""
+            }
+          ]
+        },
+        "pricing": {
+          "value": {
+            "unit": "usd_per_1m_tokens",
+            "input": {
+              "kind": "subscription",
+              "per_1m": null
+            },
+            "output": {
+              "kind": "usd",
+              "per_1m": 1.5
+            }
+          },
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "openrouter pricing",
+              "observed_at": ""
+            }
+          ],
+          "alternatives": [
+            {
+              "value": {
+                "unit": "usd_per_1m_tokens",
+                "input": {
+                  "kind": "usd",
+                  "per_1m": 0.2
+                },
+                "output": {
+                  "kind": "usd",
+                  "per_1m": 2.0
+                }
+              },
+              "evidence": [
+                {
+                  "source": "litellm",
+                  "detail": "litellm list price",
+                  "observed_at": ""
+                }
+              ]
+            }
+          ]
+        },
+        "parameters": {
+          "value": {
+            "total": 35951822704,
+            "active": null,
+            "experts_total": 256,
+            "experts_active": 8,
+            "precision": "exact"
+          },
+          "evidence": [
+            {
+              "source": "hf_repo",
+              "detail": "safetensors.total",
+              "observed_at": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "model": "ModelFacts",
+      "id": "month-precision",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "model_key": "qwen/qwen3.6-35b-a3b",
+        "description": {
+          "value": {
+            "text": "Ranked by [Artificial Analysis](https://artificialanalysis.ai/).",
+            "plain": "Ranked by Artificial Analysis.",
+            "links": [
+              {
+                "text": "Artificial Analysis",
+                "url": "https://artificialanalysis.ai/"
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter description",
+              "observed_at": ""
+            }
+          ]
+        },
+        "released_at": {
+          "value": {
+            "date": "2026-02",
+            "precision": "month"
+          },
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter created=1776747900",
+              "observed_at": ""
+            }
+          ]
+        },
+        "recent": {
+          "value": true,
+          "window_months": 6,
+          "as_of": "2026-09-26",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter created=1776747900",
+              "observed_at": ""
+            }
+          ]
+        },
+        "pricing": {
+          "value": {
+            "unit": "usd_per_1m_tokens",
+            "input": {
+              "kind": "usd",
+              "per_1m": 0.15
+            },
+            "output": {
+              "kind": "usd",
+              "per_1m": 1.5
+            }
+          },
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "openrouter pricing",
+              "observed_at": ""
+            }
+          ],
+          "alternatives": [
+            {
+              "value": {
+                "unit": "usd_per_1m_tokens",
+                "input": {
+                  "kind": "usd",
+                  "per_1m": 0.2
+                },
+                "output": {
+                  "kind": "usd",
+                  "per_1m": 2.0
+                }
+              },
+              "evidence": [
+                {
+                  "source": "litellm",
+                  "detail": "litellm list price",
+                  "observed_at": ""
+                }
+              ]
+            }
+          ]
+        },
+        "parameters": {
+          "value": {
+            "total": 35951822704,
+            "active": null,
+            "experts_total": 256,
+            "experts_active": 8,
+            "precision": "exact"
+          },
+          "evidence": [
+            {
+              "source": "hf_repo",
+              "detail": "safetensors.total",
+              "observed_at": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "model": "ModelFacts",
+      "id": "subscription-price-with-number",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "per_1m",
+      "payload": {
+        "model_key": "qwen/qwen3.6-35b-a3b",
+        "description": {
+          "value": {
+            "text": "Ranked by [Artificial Analysis](https://artificialanalysis.ai/).",
+            "plain": "Ranked by Artificial Analysis.",
+            "links": [
+              {
+                "text": "Artificial Analysis",
+                "url": "https://artificialanalysis.ai/"
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter description",
+              "observed_at": ""
+            }
+          ]
+        },
+        "released_at": {
+          "value": {
+            "date": "2026-04-21",
+            "precision": "day"
+          },
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter created=1776747900",
+              "observed_at": ""
+            }
+          ]
+        },
+        "recent": {
+          "value": true,
+          "window_months": 6,
+          "as_of": "2026-09-26",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter created=1776747900",
+              "observed_at": ""
+            }
+          ]
+        },
+        "pricing": {
+          "value": {
+            "unit": "usd_per_1m_tokens",
+            "input": {
+              "kind": "subscription",
+              "per_1m": 0.0
+            },
+            "output": {
+              "kind": "usd",
+              "per_1m": 1.5
+            }
+          },
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "openrouter pricing",
+              "observed_at": ""
+            }
+          ],
+          "alternatives": [
+            {
+              "value": {
+                "unit": "usd_per_1m_tokens",
+                "input": {
+                  "kind": "usd",
+                  "per_1m": 0.2
+                },
+                "output": {
+                  "kind": "usd",
+                  "per_1m": 2.0
+                }
+              },
+              "evidence": [
+                {
+                  "source": "litellm",
+                  "detail": "litellm list price",
+                  "observed_at": ""
+                }
+              ]
+            }
+          ]
+        },
+        "parameters": {
+          "value": {
+            "total": 35951822704,
+            "active": null,
+            "experts_total": 256,
+            "experts_active": 8,
+            "precision": "exact"
+          },
+          "evidence": [
+            {
+              "source": "hf_repo",
+              "detail": "safetensors.total",
+              "observed_at": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "model": "ModelFacts",
+      "id": "metered-price-without-number",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "per_1m",
+      "payload": {
+        "model_key": "qwen/qwen3.6-35b-a3b",
+        "description": {
+          "value": {
+            "text": "Ranked by [Artificial Analysis](https://artificialanalysis.ai/).",
+            "plain": "Ranked by Artificial Analysis.",
+            "links": [
+              {
+                "text": "Artificial Analysis",
+                "url": "https://artificialanalysis.ai/"
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter description",
+              "observed_at": ""
+            }
+          ]
+        },
+        "released_at": {
+          "value": {
+            "date": "2026-04-21",
+            "precision": "day"
+          },
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter created=1776747900",
+              "observed_at": ""
+            }
+          ]
+        },
+        "recent": {
+          "value": true,
+          "window_months": 6,
+          "as_of": "2026-09-26",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter created=1776747900",
+              "observed_at": ""
+            }
+          ]
+        },
+        "pricing": {
+          "value": {
+            "unit": "usd_per_1m_tokens",
+            "input": {
+              "kind": "usd",
+              "per_1m": 0.15
+            },
+            "output": {
+              "kind": "usd",
+              "per_1m": null
+            }
+          },
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "openrouter pricing",
+              "observed_at": ""
+            }
+          ],
+          "alternatives": [
+            {
+              "value": {
+                "unit": "usd_per_1m_tokens",
+                "input": {
+                  "kind": "usd",
+                  "per_1m": 0.2
+                },
+                "output": {
+                  "kind": "usd",
+                  "per_1m": 2.0
+                }
+              },
+              "evidence": [
+                {
+                  "source": "litellm",
+                  "detail": "litellm list price",
+                  "observed_at": ""
+                }
+              ]
+            }
+          ]
+        },
+        "parameters": {
+          "value": {
+            "total": 35951822704,
+            "active": null,
+            "experts_total": 256,
+            "experts_active": 8,
+            "precision": "exact"
+          },
+          "evidence": [
+            {
+              "source": "hf_repo",
+              "detail": "safetensors.total",
+              "observed_at": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "model": "ModelFacts",
+      "id": "precision-mismatch",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "precision",
+      "payload": {
+        "model_key": "qwen/qwen3.6-35b-a3b",
+        "description": {
+          "value": {
+            "text": "Ranked by [Artificial Analysis](https://artificialanalysis.ai/).",
+            "plain": "Ranked by Artificial Analysis.",
+            "links": [
+              {
+                "text": "Artificial Analysis",
+                "url": "https://artificialanalysis.ai/"
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter description",
+              "observed_at": ""
+            }
+          ]
+        },
+        "released_at": {
+          "value": {
+            "date": "2026-02",
+            "precision": "day"
+          },
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter created=1776747900",
+              "observed_at": ""
+            }
+          ]
+        },
+        "recent": {
+          "value": true,
+          "window_months": 6,
+          "as_of": "2026-09-26",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter created=1776747900",
+              "observed_at": ""
+            }
+          ]
+        },
+        "pricing": {
+          "value": {
+            "unit": "usd_per_1m_tokens",
+            "input": {
+              "kind": "usd",
+              "per_1m": 0.15
+            },
+            "output": {
+              "kind": "usd",
+              "per_1m": 1.5
+            }
+          },
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "openrouter pricing",
+              "observed_at": ""
+            }
+          ],
+          "alternatives": [
+            {
+              "value": {
+                "unit": "usd_per_1m_tokens",
+                "input": {
+                  "kind": "usd",
+                  "per_1m": 0.2
+                },
+                "output": {
+                  "kind": "usd",
+                  "per_1m": 2.0
+                }
+              },
+              "evidence": [
+                {
+                  "source": "litellm",
+                  "detail": "litellm list price",
+                  "observed_at": ""
+                }
+              ]
+            }
+          ]
+        },
+        "parameters": {
+          "value": {
+            "total": 35951822704,
+            "active": null,
+            "experts_total": 256,
+            "experts_active": 8,
+            "precision": "exact"
+          },
+          "evidence": [
+            {
+              "source": "hf_repo",
+              "detail": "safetensors.total",
+              "observed_at": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "model": "ModelFacts",
+      "id": "recent-without-release-date",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "recent",
+      "payload": {
+        "model_key": "qwen/qwen3.6-35b-a3b",
+        "description": {
+          "value": {
+            "text": "Ranked by [Artificial Analysis](https://artificialanalysis.ai/).",
+            "plain": "Ranked by Artificial Analysis.",
+            "links": [
+              {
+                "text": "Artificial Analysis",
+                "url": "https://artificialanalysis.ai/"
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter description",
+              "observed_at": ""
+            }
+          ]
+        },
+        "released_at": null,
+        "recent": {
+          "value": true,
+          "window_months": 6,
+          "as_of": "2026-09-26",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter created=1776747900",
+              "observed_at": ""
+            }
+          ]
+        },
+        "pricing": {
+          "value": {
+            "unit": "usd_per_1m_tokens",
+            "input": {
+              "kind": "usd",
+              "per_1m": 0.15
+            },
+            "output": {
+              "kind": "usd",
+              "per_1m": 1.5
+            }
+          },
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "openrouter pricing",
+              "observed_at": ""
+            }
+          ],
+          "alternatives": [
+            {
+              "value": {
+                "unit": "usd_per_1m_tokens",
+                "input": {
+                  "kind": "usd",
+                  "per_1m": 0.2
+                },
+                "output": {
+                  "kind": "usd",
+                  "per_1m": 2.0
+                }
+              },
+              "evidence": [
+                {
+                  "source": "litellm",
+                  "detail": "litellm list price",
+                  "observed_at": ""
+                }
+              ]
+            }
+          ]
+        },
+        "parameters": {
+          "value": {
+            "total": 35951822704,
+            "active": null,
+            "experts_total": 256,
+            "experts_active": 8,
+            "precision": "exact"
+          },
+          "evidence": [
+            {
+              "source": "hf_repo",
+              "detail": "safetensors.total",
+              "observed_at": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "model": "ModelFacts",
+      "id": "fact-without-evidence",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "model_key": "qwen/qwen3.6-35b-a3b",
+        "description": {
+          "value": {
+            "text": "Ranked by [Artificial Analysis](https://artificialanalysis.ai/).",
+            "plain": "Ranked by Artificial Analysis.",
+            "links": [
+              {
+                "text": "Artificial Analysis",
+                "url": "https://artificialanalysis.ai/"
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter description",
+              "observed_at": ""
+            }
+          ]
+        },
+        "released_at": {
+          "value": {
+            "date": "2026-04-21",
+            "precision": "day"
+          },
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter created=1776747900",
+              "observed_at": ""
+            }
+          ]
+        },
+        "recent": {
+          "value": true,
+          "window_months": 6,
+          "as_of": "2026-09-26",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter created=1776747900",
+              "observed_at": ""
+            }
+          ]
+        },
+        "pricing": {
+          "value": {
+            "unit": "usd_per_1m_tokens",
+            "input": {
+              "kind": "usd",
+              "per_1m": 0.15
+            },
+            "output": {
+              "kind": "usd",
+              "per_1m": 1.5
+            }
+          },
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "openrouter pricing",
+              "observed_at": ""
+            }
+          ],
+          "alternatives": [
+            {
+              "value": {
+                "unit": "usd_per_1m_tokens",
+                "input": {
+                  "kind": "usd",
+                  "per_1m": 0.2
+                },
+                "output": {
+                  "kind": "usd",
+                  "per_1m": 2.0
+                }
+              },
+              "evidence": [
+                {
+                  "source": "litellm",
+                  "detail": "litellm list price",
+                  "observed_at": ""
+                }
+              ]
+            }
+          ]
+        },
+        "parameters": {
+          "value": {
+            "total": 35951822704,
+            "active": null,
+            "experts_total": 256,
+            "experts_active": 8,
+            "precision": "exact"
+          },
+          "evidence": []
+        }
+      }
+    },
+    {
+      "model": "ModelFacts",
+      "id": "parameters-without-a-count",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "count",
+      "payload": {
+        "model_key": "qwen/qwen3.6-35b-a3b",
+        "description": {
+          "value": {
+            "text": "Ranked by [Artificial Analysis](https://artificialanalysis.ai/).",
+            "plain": "Ranked by Artificial Analysis.",
+            "links": [
+              {
+                "text": "Artificial Analysis",
+                "url": "https://artificialanalysis.ai/"
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter description",
+              "observed_at": ""
+            }
+          ]
+        },
+        "released_at": {
+          "value": {
+            "date": "2026-04-21",
+            "precision": "day"
+          },
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter created=1776747900",
+              "observed_at": ""
+            }
+          ]
+        },
+        "recent": {
+          "value": true,
+          "window_months": 6,
+          "as_of": "2026-09-26",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter created=1776747900",
+              "observed_at": ""
+            }
+          ]
+        },
+        "pricing": {
+          "value": {
+            "unit": "usd_per_1m_tokens",
+            "input": {
+              "kind": "usd",
+              "per_1m": 0.15
+            },
+            "output": {
+              "kind": "usd",
+              "per_1m": 1.5
+            }
+          },
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "openrouter pricing",
+              "observed_at": ""
+            }
+          ],
+          "alternatives": [
+            {
+              "value": {
+                "unit": "usd_per_1m_tokens",
+                "input": {
+                  "kind": "usd",
+                  "per_1m": 0.2
+                },
+                "output": {
+                  "kind": "usd",
+                  "per_1m": 2.0
+                }
+              },
+              "evidence": [
+                {
+                  "source": "litellm",
+                  "detail": "litellm list price",
+                  "observed_at": ""
+                }
+              ]
+            }
+          ]
+        },
+        "parameters": {
+          "value": {
+            "total": null,
+            "active": null,
+            "experts_total": null,
+            "experts_active": null,
+            "precision": "exact"
+          },
+          "evidence": [
+            {
+              "source": "hf_repo",
+              "detail": "safetensors.total",
+              "observed_at": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "model": "ModelFacts",
+      "id": "unknown-nested-key",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "model_key": "qwen/qwen3.6-35b-a3b",
+        "description": {
+          "value": {
+            "text": "Ranked by [Artificial Analysis](https://artificialanalysis.ai/).",
+            "plain": "Ranked by Artificial Analysis.",
+            "links": [
+              {
+                "text": "Artificial Analysis",
+                "url": "https://artificialanalysis.ai/"
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter description",
+              "observed_at": ""
+            }
+          ]
+        },
+        "released_at": {
+          "value": {
+            "date": "2026-04-21",
+            "precision": "day"
+          },
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter created=1776747900",
+              "observed_at": ""
+            }
+          ]
+        },
+        "recent": {
+          "value": true,
+          "window_months": 6,
+          "as_of": "2026-09-26",
+          "evidence": [
+            {
+              "source": "openrouter",
+              "detail": "openrouter created=1776747900",
+              "observed_at": ""
+            }
+          ]
+        },
+        "pricing": {
+          "value": {
+            "unit": "usd_per_1m_tokens",
+            "input": {
+              "kind": "usd",
+              "per_1m": 0.15
+            },
+            "output": {
+              "kind": "usd",
+              "per_1m": 1.5
+            }
+          },
+          "evidence": [
+            {
+              "source": "server_report",
+              "detail": "openrouter pricing",
+              "observed_at": ""
+            }
+          ],
+          "alternatives": [
+            {
+              "value": {
+                "unit": "usd_per_1m_tokens",
+                "input": {
+                  "kind": "usd",
+                  "per_1m": 0.2
+                },
+                "output": {
+                  "kind": "usd",
+                  "per_1m": 2.0
+                }
+              },
+              "evidence": [
+                {
+                  "source": "litellm",
+                  "detail": "litellm list price",
+                  "observed_at": ""
+                }
+              ]
+            }
+          ]
+        },
+        "parameters": {
+          "value": {
+            "total": 35951822704,
+            "active": null,
+            "experts_total": 256,
+            "experts_active": 8,
+            "precision": "exact",
+            "guessed_from_name": 35
+          },
+          "evidence": [
+            {
+              "source": "hf_repo",
+              "detail": "safetensors.total",
+              "observed_at": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "model": "AcceptedParameter",
+      "id": "temperature",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "name": "temperature",
+        "label": "Temperature",
+        "description": "Higher values make replies more varied; lower values more focused.",
+        "group": "sampling",
+        "kind": "number",
+        "minimum": 0.0,
+        "maximum": 2.0,
+        "step": 0.05,
+        "default": 0.6,
+        "evidence": [
+          {
+            "source": "openrouter",
+            "detail": "openrouter supported_parameters (temperature)",
+            "observed_at": "2026-09-26T00:00:00+00:00"
+          },
+          {
+            "source": "dialect",
+            "detail": "OpenAI API reference: 0 to 2",
+            "observed_at": ""
+          },
+          {
+            "source": "overlay",
+            "detail": "recommended sampling (instruct)",
+            "observed_at": ""
+          }
+        ]
+      }
+    },
+    {
+      "model": "AcceptedParameter",
+      "id": "unbounded-integer",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "name": "seed",
+        "label": "Seed",
+        "description": "Higher values make replies more varied; lower values more focused.",
+        "group": "advanced",
+        "kind": "integer",
+        "minimum": 0.0,
+        "maximum": null,
+        "step": 1.0,
+        "default": null,
+        "evidence": [
+          {
+            "source": "openrouter",
+            "detail": "openrouter supported_parameters (temperature)",
+            "observed_at": "2026-09-26T00:00:00+00:00"
+          },
+          {
+            "source": "dialect",
+            "detail": "OpenAI API reference: 0 to 2",
+            "observed_at": ""
+          },
+          {
+            "source": "overlay",
+            "detail": "recommended sampling (instruct)",
+            "observed_at": ""
+          }
+        ]
+      }
+    },
+    {
+      "model": "AcceptedParameter",
+      "id": "enum",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "name": "verbosity",
+        "label": "Verbosity",
+        "description": "How long replies run.",
+        "group": "length",
+        "kind": "enum",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "options": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "default": null,
+        "evidence": [
+          {
+            "source": "dialect",
+            "detail": "text.verbosity",
+            "observed_at": ""
+          }
+        ]
+      }
+    },
+    {
+      "model": "AcceptedParameter",
+      "id": "enum-with-default",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "name": "verbosity",
+        "label": "Verbosity",
+        "description": "How long replies run.",
+        "group": "length",
+        "kind": "enum",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "options": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "default": "medium",
+        "evidence": [
+          {
+            "source": "dialect",
+            "detail": "text.verbosity",
+            "observed_at": ""
+          }
+        ]
+      }
+    },
+    {
+      "model": "AcceptedParameter",
+      "id": "enum-without-options",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "options",
+      "payload": {
+        "name": "verbosity",
+        "label": "Verbosity",
+        "description": "How long replies run.",
+        "group": "length",
+        "kind": "enum",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "options": [],
+        "default": null,
+        "evidence": [
+          {
+            "source": "dialect",
+            "detail": "text.verbosity",
+            "observed_at": ""
+          }
+        ]
+      }
+    },
+    {
+      "model": "AcceptedParameter",
+      "id": "enum-with-range",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "range",
+      "payload": {
+        "name": "verbosity",
+        "label": "Verbosity",
+        "description": "How long replies run.",
+        "group": "length",
+        "kind": "enum",
+        "minimum": 0.0,
+        "maximum": null,
+        "step": null,
+        "options": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "default": null,
+        "evidence": [
+          {
+            "source": "dialect",
+            "detail": "text.verbosity",
+            "observed_at": ""
+          }
+        ]
+      }
+    },
+    {
+      "model": "AcceptedParameter",
+      "id": "enum-default-not-an-option",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "default",
+      "payload": {
+        "name": "verbosity",
+        "label": "Verbosity",
+        "description": "How long replies run.",
+        "group": "length",
+        "kind": "enum",
+        "minimum": null,
+        "maximum": null,
+        "step": null,
+        "options": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "default": "extreme",
+        "evidence": [
+          {
+            "source": "dialect",
+            "detail": "text.verbosity",
+            "observed_at": ""
+          }
+        ]
+      }
+    },
+    {
+      "model": "AcceptedParameter",
+      "id": "number-with-options",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "options",
+      "payload": {
+        "name": "temperature",
+        "label": "Temperature",
+        "description": "Higher values make replies more varied; lower values more focused.",
+        "group": "sampling",
+        "kind": "number",
+        "minimum": 0.0,
+        "maximum": 2.0,
+        "step": 0.05,
+        "default": 0.6,
+        "evidence": [
+          {
+            "source": "openrouter",
+            "detail": "openrouter supported_parameters (temperature)",
+            "observed_at": "2026-09-26T00:00:00+00:00"
+          },
+          {
+            "source": "dialect",
+            "detail": "OpenAI API reference: 0 to 2",
+            "observed_at": ""
+          },
+          {
+            "source": "overlay",
+            "detail": "recommended sampling (instruct)",
+            "observed_at": ""
+          }
+        ],
+        "options": [
+          "hot"
+        ]
+      }
+    },
+    {
+      "model": "AcceptedParameter",
+      "id": "number-default-out-of-range",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "default",
+      "payload": {
+        "name": "temperature",
+        "label": "Temperature",
+        "description": "Higher values make replies more varied; lower values more focused.",
+        "group": "sampling",
+        "kind": "number",
+        "minimum": 0.0,
+        "maximum": 2.0,
+        "step": 0.05,
+        "default": 2.5,
+        "evidence": [
+          {
+            "source": "openrouter",
+            "detail": "openrouter supported_parameters (temperature)",
+            "observed_at": "2026-09-26T00:00:00+00:00"
+          },
+          {
+            "source": "dialect",
+            "detail": "OpenAI API reference: 0 to 2",
+            "observed_at": ""
+          },
+          {
+            "source": "overlay",
+            "detail": "recommended sampling (instruct)",
+            "observed_at": ""
+          }
+        ]
+      }
+    },
+    {
+      "model": "AcceptedParameter",
+      "id": "integer-default-not-whole",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "default",
+      "payload": {
+        "name": "temperature",
+        "label": "Temperature",
+        "description": "Higher values make replies more varied; lower values more focused.",
+        "group": "sampling",
+        "kind": "integer",
+        "minimum": 0.0,
+        "maximum": 2.0,
+        "step": 1.0,
+        "default": 1.5,
+        "evidence": [
+          {
+            "source": "openrouter",
+            "detail": "openrouter supported_parameters (temperature)",
+            "observed_at": "2026-09-26T00:00:00+00:00"
+          },
+          {
+            "source": "dialect",
+            "detail": "OpenAI API reference: 0 to 2",
+            "observed_at": ""
+          },
+          {
+            "source": "overlay",
+            "detail": "recommended sampling (instruct)",
+            "observed_at": ""
+          }
+        ]
+      }
+    },
+    {
+      "model": "AcceptedParameter",
+      "id": "no-evidence",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "name": "temperature",
+        "label": "Temperature",
+        "description": "Higher values make replies more varied; lower values more focused.",
+        "group": "sampling",
+        "kind": "number",
+        "minimum": 0.0,
+        "maximum": 2.0,
+        "step": 0.05,
+        "default": 0.6,
+        "evidence": []
+      }
+    },
+    {
+      "model": "AcceptedParameter",
+      "id": "unknown-key",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "name": "temperature",
+        "label": "Temperature",
+        "description": "Higher values make replies more varied; lower values more focused.",
+        "group": "sampling",
+        "kind": "number",
+        "minimum": 0.0,
+        "maximum": 2.0,
+        "step": 0.05,
+        "default": 0.6,
+        "evidence": [
+          {
+            "source": "openrouter",
+            "detail": "openrouter supported_parameters (temperature)",
+            "observed_at": "2026-09-26T00:00:00+00:00"
+          },
+          {
+            "source": "dialect",
+            "detail": "OpenAI API reference: 0 to 2",
+            "observed_at": ""
+          },
+          {
+            "source": "overlay",
+            "detail": "recommended sampling (instruct)",
+            "observed_at": ""
+          }
+        ],
+        "guessed": true
+      }
+    },
+    {
+      "model": "AcceptedParameter",
+      "id": "name-not-an-id",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "name": "Top-P",
+        "label": "Temperature",
+        "description": "Higher values make replies more varied; lower values more focused.",
+        "group": "sampling",
+        "kind": "number",
+        "minimum": 0.0,
+        "maximum": 2.0,
+        "step": 0.05,
+        "default": 0.6,
+        "evidence": [
+          {
+            "source": "openrouter",
+            "detail": "openrouter supported_parameters (temperature)",
+            "observed_at": "2026-09-26T00:00:00+00:00"
+          },
+          {
+            "source": "dialect",
+            "detail": "OpenAI API reference: 0 to 2",
+            "observed_at": ""
+          },
+          {
+            "source": "overlay",
+            "detail": "recommended sampling (instruct)",
+            "observed_at": ""
+          }
+        ]
+      }
+    },
+    {
+      "model": "ConnectedSource",
+      "id": "github-link-only",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "repository",
+        "owner": {
+          "clio_id": "c",
+          "host_id": "local"
+        },
+        "provider": "github",
+        "label": "Public repository",
+        "root": "https://github.com/fsspec/filesystem_spec",
+        "capabilities": {
+          "link_folder": true,
+          "download": false
+        }
+      }
+    },
+    {
+      "model": "ConnectedSource",
+      "id": "obsidian-vault",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "source",
+        "provider": "obsidian",
+        "owner": {
+          "clio_id": "c",
+          "host_id": "local"
+        },
+        "label": "Research",
+        "root": "/vault",
+        "capabilities": {
+          "note_read": true
+        },
+        "source_kind": "knowledge",
+        "connection": "local_vault"
+      }
+    },
+    {
+      "model": "ConnectedSource",
+      "id": "s3-read-only",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "s3",
+        "owner": {
+          "clio_id": "c",
+          "host_id": "local"
+        },
+        "provider": "s3",
+        "root": "bucket/prefix",
+        "label": "Bucket",
+        "capabilities": {}
+      }
+    },
+    {
+      "model": "ConnectedSource",
+      "id": "ndp-read-only",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "ndp",
+        "owner": {
+          "clio_id": "c",
+          "host_id": "local"
+        },
+        "provider": "ndp",
+        "root": "dataset",
+        "label": "Dataset",
+        "capabilities": {}
+      }
+    },
+    {
+      "model": "ConnectedSource",
+      "id": "s3-write-enabled",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "read-only",
+      "payload": {
+        "id": "s3",
+        "owner": {
+          "clio_id": "c",
+          "host_id": "local"
+        },
+        "provider": "s3",
+        "root": "x",
+        "label": "X",
+        "capabilities": {
+          "writable_folder": true,
+          "supported_modes": [
+            "read_only",
+            "write_enabled"
+          ]
+        },
+        "mode": "write_enabled"
+      }
+    },
+    {
+      "model": "ConnectedSource",
+      "id": "ndp-write-enabled",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "read-only",
+      "payload": {
+        "id": "ndp",
+        "owner": {
+          "clio_id": "c",
+          "host_id": "local"
+        },
+        "provider": "ndp",
+        "root": "x",
+        "label": "X",
+        "capabilities": {
+          "writable_folder": true,
+          "supported_modes": [
+            "read_only",
+            "write_enabled"
+          ]
+        },
+        "mode": "write_enabled"
+      }
+    },
+    {
+      "model": "ConnectedSource",
+      "id": "capabilities-claim-write-mode",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "repository",
+        "owner": {
+          "clio_id": "c",
+          "host_id": "local"
+        },
+        "provider": "github",
+        "label": "R",
+        "root": "https://github.com/x/y",
+        "capabilities": {
+          "supported_modes": [
+            "write_enabled"
+          ]
+        }
+      }
+    },
+    {
+      "model": "HostStorageLocations",
+      "id": "posix-root",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "root": "/data/clio"
+      }
+    },
+    {
+      "model": "HostStorageLocations",
+      "id": "windows-models",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "models": "D:\\Models"
+      }
+    },
+    {
+      "model": "HostStorageLocations",
+      "id": "filesystem-root",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "root": "/"
+      }
+    },
+    {
+      "model": "HostStorageLocations",
+      "id": "drive-root",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "root": "C:\\"
+      }
+    },
+    {
+      "model": "HostStorageLocations",
+      "id": "relative",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "root": "relative"
+      }
+    },
+    {
+      "model": "HostStorageLocations",
+      "id": "traversal",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "root": "/data/../etc"
+      }
+    },
+    {
+      "model": "HostStorageLocations",
+      "id": "newline",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "root": "/data/\nsecret"
+      }
+    },
+    {
+      "model": "ContentSelection",
+      "id": "text",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "session_id": "s",
+        "message_id": "m",
+        "part_id": "p",
+        "content_revision": "sha256:x",
+        "selection": {
+          "kind": "text",
+          "start": 0,
+          "end": 5
+        }
+      }
+    },
+    {
+      "model": "ContentSelection",
+      "id": "surface-structured",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "session_id": "s",
+        "message_id": "m",
+        "part_id": "p",
+        "content_revision": "part-digest",
+        "field": "content",
+        "surface": {
+          "surface_id": "chart",
+          "component_id": "table",
+          "revision": 2,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "selection": {
+          "kind": "structured",
+          "surface_id": "chart",
+          "component_id": "table",
+          "source_ref": "artifact://rows",
+          "keys": [
+            "[\"id\",\"a\"]"
+          ]
+        }
+      }
+    },
+    {
+      "model": "ContentSelection",
+      "id": "unknown-field",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "session_id": "s",
+        "message_id": "m",
+        "part_id": "p",
+        "content_revision": "sha256:x",
+        "selection": {
+          "kind": "text",
+          "start": 0,
+          "end": 5
+        },
+        "field": "made-up"
+      }
+    },
+    {
+      "model": "ContentSelection",
+      "id": "reversed-text-range",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "end",
+      "payload": {
+        "session_id": "s",
+        "message_id": "m",
+        "part_id": "p",
+        "content_revision": "sha256:x",
+        "selection": {
+          "kind": "text",
+          "start": 5,
+          "end": 2
+        }
+      }
+    },
+    {
+      "model": "KnowledgeSnapshot",
+      "id": "empty",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "source_id": "source",
+        "revision": "r",
+        "notes": [],
+        "links": [],
+        "total": 0
+      }
+    },
+    {
+      "model": "KnowledgeSnapshot",
+      "id": "credential-key",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "source_id": "source",
+        "revision": "r",
+        "notes": [],
+        "links": [],
+        "total": 0,
+        "credential": "token"
+      }
+    },
+    {
+      "model": "KnowledgeNote",
+      "id": "note",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "path": "notes/a.md",
+        "title": "A",
+        "revision": "h1"
+      }
+    },
+    {
+      "model": "KnowledgeLink",
+      "id": "link",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "source": "notes/a.md",
+        "target": "notes/b.md"
+      }
+    },
+    {
+      "model": "KnowledgeGraphSnapshot",
+      "id": "graph",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "source_id": "source",
+        "revision": "r",
+        "notes": [
+          {
+            "path": "notes/a.md",
+            "title": "A",
+            "revision": "h1"
+          }
+        ],
+        "links": [
+          {
+            "source": "notes/a.md",
+            "target": "notes/b.md"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "model": "KnowledgeSnapshot",
+      "id": "one-note",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "source_id": "source",
+        "revision": "r",
+        "notes": [
+          {
+            "path": "notes/a.md",
+            "title": "A",
+            "revision": "h1"
+          }
+        ],
+        "links": [
+          {
+            "source": "notes/a.md",
+            "target": "notes/b.md"
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "model": "AttentionProfile",
+      "id": "uniform-mean",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "schema_version": 1,
+        "name": "uniform-mean",
+        "version": 1,
+        "metric": "mean",
+        "weighting": "uniform",
+        "decay_base": 0.5,
+        "direction": "forward",
+        "weight_normalization": "sum",
+        "block_reduction": "sum",
+        "display_scaling": "max",
+        "content_steps": "all_selected_captured_steps"
+      }
+    },
+    {
+      "model": "AttentionProfile",
+      "id": "decayed-max",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "schema_version": 1,
+        "name": "decayed-max",
+        "version": 1,
+        "metric": "max",
+        "weighting": "exponential",
+        "decay_base": 0.5,
+        "direction": "forward",
+        "weight_normalization": "sum",
+        "block_reduction": "max",
+        "display_scaling": "max",
+        "content_steps": "all_selected_captured_steps"
+      }
+    },
+    {
+      "model": "AttentionProfile",
+      "id": "zero-decay",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "schema_version": 1,
+        "name": "uniform-mean",
+        "version": 1,
+        "metric": "mean",
+        "weighting": "uniform",
+        "decay_base": 0,
+        "direction": "forward",
+        "weight_normalization": "sum",
+        "block_reduction": "sum",
+        "display_scaling": "max",
+        "content_steps": "all_selected_captured_steps"
+      }
+    },
+    {
+      "model": "AttentionProfile",
+      "id": "unknown-key",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "schema_version": 1,
+        "name": "uniform-mean",
+        "version": 1,
+        "metric": "mean",
+        "weighting": "uniform",
+        "decay_base": 0.5,
+        "direction": "forward",
+        "weight_normalization": "sum",
+        "block_reduction": "sum",
+        "display_scaling": "max",
+        "content_steps": "all_selected_captured_steps",
+        "future": 1
+      }
+    },
+    {
+      "model": "AttentionEvidenceInspection",
+      "id": "one-selection",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "schema_version": 1,
+        "direction": "generated_to_source",
+        "selections": [
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          }
+        ],
+        "profile": {
+          "schema_version": 1,
+          "name": "uniform-mean",
+          "version": 1,
+          "metric": "mean",
+          "weighting": "uniform",
+          "decay_base": 0.5,
+          "direction": "forward",
+          "weight_normalization": "sum",
+          "block_reduction": "sum",
+          "display_scaling": "max",
+          "content_steps": "all_selected_captured_steps"
+        },
+        "lm_call_id": "call",
+        "capture_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "profile_revision": "79f49b5c3e85dc6e77968ae2e1427d73d48125076a5dc2c06a1b3aef58b531af"
+      }
+    },
+    {
+      "model": "AttentionEvidenceInspection",
+      "id": "no-selections",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "schema_version": 1,
+        "direction": "generated_to_source",
+        "selections": [],
+        "profile": {
+          "schema_version": 1,
+          "name": "uniform-mean",
+          "version": 1,
+          "metric": "mean",
+          "weighting": "uniform",
+          "decay_base": 0.5,
+          "direction": "forward",
+          "weight_normalization": "sum",
+          "block_reduction": "sum",
+          "display_scaling": "max",
+          "content_steps": "all_selected_captured_steps"
+        },
+        "lm_call_id": "call",
+        "capture_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "profile_revision": "79f49b5c3e85dc6e77968ae2e1427d73d48125076a5dc2c06a1b3aef58b531af"
+      }
+    },
+    {
+      "model": "AttentionEvidenceInspection",
+      "id": "too-many-selections",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "schema_version": 1,
+        "direction": "generated_to_source",
+        "selections": [
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          },
+          {
+            "session_id": "parent",
+            "message_id": "message",
+            "part_id": "part",
+            "content_revision": "revision",
+            "selection": {
+              "kind": "whole"
+            }
+          }
+        ],
+        "profile": {
+          "schema_version": 1,
+          "name": "uniform-mean",
+          "version": 1,
+          "metric": "mean",
+          "weighting": "uniform",
+          "decay_base": 0.5,
+          "direction": "forward",
+          "weight_normalization": "sum",
+          "block_reduction": "sum",
+          "display_scaling": "max",
+          "content_steps": "all_selected_captured_steps"
+        },
+        "lm_call_id": "call",
+        "capture_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "profile_revision": "79f49b5c3e85dc6e77968ae2e1427d73d48125076a5dc2c06a1b3aef58b531af"
+      }
+    },
+    {
+      "model": "A2UIClientDataModel",
+      "id": "empty",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "version": "v0.9",
+        "surfaces": {}
+      }
+    },
+    {
+      "model": "A2UIClientDataModel",
+      "id": "one-surface",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "surfaces": {
+          "s": {
+            "selection": {
+              "field": "id",
+              "values": [
+                "a"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "model": "A2UIClientDataModel",
+      "id": "missing-surfaces",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "version": "v0.9"
+      }
+    },
+    {
+      "model": "A2UIAgentCapabilities",
+      "id": "workspace",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "v0.9": {
+          "supportedCatalogIds": [
+            "https://iowarp.ai/a2ui/catalogs/clio-workspace/v1"
+          ],
+          "acceptsInlineCatalogs": false
+        }
+      }
+    },
+    {
+      "model": "A2UIAgentCapabilities",
+      "id": "future-key",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "v0.9": {
+          "future": true
+        }
+      }
+    },
+    {
+      "model": "ArtifactRecord",
+      "id": "legacy-golden",
+      "source": "clio-schemas:tests/legacy_golden_json/artifact_record.json",
+      "valid": true,
+      "payload": {
+        "workspace_id": "ws_fixture",
+        "name": "input.csv",
+        "versions": [
+          {
+            "artifact_id": "artifact_0123456789abcdef0123456789abcdef",
+            "version": 2,
+            "kind": "dataset",
+            "custody": "cas",
+            "mechanism": "harness",
+            "evidence": {
+              "evidence_class": "hashed-at-use",
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "size_bytes": 17,
+              "mtime": 1234.5,
+              "authority": "catalog:fixture"
+            },
+            "producer": {
+              "call_id": "call_fixture",
+              "nested": {
+                "n": 1
+              }
+            },
+            "path": "data/input.csv",
+            "created_at": "2026-07-31T12:34:56Z",
+            "annotation": "fixture",
+            "prior_version": 1,
+            "prior_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "kind_warning": "kept dataset",
+            "custody_gap": {
+              "reason": "relink",
+              "version": 1
+            },
+            "not_ingested_size": 999
+          }
+        ],
+        "aliases": {
+          "latest": 2,
+          "stable": 2
+        }
+      }
+    },
+    {
+      "model": "ArtifactVersion",
+      "id": "legacy-golden",
+      "source": "clio-schemas:tests/legacy_golden_json/artifact_version.json",
+      "valid": true,
+      "payload": {
+        "artifact_id": "artifact_0123456789abcdef0123456789abcdef",
+        "version": 2,
+        "kind": "dataset",
+        "custody": "cas",
+        "mechanism": "harness",
+        "evidence": {
+          "evidence_class": "hashed-at-use",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "size_bytes": 17,
+          "mtime": 1234.5,
+          "authority": "catalog:fixture"
+        },
+        "producer": {
+          "call_id": "call_fixture",
+          "nested": {
+            "n": 1
+          }
+        },
+        "path": "data/input.csv",
+        "created_at": "2026-07-31T12:34:56Z",
+        "annotation": "fixture",
+        "prior_version": 1,
+        "prior_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "kind_warning": "kept dataset",
+        "custody_gap": {
+          "reason": "relink",
+          "version": 1
+        },
+        "not_ingested_size": 999
+      }
+    },
+    {
+      "model": "IdentityEvidence",
+      "id": "legacy-golden",
+      "source": "clio-schemas:tests/legacy_golden_json/identity_evidence.json",
+      "valid": true,
+      "payload": {
+        "evidence_class": "hashed-at-use",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "size_bytes": 17,
+        "mtime": 1234.5,
+        "authority": "catalog:fixture"
+      }
+    },
+    {
+      "model": "Instrument",
+      "id": "legacy-golden",
+      "source": "clio-schemas:tests/legacy_golden_json/instrument.json",
+      "valid": true,
+      "payload": {
+        "tool": "fs_write",
+        "args": {
+          "path": "data/output.csv",
+          "rows": 3,
+          "options": [
+            "x",
+            2
+          ]
+        },
+        "cmd": "python make.py",
+        "script_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "script_artifact_id": "artifact_script_fixture"
+      }
+    },
+    {
+      "model": "ProvEdge",
+      "id": "legacy-golden",
+      "source": "clio-schemas:tests/legacy_golden_json/prov_edge.json",
+      "valid": true,
+      "payload": {
+        "role": "used",
+        "evidence": "hash-pair",
+        "artifact_id": "artifact_0123456789abcdef0123456789abcdef",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "external_ref": "external:data/input.csv",
+        "authority": "catalog:fixture",
+        "name": "input.csv",
+        "version": 2,
+        "path": "data/input.csv",
+        "arg": "input",
+        "note": "relink",
+        "net_domain": "data.example.org",
+        "net_mechanism": "proxy-enforced",
+        "net_at": "2026-07-31T12:34:55Z",
+        "net_resolved_ip": "192.0.2.10",
+        "fence_proven": false,
+        "cross_workspace_bind": true
+      }
+    },
+    {
+      "model": "TransformRecord",
+      "id": "legacy-golden",
+      "source": "clio-schemas:tests/legacy_golden_json/transform_record.json",
+      "valid": true,
+      "payload": {
+        "call_id": "call_fixture",
+        "event_id": "evt_fixture",
+        "session_id": "sess_fixture",
+        "turn_id": "turn_fixture",
+        "workspace_id": "ws_fixture",
+        "status": "failed",
+        "kind": "contended",
+        "agent_role": "annotating",
+        "agent_id": "agent_fixture",
+        "instrument": {
+          "tool": "fs_write",
+          "args": {
+            "path": "data/output.csv",
+            "rows": 3,
+            "options": [
+              "x",
+              2
+            ]
+          },
+          "cmd": "python make.py",
+          "script_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "script_artifact_id": "artifact_script_fixture"
+        },
+        "environment": {
+          "tier": "lockfile-hash",
+          "clio_version": "0.9.0",
+          "lockfile_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "launcher_fingerprint": "42:1234567890",
+          "provider_id": "argonne",
+          "model_id": "openai/gpt-oss-120b",
+          "model_variant": "fp8",
+          "model_source": "executing_lm",
+          "os": "Linux",
+          "arch": "x86_64",
+          "python_version": "3.12.11",
+          "image_digest": "",
+          "sandbox_mechanism": "landlock",
+          "sandbox_reason": "fence_active"
+        },
+        "replay": "re-runnable",
+        "replay_reason": "contended",
+        "used": [
+          {
+            "role": "used",
+            "evidence": "hash-pair",
+            "artifact_id": "artifact_0123456789abcdef0123456789abcdef",
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "external_ref": "external:data/input.csv",
+            "authority": "catalog:fixture",
+            "name": "input.csv",
+            "version": 2,
+            "path": "data/input.csv",
+            "arg": "input",
+            "note": "relink",
+            "net_domain": "data.example.org",
+            "net_mechanism": "proxy-enforced",
+            "net_at": "2026-07-31T12:34:55Z",
+            "net_resolved_ip": "192.0.2.10",
+            "fence_proven": false,
+            "cross_workspace_bind": true
+          }
+        ],
+        "generated": [
+          {
+            "role": "generated",
+            "evidence": "lease-window",
+            "artifact_id": "artifact_fedcba9876543210fedcba9876543210",
+            "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "external_ref": "",
+            "authority": "",
+            "name": "output.csv",
+            "version": 1,
+            "path": "data/output.csv",
+            "arg": "",
+            "note": "",
+            "net_domain": "",
+            "net_mechanism": "",
+            "net_at": "",
+            "net_resolved_ip": "",
+            "fence_proven": true,
+            "cross_workspace_bind": false
+          }
+        ],
+        "started_at": "2026-07-31T12:34:50Z",
+        "ended_at": "2026-07-31T12:35:00Z",
+        "annotation": "fixture",
+        "candidates": [
+          "sess_other"
+        ],
+        "notes": [
+          {
+            "reason": "unresolved_path_arg",
+            "arg": "missing"
+          }
+        ]
+      }
+    },
+    {
+      "model": "EnvironmentRecord",
+      "id": "legacy-golden",
+      "source": "clio-schemas:tests/legacy_golden_json/transform_record.json#environment",
+      "valid": true,
+      "payload": {
+        "tier": "lockfile-hash",
+        "clio_version": "0.9.0",
+        "lockfile_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "launcher_fingerprint": "42:1234567890",
+        "provider_id": "argonne",
+        "model_id": "openai/gpt-oss-120b",
+        "model_variant": "fp8",
+        "model_source": "executing_lm",
+        "os": "Linux",
+        "arch": "x86_64",
+        "python_version": "3.12.11",
+        "image_digest": "",
+        "sandbox_mechanism": "landlock",
+        "sandbox_reason": "fence_active"
+      }
+    }
+  ]
+}

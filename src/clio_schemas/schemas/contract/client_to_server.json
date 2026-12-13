@@ -1,0 +1,180 @@
+{
+  "description": "A2UIClientMessage rows, checked like server_to_client against the vendored client_to_server.json.",
+  "rows": [
+    {
+      "id": "action",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "action": {
+          "name": "earthscope.stations.selected",
+          "surfaceId": "s",
+          "sourceComponentId": "c",
+          "timestamp": "2026-01-01T00:00:00Z",
+          "context": {
+            "stationIds": [
+              "MTA1",
+              "PKRD"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "action-run-cancel-with-extension",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "action": {
+          "name": "run.cancel",
+          "surfaceId": "surface_1",
+          "sourceComponentId": "cancel",
+          "timestamp": "2026-12-13T18:25:16.361187+00:00",
+          "context": {},
+          "extension": {
+            "reason": "user"
+          }
+        }
+      }
+    },
+    {
+      "id": "error-validation-failed",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "version": "v0.9.1",
+        "error": {
+          "code": "VALIDATION_FAILED",
+          "surfaceId": "s",
+          "path": "/components/0",
+          "message": "m"
+        }
+      }
+    },
+    {
+      "id": "error-generic",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "version": "v0.9",
+        "error": {
+          "code": "RENDER_FAILED",
+          "surfaceId": "s",
+          "message": "m",
+          "detail": {
+            "component": "root"
+          }
+        }
+      }
+    },
+    {
+      "id": "action-and-error",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "version": "v0.9.1",
+        "action": {
+          "name": "earthscope.stations.selected",
+          "surfaceId": "s",
+          "sourceComponentId": "c",
+          "timestamp": "2026-01-01T00:00:00Z",
+          "context": {
+            "stationIds": [
+              "MTA1",
+              "PKRD"
+            ]
+          }
+        },
+        "error": {
+          "code": "boom",
+          "surfaceId": "s",
+          "message": "m"
+        }
+      }
+    },
+    {
+      "id": "neither-action-nor-error",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "version": "v0.9.1"
+      }
+    },
+    {
+      "id": "action-missing-surface",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "version": "v0.9.1",
+        "action": {
+          "name": "earthscope.stations.selected",
+          "sourceComponentId": "c",
+          "timestamp": "2026-01-01T00:00:00Z",
+          "context": {
+            "stationIds": [
+              "MTA1",
+              "PKRD"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "validation-failed-without-path",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "version": "v0.9.1",
+        "error": {
+          "code": "VALIDATION_FAILED",
+          "surfaceId": "s",
+          "message": "m"
+        }
+      }
+    },
+    {
+      "id": "action-empty-name",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "name",
+      "payload": {
+        "version": "v0.9.1",
+        "action": {
+          "name": "",
+          "surfaceId": "s",
+          "sourceComponentId": "c",
+          "timestamp": "2026-01-01T00:00:00Z",
+          "context": {
+            "stationIds": [
+              "MTA1",
+              "PKRD"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "action-bare-date-timestamp",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "RFC 3339",
+      "payload": {
+        "version": "v0.9.1",
+        "action": {
+          "name": "earthscope.stations.selected",
+          "surfaceId": "s",
+          "sourceComponentId": "c",
+          "timestamp": "2026-01-01",
+          "context": {
+            "stationIds": [
+              "MTA1",
+              "PKRD"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
