@@ -233,22 +233,6 @@
       "title": "NativeStoreSettings",
       "type": "object"
     },
-    "PrivacyRedactionPolicy": {
-      "additionalProperties": false,
-      "description": "Additional deterministic redaction rules for Redactor v2.",
-      "properties": {
-        "org_id_patterns": {
-          "description": "Additional institutional identifier regex patterns scrubbed by Redactor v2 (for example campus IDs).",
-          "items": {
-            "type": "string"
-          },
-          "title": "Org Id Patterns",
-          "type": "array"
-        }
-      },
-      "title": "PrivacyRedactionPolicy",
-      "type": "object"
-    },
     "ProvenancePolicy": {
       "additionalProperties": false,
       "description": "Plane A scientific and execution provenance policy.",
@@ -558,11 +542,8 @@
       "title": "Organization",
       "type": "string"
     },
-    "privacy": {
-      "$ref": "#/$defs/PrivacyRedactionPolicy"
-    },
     "profile_id": {
-      "description": "Stable profile identifier (for example iit-university-pilot).",
+      "description": "Stable profile identifier (for example org-policy).",
       "minLength": 1,
       "title": "Profile Id",
       "type": "string"

@@ -86,7 +86,6 @@ from clio_schemas.policy_profile import (
     PolicyDeliverySource,
     PolicyEnvelope,
     PolicyProfile,
-    PrivacyRedactionPolicy,
     PrivacyTier,
     ProvenancePolicy,
     RolloutPolicy,
@@ -198,7 +197,6 @@ __all__ = [
     "PricingAlternative",
     "PricingFact",
     "PricingValue",
-    "PrivacyRedactionPolicy",
     "PrivacyTier",
     "ProvEdge",
     "ProvenancePolicy",
@@ -240,4 +238,4 @@ __all__ = [
 ]
 
 # Exact-pin lockstep versioning (see README "Versioning policy").
-__version__ = "0.9.9"
+__version__ = "0.9.10"
