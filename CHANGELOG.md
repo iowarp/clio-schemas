@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## [0.9.9] - 2026-12-14
+
+### Added
+
+- `clio_schemas.secret_storage`: canonical `SecretBackendKind`, `SecretStorageMode`,
+  `SecretStorePosture`, `CredentialLocationInfo`, `RevocationStatus`,
+  `RevocationOutcome`, and `SecretStoragePolicy` contracts exported to JSON Schema and
+  generated TypeScript.
+- `SecurityGovernancePolicy.secret_storage` in `clio_schemas.policy_profile` (defaults
+  to `SecretStoragePolicy()` so existing managed-policy payloads without `secret_storage`
+  validate unchanged).
+- Optional `ConnectedSource.credential_location` in `clio_schemas.connected_resources`
+  and `"secret_store"` in `RuntimeSubsystem` in `clio_schemas.telemetry`.
+
 ## [0.9.8] - 2026-12-14
 
 ### Added

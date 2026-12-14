@@ -18,6 +18,7 @@ export type {
   PrivacyRedactionPolicy,
   ProvenancePolicy,
   RolloutPolicy,
+  SecretStoragePolicy,
   SecurityGovernancePolicy,
   TelemetryPolicy,
   TelemetrySpoolPolicy,

@@ -1,0 +1,60 @@
+{
+  "additionalProperties": false,
+  "description": "Result of a sign-out attempt covering upstream revocation and local purge.",
+  "properties": {
+    "detail": {
+      "default": "",
+      "description": "Optional non-secret diagnostic note explaining a partial or offline outcome.",
+      "title": "Detail",
+      "type": "string"
+    },
+    "local_purged": {
+      "default": true,
+      "description": "True once local secret chunks, metadata, and materialized grant files are removed.",
+      "title": "Local Purged",
+      "type": "boolean"
+    },
+    "manage_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional provider account URL where the user can revoke a public-client grant manually.",
+      "title": "Manage Url"
+    },
+    "provider": {
+      "description": "Provider identifier that was signed out (for example github, globus, ndp).",
+      "minLength": 1,
+      "title": "Provider",
+      "type": "string"
+    },
+    "status": {
+      "description": "Upstream revocation outcome: revoked, local_purged_public_client, or network_failed_local_purged.",
+      "enum": [
+        "revoked",
+        "local_purged_public_client",
+        "network_failed_local_purged"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "tokens_revoked": {
+      "default": 0,
+      "description": "Count of upstream tokens revoked (including Globus child collection tokens).",
+      "minimum": 0,
+      "title": "Tokens Revoked",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "provider",
+    "status"
+  ],
+  "title": "RevocationOutcome",
+  "type": "object"
+}

@@ -1506,6 +1506,18 @@
           "title": "Connection",
           "type": "string"
         },
+        "credential_location": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CredentialLocationInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Non-secret provenance describing where this source's credential is stored."
+        },
         "id": {
           "minLength": 1,
           "title": "Id",
@@ -1909,6 +1921,62 @@
         "catalogId"
       ],
       "title": "CreateSurfacePayload",
+      "type": "object"
+    },
+    "CredentialLocationInfo": {
+      "additionalProperties": false,
+      "description": "Non-secret provenance describing where one credential is stored or resolved.",
+      "properties": {
+        "backend": {
+          "description": "Backend or external source holding this credential.",
+          "enum": [
+            "os_keyring",
+            "encrypted_file",
+            "owner_file",
+            "memory",
+            "environment",
+            "external_cli",
+            "policy_blocked"
+          ],
+          "title": "Backend",
+          "type": "string"
+        },
+        "detail": {
+          "default": "",
+          "description": "Optional plain-language detail or remediation note (never a secret value).",
+          "title": "Detail",
+          "type": "string"
+        },
+        "locked": {
+          "default": false,
+          "description": "True when the underlying encrypted vault is currently locked.",
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "policy_locked": {
+          "default": false,
+          "description": "True when a managed policy governs or blocks this credential's backend.",
+          "title": "Policy Locked",
+          "type": "boolean"
+        },
+        "scope": {
+          "default": "",
+          "description": "Non-secret scope key, environment variable name, or external CLI path identifying provenance.",
+          "title": "Scope",
+          "type": "string"
+        },
+        "store_label": {
+          "description": "Human-readable store label shown in UI and diagnostics.",
+          "minLength": 1,
+          "title": "Store Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "backend",
+        "store_label"
+      ],
+      "title": "CredentialLocationInfo",
       "type": "object"
     },
     "Custody": {
@@ -4428,7 +4496,8 @@
           "type": "string"
         },
         "security": {
-          "$ref": "#/$defs/SecurityGovernancePolicy"
+          "$ref": "#/$defs/SecurityGovernancePolicy",
+          "description": "OS sandbox and hook enforcement rules."
         },
         "telemetry": {
           "$ref": "#/$defs/TelemetryPolicy",
@@ -5145,6 +5214,66 @@
       "title": "ResourceOwner",
       "type": "object"
     },
+    "RevocationOutcome": {
+      "additionalProperties": false,
+      "description": "Result of a sign-out attempt covering upstream revocation and local purge.",
+      "properties": {
+        "detail": {
+          "default": "",
+          "description": "Optional non-secret diagnostic note explaining a partial or offline outcome.",
+          "title": "Detail",
+          "type": "string"
+        },
+        "local_purged": {
+          "default": true,
+          "description": "True once local secret chunks, metadata, and materialized grant files are removed.",
+          "title": "Local Purged",
+          "type": "boolean"
+        },
+        "manage_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional provider account URL where the user can revoke a public-client grant manually.",
+          "title": "Manage Url"
+        },
+        "provider": {
+          "description": "Provider identifier that was signed out (for example github, globus, ndp).",
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "status": {
+          "description": "Upstream revocation outcome: revoked, local_purged_public_client, or network_failed_local_purged.",
+          "enum": [
+            "revoked",
+            "local_purged_public_client",
+            "network_failed_local_purged"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "tokens_revoked": {
+          "default": 0,
+          "description": "Count of upstream tokens revoked (including Globus child collection tokens).",
+          "minimum": 0,
+          "title": "Tokens Revoked",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "provider",
+        "status"
+      ],
+      "title": "RevocationOutcome",
+      "type": "object"
+    },
     "RoleTag": {
       "additionalProperties": false,
       "description": "Whether the model holds a conversation (general) or does one task (surrogate).",
@@ -5316,9 +5445,114 @@
       "title": "RoutingMessageBlock",
       "type": "object"
     },
+    "SecretStoragePolicy": {
+      "additionalProperties": false,
+      "description": "Managed policy constraints governing how CLIO stores user secrets.",
+      "properties": {
+        "allow_env_credential_seeding": {
+          "default": true,
+          "description": "When true, credentials may be seeded from environment variables (for example GH_TOKEN in isolated test homes).",
+          "title": "Allow Env Credential Seeding",
+          "type": "boolean"
+        },
+        "forbid_plaintext_file_fallback": {
+          "default": false,
+          "description": "When true, unencrypted owner-only file fallback is forbidden (compiles to at least encrypted_or_os).",
+          "title": "Forbid Plaintext File Fallback",
+          "type": "boolean"
+        },
+        "mode": {
+          "default": "os_preferred",
+          "description": "Allowed secret storage mode: os_preferred (OS store with headless file fallback), encrypted_or_os (OS store or passphrase-encrypted vault only), or os_required (verified OS store required; fails closed otherwise).",
+          "enum": [
+            "os_preferred",
+            "encrypted_or_os",
+            "os_required"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "require_revoke_on_signout": {
+          "default": true,
+          "description": "When true, sign-out attempts upstream token revocation before purging local state.",
+          "title": "Require Revoke On Signout",
+          "type": "boolean"
+        }
+      },
+      "title": "SecretStoragePolicy",
+      "type": "object"
+    },
+    "SecretStorePosture": {
+      "additionalProperties": false,
+      "description": "Current runtime posture of the host secret store.",
+      "properties": {
+        "active_backend": {
+          "description": "Active secret storage backend, or policy_blocked when fail-closed.",
+          "enum": [
+            "os_keyring",
+            "encrypted_file",
+            "owner_file",
+            "memory",
+            "environment",
+            "external_cli",
+            "policy_blocked"
+          ],
+          "title": "Active Backend",
+          "type": "string"
+        },
+        "home_scope": {
+          "default": "default",
+          "description": "Deterministic CLIO home isolation scope (default or home-<12hex>).",
+          "minLength": 1,
+          "title": "Home Scope",
+          "type": "string"
+        },
+        "host_reason": {
+          "default": "",
+          "description": "Structured or plain-language reason explaining fallback or policy block on this host.",
+          "title": "Host Reason",
+          "type": "string"
+        },
+        "locked": {
+          "default": false,
+          "description": "True when an encrypted file vault is locked and requires passphrase unlock.",
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "policy_locked": {
+          "default": false,
+          "description": "True when the secret storage policy is locked by a managed policy.",
+          "title": "Policy Locked",
+          "type": "boolean"
+        },
+        "policy_mode": {
+          "default": "os_preferred",
+          "description": "Effective secret storage policy mode governing this host.",
+          "enum": [
+            "os_preferred",
+            "encrypted_or_os",
+            "os_required"
+          ],
+          "title": "Policy Mode",
+          "type": "string"
+        },
+        "store_label": {
+          "description": "Human-readable label for the active store (for example Windows Credential Manager or Owner-Only File).",
+          "minLength": 1,
+          "title": "Store Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "active_backend",
+        "store_label"
+      ],
+      "title": "SecretStorePosture",
+      "type": "object"
+    },
     "SecurityGovernancePolicy": {
       "additionalProperties": false,
-      "description": "OS sandbox and hook enforcement rules.",
+      "description": "OS sandbox, hook, and secret-storage enforcement rules.",
       "properties": {
         "hooks_managed_only": {
           "default": false,
@@ -5331,6 +5565,10 @@
           "description": "When true, OS sandbox enforcement cannot be disabled by users or workspaces.",
           "title": "Sandbox Required",
           "type": "boolean"
+        },
+        "secret_storage": {
+          "$ref": "#/$defs/SecretStoragePolicy",
+          "description": "Managed constraints on how CLIO stores and revokes user credentials."
         }
       },
       "title": "SecurityGovernancePolicy",
@@ -6993,6 +7231,9 @@
     "ContentSelection": {
       "$ref": "#/$defs/ContentSelection"
     },
+    "CredentialLocationInfo": {
+      "$ref": "#/$defs/CredentialLocationInfo"
+    },
     "EnvironmentRecord": {
       "$ref": "#/$defs/EnvironmentRecord"
     },
@@ -7043,6 +7284,15 @@
     },
     "ProvEdge": {
       "$ref": "#/$defs/ProvEdge"
+    },
+    "RevocationOutcome": {
+      "$ref": "#/$defs/RevocationOutcome"
+    },
+    "SecretStoragePolicy": {
+      "$ref": "#/$defs/SecretStoragePolicy"
+    },
+    "SecretStorePosture": {
+      "$ref": "#/$defs/SecretStorePosture"
     },
     "TelemetryPolicy": {
       "$ref": "#/$defs/TelemetryPolicy"

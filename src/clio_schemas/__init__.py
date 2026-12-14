@@ -98,6 +98,15 @@ from clio_schemas.policy_profile import (
     WorkspaceDataClass,
     WorkspaceGovernancePolicy,
 )
+from clio_schemas.secret_storage import (
+    CredentialLocationInfo,
+    RevocationOutcome,
+    RevocationStatus,
+    SecretBackendKind,
+    SecretStorageMode,
+    SecretStoragePolicy,
+    SecretStorePosture,
+)
 from clio_schemas.telemetry import (
     CapabilityKind,
     CapabilityUsageRow,
@@ -143,6 +152,7 @@ __all__ = [
     "ClioSchemaBase",
     "CmfProviderSettings",
     "ConfigSource",
+    "CredentialLocationInfo",
     "Custody",
     "DescriptionFact",
     "DescriptionLink",
@@ -197,11 +207,17 @@ __all__ = [
     "ReleaseDateFact",
     "ReleaseDateValue",
     "ReplayContract",
+    "RevocationOutcome",
+    "RevocationStatus",
     "RoleTag",
     "RolloutPolicy",
     "RolloutRing",
     "RuntimePosture",
     "RuntimeSubsystem",
+    "SecretBackendKind",
+    "SecretStorageMode",
+    "SecretStoragePolicy",
+    "SecretStorePosture",
     "SecurityGovernancePolicy",
     "SpoolConfirmationStatus",
     "TagEvidence",
@@ -224,4 +240,4 @@ __all__ = [
 ]
 
 # Exact-pin lockstep versioning (see README "Versioning policy").
-__version__ = "0.9.8"
+__version__ = "0.9.9"

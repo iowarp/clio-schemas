@@ -12,6 +12,8 @@ from typing import Any, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from clio_schemas.secret_storage import SecretStoragePolicy
+
 POLICY_PROFILE_SCHEMA_ID: Literal["clio.policy_profile.v1"] = "clio.policy_profile.v1"
 
 AgenticProvenanceStore = Literal["native", "flowcept"]
@@ -303,7 +305,7 @@ class PrivacyRedactionPolicy(_PolicyContract):
 
 
 class SecurityGovernancePolicy(_PolicyContract):
-    """OS sandbox and hook enforcement rules."""
+    """OS sandbox, hook, and secret-storage enforcement rules."""
 
     sandbox_required: bool = Field(
         default=False,
@@ -312,6 +314,10 @@ class SecurityGovernancePolicy(_PolicyContract):
     hooks_managed_only: bool = Field(
         default=False,
         description="When true, only admin-managed hooks may run.",
+    )
+    secret_storage: SecretStoragePolicy = Field(
+        default_factory=SecretStoragePolicy,
+        description="Managed constraints on how CLIO stores and revokes user credentials.",
     )
 
 

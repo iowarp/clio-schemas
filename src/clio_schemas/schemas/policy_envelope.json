@@ -298,7 +298,8 @@
           "type": "string"
         },
         "security": {
-          "$ref": "#/$defs/SecurityGovernancePolicy"
+          "$ref": "#/$defs/SecurityGovernancePolicy",
+          "description": "OS sandbox and hook enforcement rules."
         },
         "telemetry": {
           "$ref": "#/$defs/TelemetryPolicy",
@@ -409,9 +410,46 @@
       "title": "RolloutPolicy",
       "type": "object"
     },
+    "SecretStoragePolicy": {
+      "additionalProperties": false,
+      "description": "Managed policy constraints governing how CLIO stores user secrets.",
+      "properties": {
+        "allow_env_credential_seeding": {
+          "default": true,
+          "description": "When true, credentials may be seeded from environment variables (for example GH_TOKEN in isolated test homes).",
+          "title": "Allow Env Credential Seeding",
+          "type": "boolean"
+        },
+        "forbid_plaintext_file_fallback": {
+          "default": false,
+          "description": "When true, unencrypted owner-only file fallback is forbidden (compiles to at least encrypted_or_os).",
+          "title": "Forbid Plaintext File Fallback",
+          "type": "boolean"
+        },
+        "mode": {
+          "default": "os_preferred",
+          "description": "Allowed secret storage mode: os_preferred (OS store with headless file fallback), encrypted_or_os (OS store or passphrase-encrypted vault only), or os_required (verified OS store required; fails closed otherwise).",
+          "enum": [
+            "os_preferred",
+            "encrypted_or_os",
+            "os_required"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "require_revoke_on_signout": {
+          "default": true,
+          "description": "When true, sign-out attempts upstream token revocation before purging local state.",
+          "title": "Require Revoke On Signout",
+          "type": "boolean"
+        }
+      },
+      "title": "SecretStoragePolicy",
+      "type": "object"
+    },
     "SecurityGovernancePolicy": {
       "additionalProperties": false,
-      "description": "OS sandbox and hook enforcement rules.",
+      "description": "OS sandbox, hook, and secret-storage enforcement rules.",
       "properties": {
         "hooks_managed_only": {
           "default": false,
@@ -424,6 +462,10 @@
           "description": "When true, OS sandbox enforcement cannot be disabled by users or workspaces.",
           "title": "Sandbox Required",
           "type": "boolean"
+        },
+        "secret_storage": {
+          "$ref": "#/$defs/SecretStoragePolicy",
+          "description": "Managed constraints on how CLIO stores and revokes user credentials."
         }
       },
       "title": "SecurityGovernancePolicy",
