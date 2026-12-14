@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [0.9.7] - 2026-12-14
+
 The schema shape is unchanged. Writers stop emitting `null` for absent optional A2UI
 fields, and the wheel ships a contract corpus.
 
