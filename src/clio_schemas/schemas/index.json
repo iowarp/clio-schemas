@@ -334,6 +334,20 @@
       "title": "A2UIValidationError",
       "type": "object"
     },
+    "AcademicDisclosurePolicy": {
+      "additionalProperties": false,
+      "description": "Academic attribution and provenance disclosure settings.",
+      "properties": {
+        "disclosure_footer": {
+          "default": false,
+          "description": "When true, session and artifact exports offer an AI and provenance disclosure block.",
+          "title": "Disclosure Footer",
+          "type": "boolean"
+        }
+      },
+      "title": "AcademicDisclosurePolicy",
+      "type": "object"
+    },
     "AcceptedParameter": {
       "additionalProperties": false,
       "description": "One request setting the model accepts, how to enter it, and who says so.",
@@ -666,6 +680,50 @@
       "title": "AgentRole",
       "type": "string"
     },
+    "AgenticProvenancePolicy": {
+      "additionalProperties": false,
+      "description": "Exclusive execution provenance store selection and remote privacy cap.",
+      "properties": {
+        "allow_dev_factory": {
+          "default": false,
+          "description": "Whether the SDK/test-only Python trace callback hook is allowed; always false when a managed policy is active.",
+          "title": "Allow Dev Factory",
+          "type": "boolean"
+        },
+        "flowcept": {
+          "$ref": "#/$defs/FlowceptStoreSettings",
+          "description": "Settings active when store is flowcept."
+        },
+        "max_remote_tier": {
+          "default": "metadata",
+          "description": "Upper privacy-tier cap enforced on remote execution provenance sinks.",
+          "enum": [
+            "off",
+            "metadata",
+            "redacted",
+            "full"
+          ],
+          "title": "Max Remote Tier",
+          "type": "string"
+        },
+        "native": {
+          "$ref": "#/$defs/NativeStoreSettings",
+          "description": "Settings active when store is native."
+        },
+        "store": {
+          "default": "native",
+          "description": "Exclusive execution provenance store: native or flowcept, never both.",
+          "enum": [
+            "native",
+            "flowcept"
+          ],
+          "title": "Store",
+          "type": "string"
+        }
+      },
+      "title": "AgenticProvenancePolicy",
+      "type": "object"
+    },
     "ArtifactKind": {
       "description": "The curated kinds an artifact version may take.",
       "enum": [
@@ -756,6 +814,40 @@
         "artifact_id"
       ],
       "title": "ArtifactMessageBlock",
+      "type": "object"
+    },
+    "ArtifactProvenancePolicy": {
+      "additionalProperties": false,
+      "description": "Exclusive artifact custody and derivation-lineage provider selection.",
+      "properties": {
+        "cmf": {
+          "$ref": "#/$defs/CmfProviderSettings",
+          "description": "Settings active when provider is cmf."
+        },
+        "max_remote_tier": {
+          "default": "redacted",
+          "description": "Upper privacy-tier cap enforced on remote artifact lineage exports.",
+          "enum": [
+            "off",
+            "metadata",
+            "redacted",
+            "full"
+          ],
+          "title": "Max Remote Tier",
+          "type": "string"
+        },
+        "provider": {
+          "default": "native",
+          "description": "Exclusive artifact lineage provider: native or cmf, never both.",
+          "enum": [
+            "native",
+            "cmf"
+          ],
+          "title": "Provider",
+          "type": "string"
+        }
+      },
+      "title": "ArtifactProvenancePolicy",
       "type": "object"
     },
     "ArtifactRecord": {
@@ -1089,6 +1181,97 @@
       "title": "CapabilityTag",
       "type": "object"
     },
+    "CapabilityUsageRow": {
+      "additionalProperties": false,
+      "description": "Domain capability adoption and reliability row (tools, skills, viewers, compute).",
+      "properties": {
+        "active_seats": {
+          "default": 0,
+          "description": "Distinct seats that invoked this capability in the window.",
+          "minimum": 0,
+          "title": "Active Seats",
+          "type": "integer"
+        },
+        "capability_kind": {
+          "description": "Capability category: tool, skill, viewer, or compute_adapter.",
+          "enum": [
+            "tool",
+            "skill",
+            "viewer",
+            "compute_adapter"
+          ],
+          "title": "Capability Kind",
+          "type": "string"
+        },
+        "capability_name": {
+          "description": "Catalog-verified capability identifier or custom_mcp:<8-hex> bucket.",
+          "minLength": 1,
+          "title": "Capability Name",
+          "type": "string"
+        },
+        "duration_p50_ms": {
+          "default": 0.0,
+          "description": "Median invocation duration in milliseconds.",
+          "minimum": 0.0,
+          "title": "Duration P50 Ms",
+          "type": "number"
+        },
+        "duration_p95_ms": {
+          "default": 0.0,
+          "description": "95th-percentile invocation duration in milliseconds.",
+          "minimum": 0.0,
+          "title": "Duration P95 Ms",
+          "type": "number"
+        },
+        "failure_count": {
+          "default": 0,
+          "description": "Failed invocations in the window.",
+          "minimum": 0,
+          "title": "Failure Count",
+          "type": "integer"
+        },
+        "invocations": {
+          "default": 0,
+          "description": "Total capability invocations in the window.",
+          "minimum": 0,
+          "title": "Invocations",
+          "type": "integer"
+        },
+        "org_unit": {
+          "default": "",
+          "description": "Optional organizational unit or cohort label.",
+          "title": "Org Unit",
+          "type": "string"
+        },
+        "success_count": {
+          "default": 0,
+          "description": "Successful invocations in the window.",
+          "minimum": 0,
+          "title": "Success Count",
+          "type": "integer"
+        },
+        "success_rate": {
+          "default": 1.0,
+          "description": "Share of invocations that succeeded (0.0 to 1.0).",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Success Rate",
+          "type": "number"
+        },
+        "tool_family": {
+          "default": "",
+          "description": "Optional coarse capability family (for example filesystem, compute, hdf5).",
+          "title": "Tool Family",
+          "type": "string"
+        }
+      },
+      "required": [
+        "capability_kind",
+        "capability_name"
+      ],
+      "title": "CapabilityUsageRow",
+      "type": "object"
+    },
     "CatalogFile": {
       "additionalProperties": false,
       "description": "One official-shape A2UI catalog document (a ``catalog.json`` file).",
@@ -1271,6 +1454,39 @@
         "uri"
       ],
       "title": "CitationMessageBlock",
+      "type": "object"
+    },
+    "CmfProviderSettings": {
+      "additionalProperties": false,
+      "description": "Connection and privacy tier settings for the CMF artifact lineage provider.",
+      "properties": {
+        "pipeline_name": {
+          "default": "clio-agent",
+          "description": "Pipeline name registered with CMF.",
+          "minLength": 1,
+          "title": "Pipeline Name",
+          "type": "string"
+        },
+        "privacy_tier": {
+          "default": "redacted",
+          "description": "Privacy tier applied to string metadata exported to CMF; sha256 hashes stay intact.",
+          "enum": [
+            "off",
+            "metadata",
+            "redacted",
+            "full"
+          ],
+          "title": "Privacy Tier",
+          "type": "string"
+        },
+        "server_url": {
+          "default": "",
+          "description": "CMF server URL when using remote CMF artifact lineage.",
+          "title": "Server Url",
+          "type": "string"
+        }
+      },
+      "title": "CmfProviderSettings",
       "type": "object"
     },
     "ConnectedSource": {
@@ -2118,6 +2334,99 @@
       "title": "EvidenceClass",
       "type": "string"
     },
+    "FailureHotspotRow": {
+      "additionalProperties": false,
+      "description": "Grouped operational failure signature and tail-latency outlier row.",
+      "properties": {
+        "affected_seats": {
+          "default": 0,
+          "description": "Distinct seats affected by this failure signature.",
+          "minimum": 0,
+          "title": "Affected Seats",
+          "type": "integer"
+        },
+        "capability_name": {
+          "default": "",
+          "description": "Optional capability identifier associated with the failure.",
+          "title": "Capability Name",
+          "type": "string"
+        },
+        "error_code": {
+          "description": "Typed operational error code (never a raw exception string).",
+          "minLength": 1,
+          "title": "Error Code",
+          "type": "string"
+        },
+        "first_seen_at": {
+          "default": "",
+          "description": "ISO-8601 UTC timestamp of the first occurrence in the window.",
+          "title": "First Seen At",
+          "type": "string"
+        },
+        "last_seen_at": {
+          "default": "",
+          "description": "ISO-8601 UTC timestamp of the latest occurrence in the window.",
+          "title": "Last Seen At",
+          "type": "string"
+        },
+        "latency_p99_ms": {
+          "default": 0.0,
+          "description": "99th-percentile duration in milliseconds for affected operations.",
+          "minimum": 0.0,
+          "title": "Latency P99 Ms",
+          "type": "number"
+        },
+        "model_id": {
+          "default": "",
+          "description": "Optional model identifier associated with the failure.",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "occurrences": {
+          "default": 0,
+          "description": "Total occurrences of this failure signature in the window.",
+          "minimum": 0,
+          "title": "Occurrences",
+          "type": "integer"
+        },
+        "operation_name": {
+          "default": "",
+          "description": "Operation or lifecycle event name where the failure occurred.",
+          "title": "Operation Name",
+          "type": "string"
+        },
+        "org_unit": {
+          "default": "",
+          "description": "Optional organizational unit or cohort label.",
+          "title": "Org Unit",
+          "type": "string"
+        },
+        "provider_id": {
+          "default": "",
+          "description": "Optional model provider identifier associated with the failure.",
+          "title": "Provider Id",
+          "type": "string"
+        },
+        "sample_session_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Local session ID for one-click jump in This CLIO scope; always null in Organization scope.",
+          "title": "Sample Session Id"
+        }
+      },
+      "required": [
+        "error_code"
+      ],
+      "title": "FailureHotspotRow",
+      "type": "object"
+    },
     "FlagTag": {
       "additionalProperties": false,
       "description": "A yes/no fact about how the model is offered (free of charge, a router).",
@@ -2141,6 +2450,168 @@
         "evidence"
       ],
       "title": "FlagTag",
+      "type": "object"
+    },
+    "FleetClientRow": {
+      "additionalProperties": false,
+      "description": "Per-seat fleet version, rollout ring, policy alignment, and host health row.",
+      "properties": {
+        "client_version": {
+          "description": "Reported CLIO client version string.",
+          "minLength": 1,
+          "title": "Client Version",
+          "type": "string"
+        },
+        "clio_core_posture": {
+          "default": "healthy",
+          "description": "Current embedded clio-core storage posture on the client.",
+          "enum": [
+            "healthy",
+            "degraded",
+            "error"
+          ],
+          "title": "Clio Core Posture",
+          "type": "string"
+        },
+        "host_arch": {
+          "default": "",
+          "description": "Client CPU architecture (for example x86_64 or arm64).",
+          "title": "Host Arch",
+          "type": "string"
+        },
+        "last_seen_at": {
+          "default": "",
+          "description": "ISO-8601 UTC timestamp when the Hub last received telemetry from this seat.",
+          "title": "Last Seen At",
+          "type": "string"
+        },
+        "org_unit": {
+          "default": "",
+          "description": "Optional organizational unit or cohort label.",
+          "title": "Org Unit",
+          "type": "string"
+        },
+        "os_type": {
+          "description": "Client operating system family.",
+          "enum": [
+            "windows",
+            "darwin",
+            "linux"
+          ],
+          "title": "Os Type",
+          "type": "string"
+        },
+        "policy_drift": {
+          "default": false,
+          "description": "True when the client's applied policy differs from the Hub target.",
+          "title": "Policy Drift",
+          "type": "boolean"
+        },
+        "policy_profile_id": {
+          "default": "",
+          "description": "Policy profile ID currently applied on the client.",
+          "title": "Policy Profile Id",
+          "type": "string"
+        },
+        "policy_version": {
+          "default": "",
+          "description": "Policy profile version currently applied on the client.",
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "provenance_queue_posture": {
+          "default": "healthy",
+          "description": "Current provenance dispatcher queue posture on the client.",
+          "enum": [
+            "healthy",
+            "degraded",
+            "error"
+          ],
+          "title": "Provenance Queue Posture",
+          "type": "string"
+        },
+        "rollout_ring": {
+          "default": "general",
+          "description": "Active gradual rollout ring for this seat.",
+          "enum": [
+            "canary",
+            "pilot",
+            "general"
+          ],
+          "title": "Rollout Ring",
+          "type": "string"
+        },
+        "sandbox_posture": {
+          "default": "healthy",
+          "description": "Current OS sandbox enforcement posture on the client.",
+          "enum": [
+            "healthy",
+            "degraded",
+            "error"
+          ],
+          "title": "Sandbox Posture",
+          "type": "string"
+        },
+        "seat_id": {
+          "description": "Seat identifier per identity_mode (daily HMAC, salted cohort HMAC, or OIDC sub); never a hostname or OS username.",
+          "minLength": 1,
+          "title": "Seat Id",
+          "type": "string"
+        },
+        "spool_queued_bytes": {
+          "default": 0,
+          "description": "Unsent OTLP spool bytes currently queued on the client.",
+          "minimum": 0,
+          "title": "Spool Queued Bytes",
+          "type": "integer"
+        },
+        "turns_in_window": {
+          "default": 0,
+          "description": "Turns reported by this seat in the active time window.",
+          "minimum": 0,
+          "title": "Turns In Window",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "seat_id",
+        "client_version",
+        "os_type"
+      ],
+      "title": "FleetClientRow",
+      "type": "object"
+    },
+    "FlowceptStoreSettings": {
+      "additionalProperties": false,
+      "description": "Privacy tier and write-ahead spool settings for the Flowcept execution provenance store.",
+      "properties": {
+        "privacy_tier": {
+          "default": "metadata",
+          "description": "Configured privacy tier for Flowcept execution provenance exports.",
+          "enum": [
+            "off",
+            "metadata",
+            "redacted",
+            "full"
+          ],
+          "title": "Privacy Tier",
+          "type": "string"
+        },
+        "settings_path": {
+          "default": "",
+          "description": "Path to Flowcept settings YAML; empty uses the default Flowcept config.",
+          "title": "Settings Path",
+          "type": "string"
+        },
+        "spool_max_mb": {
+          "default": 256,
+          "description": "Maximum size in MiB for the bounded non-queryable Flowcept write-ahead spool.",
+          "minimum": 1,
+          "title": "Spool Max Mb",
+          "type": "integer"
+        }
+      },
+      "title": "FlowceptStoreSettings",
       "type": "object"
     },
     "FunctionDefinition": {
@@ -3238,6 +3709,46 @@
       "title": "ModelFacts",
       "type": "object"
     },
+    "ModelGovernancePolicy": {
+      "additionalProperties": false,
+      "description": "Approved model provider and per-classification model rules.",
+      "properties": {
+        "allowed_providers": {
+          "description": "Explicit list of approved CLIO model provider IDs; required at compile time when require_approved_providers is true.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Providers",
+          "type": "array"
+        },
+        "by_classification": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": "Optional per-data-classification subset of approved model provider IDs.",
+          "propertyNames": {
+            "enum": [
+              "public",
+              "restricted_research",
+              "confidential"
+            ]
+          },
+          "title": "By Classification",
+          "type": "object"
+        },
+        "require_approved_providers": {
+          "default": false,
+          "description": "When true, only institution-vetted model providers in allowed_providers may be used.",
+          "title": "Require Approved Providers",
+          "type": "boolean"
+        }
+      },
+      "title": "ModelGovernancePolicy",
+      "type": "object"
+    },
     "ModelTypeTag": {
       "additionalProperties": false,
       "description": "What kind of model it is.",
@@ -3278,6 +3789,149 @@
         "evidence"
       ],
       "title": "ModelTypeTag",
+      "type": "object"
+    },
+    "ModelUsageRow": {
+      "additionalProperties": false,
+      "description": "Per-provider, per-model, and optional per-cohort token, spend, and latency row.",
+      "properties": {
+        "cache_creation_tokens": {
+          "default": 0,
+          "description": "Total prompt-cache creation tokens for this row.",
+          "minimum": 0,
+          "title": "Cache Creation Tokens",
+          "type": "integer"
+        },
+        "cache_hit_ratio": {
+          "default": 0.0,
+          "description": "Prompt-cache hit ratio (0.0 to 1.0).",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Cache Hit Ratio",
+          "type": "number"
+        },
+        "cache_read_tokens": {
+          "default": 0,
+          "description": "Total prompt-cache read tokens for this row.",
+          "minimum": 0,
+          "title": "Cache Read Tokens",
+          "type": "integer"
+        },
+        "error_count": {
+          "default": 0,
+          "description": "Number of failed model chat requests.",
+          "minimum": 0,
+          "title": "Error Count",
+          "type": "integer"
+        },
+        "estimated_cost_usd": {
+          "default": 0.0,
+          "description": "Estimated USD spend for this provider/model/cohort.",
+          "minimum": 0.0,
+          "title": "Estimated Cost Usd",
+          "type": "number"
+        },
+        "input_tokens": {
+          "default": 0,
+          "description": "Total non-cached input tokens for this row.",
+          "minimum": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "latency_p50_ms": {
+          "default": 0.0,
+          "description": "Median request latency in milliseconds.",
+          "minimum": 0.0,
+          "title": "Latency P50 Ms",
+          "type": "number"
+        },
+        "latency_p95_ms": {
+          "default": 0.0,
+          "description": "95th-percentile request latency in milliseconds.",
+          "minimum": 0.0,
+          "title": "Latency P95 Ms",
+          "type": "number"
+        },
+        "model_id": {
+          "description": "Allow-listed model identifier.",
+          "minLength": 1,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "org_unit": {
+          "default": "",
+          "description": "Optional organizational unit or cohort label.",
+          "title": "Org Unit",
+          "type": "string"
+        },
+        "output_tokens": {
+          "default": 0,
+          "description": "Total output tokens for this row.",
+          "minimum": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "provider_id": {
+          "description": "Allow-listed model provider identifier.",
+          "minLength": 1,
+          "title": "Provider Id",
+          "type": "string"
+        },
+        "reasoning_tokens": {
+          "default": 0,
+          "description": "Total reasoning tokens for this row.",
+          "minimum": 0,
+          "title": "Reasoning Tokens",
+          "type": "integer"
+        },
+        "request_count": {
+          "default": 0,
+          "description": "Number of model chat requests.",
+          "minimum": 0,
+          "title": "Request Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "provider_id",
+        "model_id"
+      ],
+      "title": "ModelUsageRow",
+      "type": "object"
+    },
+    "NativeStoreSettings": {
+      "additionalProperties": false,
+      "description": "Rotation and retention limits for the local native execution provenance store.",
+      "properties": {
+        "max_segment_mb": {
+          "default": 50,
+          "description": "Rotate the active trace file into a compressed segment at this size in MiB.",
+          "minimum": 1,
+          "title": "Max Segment Mb",
+          "type": "integer"
+        },
+        "max_total_mb": {
+          "default": 1024,
+          "description": "Maximum total size in MiB retained across rotated trace segments.",
+          "minimum": 1,
+          "title": "Max Total Mb",
+          "type": "integer"
+        },
+        "path": {
+          "default": "",
+          "description": "Directory for native semantic trace files; empty uses the default state traces folder.",
+          "title": "Path",
+          "type": "string"
+        },
+        "retention_days": {
+          "default": 30,
+          "description": "Maximum age in days before rotated trace segments are pruned.",
+          "minimum": 1,
+          "title": "Retention Days",
+          "type": "integer"
+        }
+      },
+      "title": "NativeStoreSettings",
       "type": "object"
     },
     "NoticeMessageBlock": {
@@ -3631,6 +4285,173 @@
       "title": "PlanMessageBlock",
       "type": "object"
     },
+    "PolicyEnvelope": {
+      "additionalProperties": false,
+      "description": "Verified policy envelope normalized from OS MDM, system file, Hub enrollment, or export.",
+      "properties": {
+        "defaults": {
+          "additionalProperties": true,
+          "description": "Compiled dot-path config keys set as org-recommended defaults.",
+          "title": "Defaults",
+          "type": "object"
+        },
+        "enrollment_url": {
+          "default": "",
+          "description": "Optional Hub enrollment URL from which policy updates are polled.",
+          "title": "Enrollment Url",
+          "type": "string"
+        },
+        "issued_at": {
+          "default": "",
+          "description": "ISO-8601 UTC timestamp when this policy envelope was compiled or issued.",
+          "title": "Issued At",
+          "type": "string"
+        },
+        "lock_reasons": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Optional per-key human-readable reasons shown when a setting is locked.",
+          "title": "Lock Reasons",
+          "type": "object"
+        },
+        "locked": {
+          "additionalProperties": true,
+          "description": "Compiled dot-path config keys unconditionally locked by this policy.",
+          "title": "Locked",
+          "type": "object"
+        },
+        "profile": {
+          "$ref": "#/$defs/PolicyProfile",
+          "description": "Declarative organizational policy profile."
+        },
+        "schema_id": {
+          "const": "clio.policy_profile.v1",
+          "default": "clio.policy_profile.v1",
+          "description": "Canonical schema identifier for the wrapped policy envelope.",
+          "title": "Schema Id",
+          "type": "string"
+        },
+        "sha256": {
+          "default": "",
+          "description": "SHA-256 hex digest of the canonical policy payload for integrity checks.",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "signature": {
+          "default": "",
+          "description": "Optional Ed25519 signature over the canonical policy payload.",
+          "title": "Signature",
+          "type": "string"
+        },
+        "source": {
+          "default": "system_file",
+          "description": "Delivery path that supplied this policy envelope.",
+          "enum": [
+            "os_mdm",
+            "system_file",
+            "hub_enrollment",
+            "bundle"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "profile"
+      ],
+      "title": "PolicyEnvelope",
+      "type": "object"
+    },
+    "PolicyProfile": {
+      "additionalProperties": false,
+      "description": "Declarative organizational policy profile (clio.policy_profile.v1).",
+      "properties": {
+        "academic": {
+          "$ref": "#/$defs/AcademicDisclosurePolicy"
+        },
+        "contact_email": {
+          "default": "",
+          "description": "Institutional support or security contact displayed on locked settings.",
+          "title": "Contact Email",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "description": "Plain-language summary of what this policy governs.",
+          "title": "Description",
+          "type": "string"
+        },
+        "models": {
+          "$ref": "#/$defs/ModelGovernancePolicy",
+          "description": "Approved model provider and data-classification rules."
+        },
+        "name": {
+          "description": "Human-readable policy profile name.",
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "organization": {
+          "default": "",
+          "description": "Owning organization or institution name.",
+          "title": "Organization",
+          "type": "string"
+        },
+        "privacy": {
+          "$ref": "#/$defs/PrivacyRedactionPolicy"
+        },
+        "profile_id": {
+          "description": "Stable profile identifier (for example iit-university-pilot).",
+          "minLength": 1,
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/ProvenancePolicy"
+        },
+        "reason": {
+          "default": "",
+          "description": "Human-readable reason shown in the UI when a setting is locked by this policy.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "rollout": {
+          "$ref": "#/$defs/RolloutPolicy",
+          "description": "Gradual rollout ring configuration."
+        },
+        "schema_id": {
+          "const": "clio.policy_profile.v1",
+          "default": "clio.policy_profile.v1",
+          "description": "Canonical schema identifier for CLIO policy profiles.",
+          "title": "Schema Id",
+          "type": "string"
+        },
+        "security": {
+          "$ref": "#/$defs/SecurityGovernancePolicy"
+        },
+        "telemetry": {
+          "$ref": "#/$defs/TelemetryPolicy",
+          "description": "Plane B operational and capability telemetry policy."
+        },
+        "version": {
+          "description": "Policy profile revision string.",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "workspace": {
+          "$ref": "#/$defs/WorkspaceGovernancePolicy"
+        }
+      },
+      "required": [
+        "profile_id",
+        "name",
+        "version"
+      ],
+      "title": "PolicyProfile",
+      "type": "object"
+    },
     "Price": {
       "additionalProperties": false,
       "description": "One side (input or output) of a price, per 1M tokens.",
@@ -3744,6 +4565,22 @@
       "title": "PricingValue",
       "type": "object"
     },
+    "PrivacyRedactionPolicy": {
+      "additionalProperties": false,
+      "description": "Additional deterministic redaction rules for Redactor v2.",
+      "properties": {
+        "org_id_patterns": {
+          "description": "Additional institutional identifier regex patterns scrubbed by Redactor v2 (for example campus IDs).",
+          "items": {
+            "type": "string"
+          },
+          "title": "Org Id Patterns",
+          "type": "array"
+        }
+      },
+      "title": "PrivacyRedactionPolicy",
+      "type": "object"
+    },
     "ProvEdge": {
       "description": "One used or generated provenance edge with its own evidence.",
       "properties": {
@@ -3848,6 +4685,22 @@
         "evidence"
       ],
       "title": "ProvEdge",
+      "type": "object"
+    },
+    "ProvenancePolicy": {
+      "additionalProperties": false,
+      "description": "Plane A scientific and execution provenance policy.",
+      "properties": {
+        "agentic": {
+          "$ref": "#/$defs/AgenticProvenancePolicy",
+          "description": "Exclusive execution provenance store policy."
+        },
+        "artifacts": {
+          "$ref": "#/$defs/ArtifactProvenancePolicy",
+          "description": "Exclusive artifact custody and lineage provider policy."
+        }
+      },
+      "title": "ProvenancePolicy",
       "type": "object"
     },
     "ReasoningMessageBlock": {
@@ -4321,6 +5174,61 @@
       "title": "RoleTag",
       "type": "object"
     },
+    "RolloutPolicy": {
+      "additionalProperties": false,
+      "description": "Gradual rollout ring configuration for institutional deployments.",
+      "properties": {
+        "canary_percent": {
+          "default": 5,
+          "description": "Deterministic percentage of seats assigned to the canary ring.",
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Canary Percent",
+          "type": "integer"
+        },
+        "cohort_overrides": {
+          "additionalProperties": {
+            "enum": [
+              "canary",
+              "pilot",
+              "general"
+            ],
+            "type": "string"
+          },
+          "description": "Explicit cohort-to-ring assignments overriding hash bucketing.",
+          "title": "Cohort Overrides",
+          "type": "object"
+        },
+        "pilot_percent": {
+          "default": 25,
+          "description": "Deterministic percentage of seats assigned to the pilot ring.",
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Pilot Percent",
+          "type": "integer"
+        },
+        "ring_required": {
+          "anyOf": [
+            {
+              "enum": [
+                "canary",
+                "pilot",
+                "general"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional rollout ring required for seats enrolled under this profile.",
+          "title": "Ring Required"
+        }
+      },
+      "title": "RolloutPolicy",
+      "type": "object"
+    },
     "RoutingMessageBlock": {
       "additionalProperties": false,
       "description": "Routing or compaction metadata visible to the user.",
@@ -4406,6 +5314,26 @@
         "label"
       ],
       "title": "RoutingMessageBlock",
+      "type": "object"
+    },
+    "SecurityGovernancePolicy": {
+      "additionalProperties": false,
+      "description": "OS sandbox and hook enforcement rules.",
+      "properties": {
+        "hooks_managed_only": {
+          "default": false,
+          "description": "When true, only admin-managed hooks may run.",
+          "title": "Hooks Managed Only",
+          "type": "boolean"
+        },
+        "sandbox_required": {
+          "default": false,
+          "description": "When true, OS sandbox enforcement cannot be disabled by users or workspaces.",
+          "title": "Sandbox Required",
+          "type": "boolean"
+        }
+      },
+      "title": "SecurityGovernancePolicy",
       "type": "object"
     },
     "SourceCapabilities": {
@@ -4801,6 +5729,538 @@
         "evidence"
       ],
       "title": "TaskTag",
+      "type": "object"
+    },
+    "TelemetryPolicy": {
+      "additionalProperties": false,
+      "description": "Plane B operational and capability telemetry policy (top-level telemetry.*).\n\nContent (prompts, results, paths, arguments, files) can never enter telemetry:\n``max_tier`` is restricted by schema construction to ``off`` or ``metadata``.",
+      "properties": {
+        "allow_external_collectors": {
+          "default": false,
+          "description": "Whether telemetry may be sent outside the institution-configured collector endpoint.",
+          "title": "Allow External Collectors",
+          "type": "boolean"
+        },
+        "collector_url": {
+          "default": "",
+          "description": "Institution-owned OTLP/HTTP collector base URL.",
+          "title": "Collector Url",
+          "type": "string"
+        },
+        "domain_metrics": {
+          "default": true,
+          "description": "Whether to emit domain capability telemetry (tools, viewers, skills, compute adapters).",
+          "title": "Domain Metrics",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": false,
+          "description": "Whether network OTLP telemetry export is enabled; public default is false.",
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "identity_mode": {
+          "default": "anonymous",
+          "description": "How seat identity is represented in continuous telemetry.",
+          "enum": [
+            "anonymous",
+            "pseudonymous_cohort",
+            "attributed"
+          ],
+          "title": "Identity Mode",
+          "type": "string"
+        },
+        "max_tier": {
+          "default": "metadata",
+          "description": "Hard privacy ceiling for operational telemetry; content is never allowed.",
+          "enum": [
+            "off",
+            "metadata"
+          ],
+          "title": "Max Tier",
+          "type": "string"
+        },
+        "org_unit": {
+          "default": "",
+          "description": "Optional organizational unit or pilot cohort label attached to telemetry.",
+          "title": "Org Unit",
+          "type": "string"
+        },
+        "product_metrics": {
+          "default": true,
+          "description": "Whether to emit product telemetry (cost, tokens, latency, reliability, host health).",
+          "title": "Product Metrics",
+          "type": "boolean"
+        },
+        "signals": {
+          "description": "OTLP signal types to export; sites running Flowcept may omit traces to avoid duplicate step spans.",
+          "items": {
+            "enum": [
+              "metrics",
+              "traces",
+              "logs"
+            ],
+            "type": "string"
+          },
+          "title": "Signals",
+          "type": "array"
+        },
+        "spool": {
+          "$ref": "#/$defs/TelemetrySpoolPolicy",
+          "description": "Bounded local write-ahead disk spool limits for OTLP batches."
+        }
+      },
+      "title": "TelemetryPolicy",
+      "type": "object"
+    },
+    "TelemetrySpoolPolicy": {
+      "additionalProperties": false,
+      "description": "Bounded local write-ahead disk spool limits for unsent OTLP batches.",
+      "properties": {
+        "max_age_days": {
+          "default": 7,
+          "description": "Maximum age in days for unsent OTLP batches in the local spool.",
+          "minimum": 1,
+          "title": "Max Age Days",
+          "type": "integer"
+        },
+        "max_mb": {
+          "default": 128,
+          "description": "Maximum local disk space in MiB for unsent OTLP batches.",
+          "minimum": 1,
+          "title": "Max Mb",
+          "type": "integer"
+        }
+      },
+      "title": "TelemetrySpoolPolicy",
+      "type": "object"
+    },
+    "TelemetryStorageStatus": {
+      "additionalProperties": false,
+      "description": "Local provenance store rotation, Flowcept WAL spool, and OTLP spool status.",
+      "properties": {
+        "agentic_store": {
+          "default": "native",
+          "description": "Active exclusive execution provenance store.",
+          "enum": [
+            "native",
+            "flowcept"
+          ],
+          "title": "Agentic Store",
+          "type": "string"
+        },
+        "artifacts_provider": {
+          "default": "native",
+          "description": "Active exclusive artifact lineage provider.",
+          "enum": [
+            "native",
+            "cmf"
+          ],
+          "title": "Artifacts Provider",
+          "type": "string"
+        },
+        "flowcept_confirmation_status": {
+          "default": "disabled",
+          "description": "Storage confirmation state for Flowcept database read-back.",
+          "enum": [
+            "confirmed",
+            "pending",
+            "flowcept_confirmation_unavailable",
+            "disabled"
+          ],
+          "title": "Flowcept Confirmation Status",
+          "type": "string"
+        },
+        "flowcept_spool_bytes": {
+          "default": 0,
+          "description": "Bytes queued in the non-queryable Flowcept write-ahead spool.",
+          "minimum": 0,
+          "title": "Flowcept Spool Bytes",
+          "type": "integer"
+        },
+        "flowcept_spool_max_mb": {
+          "default": 256,
+          "description": "Configured Flowcept write-ahead spool cap in MiB.",
+          "minimum": 1,
+          "title": "Flowcept Spool Max Mb",
+          "type": "integer"
+        },
+        "flowcept_spool_segments": {
+          "default": 0,
+          "description": "Number of pending Flowcept write-ahead spool segment files.",
+          "minimum": 0,
+          "title": "Flowcept Spool Segments",
+          "type": "integer"
+        },
+        "free_disk_mb": {
+          "default": 0,
+          "description": "Observed free disk space in MiB on the state filesystem.",
+          "minimum": 0,
+          "title": "Free Disk Mb",
+          "type": "integer"
+        },
+        "native_active_bytes": {
+          "default": 0,
+          "description": "Bytes currently occupied by active native .semantic.jsonl files.",
+          "minimum": 0,
+          "title": "Native Active Bytes",
+          "type": "integer"
+        },
+        "native_max_total_mb": {
+          "default": 1024,
+          "description": "Configured native trace retention cap in MiB.",
+          "minimum": 1,
+          "title": "Native Max Total Mb",
+          "type": "integer"
+        },
+        "native_retention_days": {
+          "default": 30,
+          "description": "Configured native trace retention window in days.",
+          "minimum": 1,
+          "title": "Native Retention Days",
+          "type": "integer"
+        },
+        "native_rotated_bytes": {
+          "default": 0,
+          "description": "Bytes currently occupied by compressed .semantic.jsonl.zst segments.",
+          "minimum": 0,
+          "title": "Native Rotated Bytes",
+          "type": "integer"
+        },
+        "native_rotated_segments": {
+          "default": 0,
+          "description": "Number of rotated compressed native trace segments on disk.",
+          "minimum": 0,
+          "title": "Native Rotated Segments",
+          "type": "integer"
+        },
+        "otel_enabled": {
+          "default": false,
+          "description": "Whether remote OTLP telemetry export is currently enabled.",
+          "title": "Otel Enabled",
+          "type": "boolean"
+        },
+        "otel_spool_failed_batches": {
+          "default": 0,
+          "description": "Count of OTLP spool batches currently awaiting retry after failure.",
+          "minimum": 0,
+          "title": "Otel Spool Failed Batches",
+          "type": "integer"
+        },
+        "otel_spool_max_age_days": {
+          "default": 7,
+          "description": "Configured OTLP local spool maximum age in days.",
+          "minimum": 1,
+          "title": "Otel Spool Max Age Days",
+          "type": "integer"
+        },
+        "otel_spool_max_mb": {
+          "default": 128,
+          "description": "Configured OTLP local spool cap in MiB.",
+          "minimum": 1,
+          "title": "Otel Spool Max Mb",
+          "type": "integer"
+        },
+        "otel_spool_queued_bytes": {
+          "default": 0,
+          "description": "Bytes of unsent OTLP batches queued on local disk.",
+          "minimum": 0,
+          "title": "Otel Spool Queued Bytes",
+          "type": "integer"
+        }
+      },
+      "title": "TelemetryStorageStatus",
+      "type": "object"
+    },
+    "TelemetrySummary": {
+      "additionalProperties": false,
+      "description": "Headline operational KPI rollup shared by This CLIO and Organization scopes.",
+      "properties": {
+        "active_seats": {
+          "default": 0,
+          "description": "Distinct active seat identifiers in the window.",
+          "minimum": 0,
+          "title": "Active Seats",
+          "type": "integer"
+        },
+        "active_sessions": {
+          "default": 0,
+          "description": "Distinct sessions observed in the window.",
+          "minimum": 0,
+          "title": "Active Sessions",
+          "type": "integer"
+        },
+        "cache_creation_tokens": {
+          "default": 0,
+          "description": "Total prompt-cache write tokens.",
+          "minimum": 0,
+          "title": "Cache Creation Tokens",
+          "type": "integer"
+        },
+        "cache_hit_ratio": {
+          "default": 0.0,
+          "description": "Prompt-cache read tokens divided by total prompt input tokens.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Cache Hit Ratio",
+          "type": "number"
+        },
+        "cache_read_tokens": {
+          "default": 0,
+          "description": "Total prompt-cache read tokens.",
+          "minimum": 0,
+          "title": "Cache Read Tokens",
+          "type": "integer"
+        },
+        "cancelled_turns": {
+          "default": 0,
+          "description": "Turns cancelled before completion.",
+          "minimum": 0,
+          "title": "Cancelled Turns",
+          "type": "integer"
+        },
+        "degraded_hosts": {
+          "default": 0,
+          "description": "Count of hosts currently reporting a degraded or error posture.",
+          "minimum": 0,
+          "title": "Degraded Hosts",
+          "type": "integer"
+        },
+        "estimated_cost_usd": {
+          "default": 0.0,
+          "description": "Estimated total USD spend across model calls in the window.",
+          "minimum": 0.0,
+          "title": "Estimated Cost Usd",
+          "type": "number"
+        },
+        "failed_turns": {
+          "default": 0,
+          "description": "Turns that ended in an error state.",
+          "minimum": 0,
+          "title": "Failed Turns",
+          "type": "integer"
+        },
+        "host_posture": {
+          "default": "healthy",
+          "description": "Worst observed runtime health posture across hosts in scope.",
+          "enum": [
+            "healthy",
+            "degraded",
+            "error"
+          ],
+          "title": "Host Posture",
+          "type": "string"
+        },
+        "input_tokens": {
+          "default": 0,
+          "description": "Total non-cached prompt input tokens.",
+          "minimum": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "llm_latency_p50_ms": {
+          "default": 0.0,
+          "description": "Median model chat request duration in milliseconds.",
+          "minimum": 0.0,
+          "title": "Llm Latency P50 Ms",
+          "type": "number"
+        },
+        "llm_latency_p95_ms": {
+          "default": 0.0,
+          "description": "95th-percentile model chat request duration in milliseconds.",
+          "minimum": 0.0,
+          "title": "Llm Latency P95 Ms",
+          "type": "number"
+        },
+        "output_tokens": {
+          "default": 0,
+          "description": "Total generated output tokens.",
+          "minimum": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "reasoning_tokens": {
+          "default": 0,
+          "description": "Total model reasoning tokens.",
+          "minimum": 0,
+          "title": "Reasoning Tokens",
+          "type": "integer"
+        },
+        "scope": {
+          "description": "Rollup scope: local (This CLIO) or organization (Hub aggregator).",
+          "enum": [
+            "local",
+            "organization"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "success_rate": {
+          "default": 1.0,
+          "description": "Share of turns completing successfully (0.0 to 1.0).",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Success Rate",
+          "type": "number"
+        },
+        "successful_turns": {
+          "default": 0,
+          "description": "Turns that completed without error or cancellation.",
+          "minimum": 0,
+          "title": "Successful Turns",
+          "type": "integer"
+        },
+        "total_tokens": {
+          "default": 0,
+          "description": "Total tokens across input, output, cache, and reasoning categories.",
+          "minimum": 0,
+          "title": "Total Tokens",
+          "type": "integer"
+        },
+        "total_turns": {
+          "default": 0,
+          "description": "Total agent turns observed in the window.",
+          "minimum": 0,
+          "title": "Total Turns",
+          "type": "integer"
+        },
+        "turn_latency_p50_ms": {
+          "default": 0.0,
+          "description": "Median end-to-end turn duration in milliseconds.",
+          "minimum": 0.0,
+          "title": "Turn Latency P50 Ms",
+          "type": "number"
+        },
+        "turn_latency_p95_ms": {
+          "default": 0.0,
+          "description": "95th-percentile end-to-end turn duration in milliseconds.",
+          "minimum": 0.0,
+          "title": "Turn Latency P95 Ms",
+          "type": "number"
+        },
+        "window_end": {
+          "description": "ISO-8601 UTC end timestamp of the queried aggregation window.",
+          "title": "Window End",
+          "type": "string"
+        },
+        "window_start": {
+          "description": "ISO-8601 UTC start timestamp of the queried aggregation window.",
+          "title": "Window Start",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scope",
+        "window_start",
+        "window_end"
+      ],
+      "title": "TelemetrySummary",
+      "type": "object"
+    },
+    "TelemetryTimeseriesPoint": {
+      "additionalProperties": false,
+      "description": "One time-bucketed operational metrics point for trend charts.",
+      "properties": {
+        "active_seats": {
+          "default": 0,
+          "description": "Distinct active seats in this bucket.",
+          "minimum": 0,
+          "title": "Active Seats",
+          "type": "integer"
+        },
+        "bucket_end": {
+          "description": "ISO-8601 UTC end timestamp of this time bucket.",
+          "title": "Bucket End",
+          "type": "string"
+        },
+        "bucket_start": {
+          "description": "ISO-8601 UTC start timestamp of this time bucket.",
+          "title": "Bucket Start",
+          "type": "string"
+        },
+        "cache_read_tokens": {
+          "default": 0,
+          "description": "Prompt-cache read tokens in this bucket.",
+          "minimum": 0,
+          "title": "Cache Read Tokens",
+          "type": "integer"
+        },
+        "error_count": {
+          "default": 0,
+          "description": "Total typed operational errors in this bucket.",
+          "minimum": 0,
+          "title": "Error Count",
+          "type": "integer"
+        },
+        "estimated_cost_usd": {
+          "default": 0.0,
+          "description": "Estimated USD spend in this bucket.",
+          "minimum": 0.0,
+          "title": "Estimated Cost Usd",
+          "type": "number"
+        },
+        "failed_turns": {
+          "default": 0,
+          "description": "Failed turns in this bucket.",
+          "minimum": 0,
+          "title": "Failed Turns",
+          "type": "integer"
+        },
+        "input_tokens": {
+          "default": 0,
+          "description": "Prompt input tokens in this bucket.",
+          "minimum": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "default": 0,
+          "description": "Output tokens in this bucket.",
+          "minimum": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "rate_limit_errors": {
+          "default": 0,
+          "description": "Count of 429 / rate-limit errors in this bucket.",
+          "minimum": 0,
+          "title": "Rate Limit Errors",
+          "type": "integer"
+        },
+        "reasoning_tokens": {
+          "default": 0,
+          "description": "Reasoning tokens in this bucket.",
+          "minimum": 0,
+          "title": "Reasoning Tokens",
+          "type": "integer"
+        },
+        "turn_latency_p50_ms": {
+          "default": 0.0,
+          "description": "Median turn duration in milliseconds for this bucket.",
+          "minimum": 0.0,
+          "title": "Turn Latency P50 Ms",
+          "type": "number"
+        },
+        "turn_latency_p95_ms": {
+          "default": 0.0,
+          "description": "95th-percentile turn duration in milliseconds for this bucket.",
+          "minimum": 0.0,
+          "title": "Turn Latency P95 Ms",
+          "type": "number"
+        },
+        "turns": {
+          "default": 0,
+          "description": "Turns started or completed in this bucket.",
+          "minimum": 0,
+          "title": "Turns",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "bucket_start",
+        "bucket_end"
+      ],
+      "title": "TelemetryTimeseriesPoint",
       "type": "object"
     },
     "TextMessageBlock": {
@@ -5205,6 +6665,117 @@
       "title": "WholeSelection",
       "type": "object"
     },
+    "WirePreviewComparison": {
+      "additionalProperties": false,
+      "description": "Side-by-side comparison of Plane A provenance vs Plane B telemetry wire payloads.",
+      "properties": {
+        "dropped_fields": {
+          "description": "Field names omitted by construction from metadata_payload.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Dropped Fields",
+          "type": "array"
+        },
+        "effective_provenance_tier": {
+          "default": "full",
+          "description": "Effective privacy tier enforced for the active Plane A provenance store.",
+          "enum": [
+            "off",
+            "metadata",
+            "redacted",
+            "full"
+          ],
+          "title": "Effective Provenance Tier",
+          "type": "string"
+        },
+        "effective_telemetry_tier": {
+          "default": "metadata",
+          "description": "Effective privacy tier enforced for Plane B OTLP export.",
+          "enum": [
+            "off",
+            "metadata"
+          ],
+          "title": "Effective Telemetry Tier",
+          "type": "string"
+        },
+        "event_type": {
+          "description": "SemanticEvent type inspected (for example llm.response.completed).",
+          "minLength": 1,
+          "title": "Event Type",
+          "type": "string"
+        },
+        "metadata_payload": {
+          "additionalProperties": true,
+          "description": "Constructive metadata-tier OTLP payload containing only allow-listed operational scalars and zero free-text content.",
+          "title": "Metadata Payload",
+          "type": "object"
+        },
+        "provenance_record": {
+          "additionalProperties": true,
+          "description": "Plane A provenance representation of the event.",
+          "title": "Provenance Record",
+          "type": "object"
+        },
+        "redacted_payload": {
+          "additionalProperties": true,
+          "description": "Redactor v2 sanitized payload for redacted provenance or opt-in case bundles.",
+          "title": "Redacted Payload",
+          "type": "object"
+        },
+        "redaction_rule_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Per-rule replacement counts emitted by Redactor v2.",
+          "title": "Redaction Rule Counts",
+          "type": "object"
+        }
+      },
+      "required": [
+        "event_type"
+      ],
+      "title": "WirePreviewComparison",
+      "type": "object"
+    },
+    "WorkspaceGovernancePolicy": {
+      "additionalProperties": false,
+      "description": "Workspace data classification requirements.",
+      "properties": {
+        "allowed_classifications": {
+          "description": "Workspace data classifications permitted under this policy.",
+          "items": {
+            "enum": [
+              "public",
+              "restricted_research",
+              "confidential"
+            ],
+            "type": "string"
+          },
+          "title": "Allowed Classifications",
+          "type": "array"
+        },
+        "default_classification": {
+          "default": "public",
+          "description": "Default workspace data classification when none is set.",
+          "enum": [
+            "public",
+            "restricted_research",
+            "confidential"
+          ],
+          "title": "Default Classification",
+          "type": "string"
+        },
+        "require_data_classification": {
+          "default": false,
+          "description": "When true, workspaces must declare a data classification before model use.",
+          "title": "Require Data Classification",
+          "type": "boolean"
+        }
+      },
+      "title": "WorkspaceGovernancePolicy",
+      "type": "object"
+    },
     "_AgentCapabilitiesV09": {
       "additionalProperties": true,
       "properties": {
@@ -5389,6 +6960,12 @@
     "AcceptedParameter": {
       "$ref": "#/$defs/AcceptedParameter"
     },
+    "AgenticProvenancePolicy": {
+      "$ref": "#/$defs/AgenticProvenancePolicy"
+    },
+    "ArtifactProvenancePolicy": {
+      "$ref": "#/$defs/ArtifactProvenancePolicy"
+    },
     "ArtifactRecord": {
       "$ref": "#/$defs/ArtifactRecord"
     },
@@ -5400,6 +6977,9 @@
     },
     "AttentionProfile": {
       "$ref": "#/$defs/AttentionProfile"
+    },
+    "CapabilityUsageRow": {
+      "$ref": "#/$defs/CapabilityUsageRow"
     },
     "CatalogFile": {
       "$ref": "#/$defs/CatalogFile"
@@ -5415,6 +6995,12 @@
     },
     "EnvironmentRecord": {
       "$ref": "#/$defs/EnvironmentRecord"
+    },
+    "FailureHotspotRow": {
+      "$ref": "#/$defs/FailureHotspotRow"
+    },
+    "FleetClientRow": {
+      "$ref": "#/$defs/FleetClientRow"
     },
     "HostStorageLocations": {
       "$ref": "#/$defs/HostStorageLocations"
@@ -5446,11 +7032,35 @@
     "ModelFacts": {
       "$ref": "#/$defs/ModelFacts"
     },
+    "ModelUsageRow": {
+      "$ref": "#/$defs/ModelUsageRow"
+    },
+    "PolicyEnvelope": {
+      "$ref": "#/$defs/PolicyEnvelope"
+    },
+    "PolicyProfile": {
+      "$ref": "#/$defs/PolicyProfile"
+    },
     "ProvEdge": {
       "$ref": "#/$defs/ProvEdge"
     },
+    "TelemetryPolicy": {
+      "$ref": "#/$defs/TelemetryPolicy"
+    },
+    "TelemetryStorageStatus": {
+      "$ref": "#/$defs/TelemetryStorageStatus"
+    },
+    "TelemetrySummary": {
+      "$ref": "#/$defs/TelemetrySummary"
+    },
+    "TelemetryTimeseriesPoint": {
+      "$ref": "#/$defs/TelemetryTimeseriesPoint"
+    },
     "TransformRecord": {
       "$ref": "#/$defs/TransformRecord"
+    },
+    "WirePreviewComparison": {
+      "$ref": "#/$defs/WirePreviewComparison"
     }
   },
   "title": "ClioSchemaRegistry",

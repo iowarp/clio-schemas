@@ -1,0 +1,91 @@
+{
+  "additionalProperties": false,
+  "description": "Domain capability adoption and reliability row (tools, skills, viewers, compute).",
+  "properties": {
+    "active_seats": {
+      "default": 0,
+      "description": "Distinct seats that invoked this capability in the window.",
+      "minimum": 0,
+      "title": "Active Seats",
+      "type": "integer"
+    },
+    "capability_kind": {
+      "description": "Capability category: tool, skill, viewer, or compute_adapter.",
+      "enum": [
+        "tool",
+        "skill",
+        "viewer",
+        "compute_adapter"
+      ],
+      "title": "Capability Kind",
+      "type": "string"
+    },
+    "capability_name": {
+      "description": "Catalog-verified capability identifier or custom_mcp:<8-hex> bucket.",
+      "minLength": 1,
+      "title": "Capability Name",
+      "type": "string"
+    },
+    "duration_p50_ms": {
+      "default": 0.0,
+      "description": "Median invocation duration in milliseconds.",
+      "minimum": 0.0,
+      "title": "Duration P50 Ms",
+      "type": "number"
+    },
+    "duration_p95_ms": {
+      "default": 0.0,
+      "description": "95th-percentile invocation duration in milliseconds.",
+      "minimum": 0.0,
+      "title": "Duration P95 Ms",
+      "type": "number"
+    },
+    "failure_count": {
+      "default": 0,
+      "description": "Failed invocations in the window.",
+      "minimum": 0,
+      "title": "Failure Count",
+      "type": "integer"
+    },
+    "invocations": {
+      "default": 0,
+      "description": "Total capability invocations in the window.",
+      "minimum": 0,
+      "title": "Invocations",
+      "type": "integer"
+    },
+    "org_unit": {
+      "default": "",
+      "description": "Optional organizational unit or cohort label.",
+      "title": "Org Unit",
+      "type": "string"
+    },
+    "success_count": {
+      "default": 0,
+      "description": "Successful invocations in the window.",
+      "minimum": 0,
+      "title": "Success Count",
+      "type": "integer"
+    },
+    "success_rate": {
+      "default": 1.0,
+      "description": "Share of invocations that succeeded (0.0 to 1.0).",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Success Rate",
+      "type": "number"
+    },
+    "tool_family": {
+      "default": "",
+      "description": "Optional coarse capability family (for example filesystem, compute, hdf5).",
+      "title": "Tool Family",
+      "type": "string"
+    }
+  },
+  "required": [
+    "capability_kind",
+    "capability_name"
+  ],
+  "title": "CapabilityUsageRow",
+  "type": "object"
+}

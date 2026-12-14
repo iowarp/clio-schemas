@@ -1,0 +1,69 @@
+{
+  "$defs": {
+    "CmfProviderSettings": {
+      "additionalProperties": false,
+      "description": "Connection and privacy tier settings for the CMF artifact lineage provider.",
+      "properties": {
+        "pipeline_name": {
+          "default": "clio-agent",
+          "description": "Pipeline name registered with CMF.",
+          "minLength": 1,
+          "title": "Pipeline Name",
+          "type": "string"
+        },
+        "privacy_tier": {
+          "default": "redacted",
+          "description": "Privacy tier applied to string metadata exported to CMF; sha256 hashes stay intact.",
+          "enum": [
+            "off",
+            "metadata",
+            "redacted",
+            "full"
+          ],
+          "title": "Privacy Tier",
+          "type": "string"
+        },
+        "server_url": {
+          "default": "",
+          "description": "CMF server URL when using remote CMF artifact lineage.",
+          "title": "Server Url",
+          "type": "string"
+        }
+      },
+      "title": "CmfProviderSettings",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Exclusive artifact custody and derivation-lineage provider selection.",
+  "properties": {
+    "cmf": {
+      "$ref": "#/$defs/CmfProviderSettings",
+      "description": "Settings active when provider is cmf."
+    },
+    "max_remote_tier": {
+      "default": "redacted",
+      "description": "Upper privacy-tier cap enforced on remote artifact lineage exports.",
+      "enum": [
+        "off",
+        "metadata",
+        "redacted",
+        "full"
+      ],
+      "title": "Max Remote Tier",
+      "type": "string"
+    },
+    "provider": {
+      "default": "native",
+      "description": "Exclusive artifact lineage provider: native or cmf, never both.",
+      "enum": [
+        "native",
+        "cmf"
+      ],
+      "title": "Provider",
+      "type": "string"
+    }
+  },
+  "title": "ArtifactProvenancePolicy",
+  "type": "object"
+}

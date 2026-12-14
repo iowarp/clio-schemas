@@ -1,0 +1,137 @@
+{
+  "additionalProperties": false,
+  "description": "Local provenance store rotation, Flowcept WAL spool, and OTLP spool status.",
+  "properties": {
+    "agentic_store": {
+      "default": "native",
+      "description": "Active exclusive execution provenance store.",
+      "enum": [
+        "native",
+        "flowcept"
+      ],
+      "title": "Agentic Store",
+      "type": "string"
+    },
+    "artifacts_provider": {
+      "default": "native",
+      "description": "Active exclusive artifact lineage provider.",
+      "enum": [
+        "native",
+        "cmf"
+      ],
+      "title": "Artifacts Provider",
+      "type": "string"
+    },
+    "flowcept_confirmation_status": {
+      "default": "disabled",
+      "description": "Storage confirmation state for Flowcept database read-back.",
+      "enum": [
+        "confirmed",
+        "pending",
+        "flowcept_confirmation_unavailable",
+        "disabled"
+      ],
+      "title": "Flowcept Confirmation Status",
+      "type": "string"
+    },
+    "flowcept_spool_bytes": {
+      "default": 0,
+      "description": "Bytes queued in the non-queryable Flowcept write-ahead spool.",
+      "minimum": 0,
+      "title": "Flowcept Spool Bytes",
+      "type": "integer"
+    },
+    "flowcept_spool_max_mb": {
+      "default": 256,
+      "description": "Configured Flowcept write-ahead spool cap in MiB.",
+      "minimum": 1,
+      "title": "Flowcept Spool Max Mb",
+      "type": "integer"
+    },
+    "flowcept_spool_segments": {
+      "default": 0,
+      "description": "Number of pending Flowcept write-ahead spool segment files.",
+      "minimum": 0,
+      "title": "Flowcept Spool Segments",
+      "type": "integer"
+    },
+    "free_disk_mb": {
+      "default": 0,
+      "description": "Observed free disk space in MiB on the state filesystem.",
+      "minimum": 0,
+      "title": "Free Disk Mb",
+      "type": "integer"
+    },
+    "native_active_bytes": {
+      "default": 0,
+      "description": "Bytes currently occupied by active native .semantic.jsonl files.",
+      "minimum": 0,
+      "title": "Native Active Bytes",
+      "type": "integer"
+    },
+    "native_max_total_mb": {
+      "default": 1024,
+      "description": "Configured native trace retention cap in MiB.",
+      "minimum": 1,
+      "title": "Native Max Total Mb",
+      "type": "integer"
+    },
+    "native_retention_days": {
+      "default": 30,
+      "description": "Configured native trace retention window in days.",
+      "minimum": 1,
+      "title": "Native Retention Days",
+      "type": "integer"
+    },
+    "native_rotated_bytes": {
+      "default": 0,
+      "description": "Bytes currently occupied by compressed .semantic.jsonl.zst segments.",
+      "minimum": 0,
+      "title": "Native Rotated Bytes",
+      "type": "integer"
+    },
+    "native_rotated_segments": {
+      "default": 0,
+      "description": "Number of rotated compressed native trace segments on disk.",
+      "minimum": 0,
+      "title": "Native Rotated Segments",
+      "type": "integer"
+    },
+    "otel_enabled": {
+      "default": false,
+      "description": "Whether remote OTLP telemetry export is currently enabled.",
+      "title": "Otel Enabled",
+      "type": "boolean"
+    },
+    "otel_spool_failed_batches": {
+      "default": 0,
+      "description": "Count of OTLP spool batches currently awaiting retry after failure.",
+      "minimum": 0,
+      "title": "Otel Spool Failed Batches",
+      "type": "integer"
+    },
+    "otel_spool_max_age_days": {
+      "default": 7,
+      "description": "Configured OTLP local spool maximum age in days.",
+      "minimum": 1,
+      "title": "Otel Spool Max Age Days",
+      "type": "integer"
+    },
+    "otel_spool_max_mb": {
+      "default": 128,
+      "description": "Configured OTLP local spool cap in MiB.",
+      "minimum": 1,
+      "title": "Otel Spool Max Mb",
+      "type": "integer"
+    },
+    "otel_spool_queued_bytes": {
+      "default": 0,
+      "description": "Bytes of unsent OTLP batches queued on local disk.",
+      "minimum": 0,
+      "title": "Otel Spool Queued Bytes",
+      "type": "integer"
+    }
+  },
+  "title": "TelemetryStorageStatus",
+  "type": "object"
+}

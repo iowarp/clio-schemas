@@ -1,0 +1,93 @@
+{
+  "additionalProperties": false,
+  "description": "Grouped operational failure signature and tail-latency outlier row.",
+  "properties": {
+    "affected_seats": {
+      "default": 0,
+      "description": "Distinct seats affected by this failure signature.",
+      "minimum": 0,
+      "title": "Affected Seats",
+      "type": "integer"
+    },
+    "capability_name": {
+      "default": "",
+      "description": "Optional capability identifier associated with the failure.",
+      "title": "Capability Name",
+      "type": "string"
+    },
+    "error_code": {
+      "description": "Typed operational error code (never a raw exception string).",
+      "minLength": 1,
+      "title": "Error Code",
+      "type": "string"
+    },
+    "first_seen_at": {
+      "default": "",
+      "description": "ISO-8601 UTC timestamp of the first occurrence in the window.",
+      "title": "First Seen At",
+      "type": "string"
+    },
+    "last_seen_at": {
+      "default": "",
+      "description": "ISO-8601 UTC timestamp of the latest occurrence in the window.",
+      "title": "Last Seen At",
+      "type": "string"
+    },
+    "latency_p99_ms": {
+      "default": 0.0,
+      "description": "99th-percentile duration in milliseconds for affected operations.",
+      "minimum": 0.0,
+      "title": "Latency P99 Ms",
+      "type": "number"
+    },
+    "model_id": {
+      "default": "",
+      "description": "Optional model identifier associated with the failure.",
+      "title": "Model Id",
+      "type": "string"
+    },
+    "occurrences": {
+      "default": 0,
+      "description": "Total occurrences of this failure signature in the window.",
+      "minimum": 0,
+      "title": "Occurrences",
+      "type": "integer"
+    },
+    "operation_name": {
+      "default": "",
+      "description": "Operation or lifecycle event name where the failure occurred.",
+      "title": "Operation Name",
+      "type": "string"
+    },
+    "org_unit": {
+      "default": "",
+      "description": "Optional organizational unit or cohort label.",
+      "title": "Org Unit",
+      "type": "string"
+    },
+    "provider_id": {
+      "default": "",
+      "description": "Optional model provider identifier associated with the failure.",
+      "title": "Provider Id",
+      "type": "string"
+    },
+    "sample_session_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Local session ID for one-click jump in This CLIO scope; always null in Organization scope.",
+      "title": "Sample Session Id"
+    }
+  },
+  "required": [
+    "error_code"
+  ],
+  "title": "FailureHotspotRow",
+  "type": "object"
+}

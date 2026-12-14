@@ -1,0 +1,114 @@
+{
+  "$defs": {
+    "FlowceptStoreSettings": {
+      "additionalProperties": false,
+      "description": "Privacy tier and write-ahead spool settings for the Flowcept execution provenance store.",
+      "properties": {
+        "privacy_tier": {
+          "default": "metadata",
+          "description": "Configured privacy tier for Flowcept execution provenance exports.",
+          "enum": [
+            "off",
+            "metadata",
+            "redacted",
+            "full"
+          ],
+          "title": "Privacy Tier",
+          "type": "string"
+        },
+        "settings_path": {
+          "default": "",
+          "description": "Path to Flowcept settings YAML; empty uses the default Flowcept config.",
+          "title": "Settings Path",
+          "type": "string"
+        },
+        "spool_max_mb": {
+          "default": 256,
+          "description": "Maximum size in MiB for the bounded non-queryable Flowcept write-ahead spool.",
+          "minimum": 1,
+          "title": "Spool Max Mb",
+          "type": "integer"
+        }
+      },
+      "title": "FlowceptStoreSettings",
+      "type": "object"
+    },
+    "NativeStoreSettings": {
+      "additionalProperties": false,
+      "description": "Rotation and retention limits for the local native execution provenance store.",
+      "properties": {
+        "max_segment_mb": {
+          "default": 50,
+          "description": "Rotate the active trace file into a compressed segment at this size in MiB.",
+          "minimum": 1,
+          "title": "Max Segment Mb",
+          "type": "integer"
+        },
+        "max_total_mb": {
+          "default": 1024,
+          "description": "Maximum total size in MiB retained across rotated trace segments.",
+          "minimum": 1,
+          "title": "Max Total Mb",
+          "type": "integer"
+        },
+        "path": {
+          "default": "",
+          "description": "Directory for native semantic trace files; empty uses the default state traces folder.",
+          "title": "Path",
+          "type": "string"
+        },
+        "retention_days": {
+          "default": 30,
+          "description": "Maximum age in days before rotated trace segments are pruned.",
+          "minimum": 1,
+          "title": "Retention Days",
+          "type": "integer"
+        }
+      },
+      "title": "NativeStoreSettings",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Exclusive execution provenance store selection and remote privacy cap.",
+  "properties": {
+    "allow_dev_factory": {
+      "default": false,
+      "description": "Whether the SDK/test-only Python trace callback hook is allowed; always false when a managed policy is active.",
+      "title": "Allow Dev Factory",
+      "type": "boolean"
+    },
+    "flowcept": {
+      "$ref": "#/$defs/FlowceptStoreSettings",
+      "description": "Settings active when store is flowcept."
+    },
+    "max_remote_tier": {
+      "default": "metadata",
+      "description": "Upper privacy-tier cap enforced on remote execution provenance sinks.",
+      "enum": [
+        "off",
+        "metadata",
+        "redacted",
+        "full"
+      ],
+      "title": "Max Remote Tier",
+      "type": "string"
+    },
+    "native": {
+      "$ref": "#/$defs/NativeStoreSettings",
+      "description": "Settings active when store is native."
+    },
+    "store": {
+      "default": "native",
+      "description": "Exclusive execution provenance store: native or flowcept, never both.",
+      "enum": [
+        "native",
+        "flowcept"
+      ],
+      "title": "Store",
+      "type": "string"
+    }
+  },
+  "title": "AgenticProvenancePolicy",
+  "type": "object"
+}
