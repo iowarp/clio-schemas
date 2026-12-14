@@ -44,6 +44,12 @@ from clio_schemas.policy_profile import (
     PolicyProfile,
     TelemetryPolicy,
 )
+from clio_schemas.secret_storage import (
+    CredentialLocationInfo,
+    RevocationOutcome,
+    SecretStoragePolicy,
+    SecretStorePosture,
+)
 from clio_schemas.telemetry import (
     CapabilityUsageRow,
     FailureHotspotRow,
@@ -511,6 +517,7 @@ EXPORTED_MODELS: tuple[type[BaseModel], ...] = (
     CatalogSidecar,
     ConnectedSource,
     ContentSelection,
+    CredentialLocationInfo,
     EnvironmentRecord,
     FailureHotspotRow,
     FleetClientRow,
@@ -528,6 +535,9 @@ EXPORTED_MODELS: tuple[type[BaseModel], ...] = (
     PolicyEnvelope,
     PolicyProfile,
     ProvEdge,
+    RevocationOutcome,
+    SecretStoragePolicy,
+    SecretStorePosture,
     TelemetryPolicy,
     TelemetryStorageStatus,
     TelemetrySummary,

@@ -23,7 +23,7 @@ from clio_schemas.policy_profile import (
 TelemetryScope = Literal["local", "organization"]
 CapabilityKind = Literal["tool", "skill", "viewer", "compute_adapter"]
 RuntimePosture = Literal["healthy", "degraded", "error"]
-RuntimeSubsystem = Literal["sandbox", "clio_core", "provenance_queue"]
+RuntimeSubsystem = Literal["sandbox", "clio_core", "provenance_queue", "secret_store"]
 HostOsType = Literal["windows", "darwin", "linux"]
 SpoolConfirmationStatus = Literal[
     "confirmed",

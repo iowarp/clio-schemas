@@ -152,6 +152,7 @@ export interface KnowledgeLink {
 | `attention`, `attention_evidence` | Settings for the heat-map view of a model's attention over a transcript item, the reducer that recomputes a captured view, and the inspection record a reviewer rechecks against the session. |
 | `policy_profile` | Canonical organizational policy profiles (`clio.policy_profile.v1`), verified policy envelopes, privacy tiers, exclusive provenance store/provider selectors, and top-level operational telemetry policy. |
 | `telemetry` | Shared operational telemetry rollup rows (`TelemetrySummary`, `TelemetryTimeseriesPoint`, `ModelUsageRow`, `CapabilityUsageRow`, `FailureHotspotRow`, `FleetClientRow`), storage hygiene status, and side-by-side wire preview comparisons. |
+| `secret_storage` | Secret-storage posture (`SecretStorePosture`), non-secret credential provenance (`CredentialLocationInfo`), sign-out revocation outcomes (`RevocationOutcome`), and managed secret-storage policy locks (`SecretStoragePolicy`). |
 
 `clio_schemas.export.EXPORTED_MODELS` lists every model that gets a JSON Schema
 file.
