@@ -292,18 +292,6 @@ class WorkspaceGovernancePolicy(_PolicyContract):
     )
 
 
-class PrivacyRedactionPolicy(_PolicyContract):
-    """Additional deterministic redaction rules for Redactor v2."""
-
-    org_id_patterns: list[str] = Field(
-        default_factory=list,
-        description=(
-            "Additional institutional identifier regex patterns scrubbed by Redactor v2 "
-            "(for example campus IDs)."
-        ),
-    )
-
-
 class SecurityGovernancePolicy(_PolicyContract):
     """OS sandbox, hook, and secret-storage enforcement rules."""
 
@@ -373,7 +361,7 @@ class PolicyProfile(_PolicyContract):
     )
     profile_id: str = Field(
         min_length=1,
-        description="Stable profile identifier (for example iit-university-pilot).",
+        description="Stable profile identifier (for example org-policy).",
     )
     name: str = Field(
         min_length=1,
@@ -417,10 +405,6 @@ class PolicyProfile(_PolicyContract):
         default_factory=WorkspaceGovernancePolicy,
         description="Workspace data classification requirements.",
     )
-    privacy: PrivacyRedactionPolicy = Field(
-        default_factory=PrivacyRedactionPolicy,
-        description="Additional deterministic redaction rules for Redactor v2.",
-    )
     security: SecurityGovernancePolicy = Field(
         default_factory=SecurityGovernancePolicy,
         description="OS sandbox and hook enforcement rules.",
@@ -433,6 +417,23 @@ class PolicyProfile(_PolicyContract):
         default_factory=AcademicDisclosurePolicy,
         description="Academic attribution and provenance disclosure settings.",
     )
+
+    @model_validator(mode="before")
+    @classmethod
+    def _ignore_legacy_org_id_patterns(cls, value: Any) -> Any:
+        """Ignore removed org_id_patterns fields so existing policy files keep loading."""
+        if not isinstance(value, dict):
+            return value
+        cleaned = dict(value)
+        cleaned.pop("org_id_patterns", None)
+        privacy = cleaned.get("privacy")
+        if isinstance(privacy, dict):
+            remaining = {k: v for k, v in privacy.items() if k != "org_id_patterns"}
+            if not remaining:
+                cleaned.pop("privacy", None)
+            else:
+                cleaned["privacy"] = remaining
+        return cleaned
 
 
 class PolicyEnvelope(_PolicyContract):

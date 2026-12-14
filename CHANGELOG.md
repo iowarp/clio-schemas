@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## [0.9.10] - 2026-12-14
+
+### Changed
+
+- Simplified `PolicyProfile` (`clio_schemas.policy_profile`) by removing `org_id_patterns` /
+  `PrivacyRedactionPolicy` and the institution-specific profile ID example. Existing policy
+  files carrying `privacy.org_id_patterns` or top-level `org_id_patterns` continue to load
+  cleanly by ignoring the removed field.
+
 ## [0.9.9] - 2026-12-14
 
 ### Added

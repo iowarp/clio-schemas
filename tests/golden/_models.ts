@@ -1130,11 +1130,7 @@ export type Name6 = string;
  */
 export type Organization = string;
 /**
- * Additional institutional identifier regex patterns scrubbed by Redactor v2 (for example campus IDs).
- */
-export type OrgIdPatterns = string[];
-/**
- * Stable profile identifier (for example iit-university-pilot).
+ * Stable profile identifier (for example org-policy).
  */
 export type ProfileId = string;
 /**
@@ -2888,7 +2884,6 @@ export interface PolicyProfile {
   models?: ModelGovernancePolicy;
   name: Name6;
   organization?: Organization;
-  privacy?: PrivacyRedactionPolicy;
   profile_id: ProfileId;
   provenance?: ProvenancePolicy;
   reason?: Reason2;
@@ -2918,12 +2913,6 @@ export interface ModelGovernancePolicy {
  */
 export interface ByClassification {
   [k: string]: string[] | undefined;
-}
-/**
- * Additional deterministic redaction rules for Redactor v2.
- */
-export interface PrivacyRedactionPolicy {
-  org_id_patterns?: OrgIdPatterns;
 }
 /**
  * Plane A scientific and execution provenance policy.

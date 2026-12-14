@@ -14,7 +14,6 @@ export type {
   ModelGovernancePolicy,
   NativeStoreSettings,
   PolicyProfile,
-  PrivacyRedactionPolicy,
   ProvenancePolicy,
   RolloutPolicy,
   SecretStoragePolicy,
