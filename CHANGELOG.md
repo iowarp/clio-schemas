@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## [0.9.8] - 2026-12-14
+
+### Added
+
+- `clio_schemas.policy_profile`: canonical `PolicyProfile` (`clio.policy_profile.v1`),
+  `PolicyEnvelope`, privacy tiers (`off | metadata | redacted | full`), exclusive
+  `provenance.agentic.store` (`native | flowcept`) and `provenance.artifacts.provider`
+  (`native | cmf`) policies, and top-level `TelemetryPolicy` capped at `metadata`.
+- `clio_schemas.telemetry`: shared operational telemetry rollup contracts
+  (`TelemetrySummary`, `TelemetryTimeseriesPoint`, `ModelUsageRow`, `CapabilityUsageRow`,
+  `FailureHotspotRow`, `FleetClientRow`, `TelemetryStorageStatus`,
+  `WirePreviewComparison`) exported to JSON Schema and generated TypeScript.
+
 ## [0.9.7] - 2026-12-14
 
 The schema shape is unchanged. Writers stop emitting `null` for absent optional A2UI

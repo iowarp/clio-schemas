@@ -1,0 +1,651 @@
+{
+  "$defs": {
+    "AcademicDisclosurePolicy": {
+      "additionalProperties": false,
+      "description": "Academic attribution and provenance disclosure settings.",
+      "properties": {
+        "disclosure_footer": {
+          "default": false,
+          "description": "When true, session and artifact exports offer an AI and provenance disclosure block.",
+          "title": "Disclosure Footer",
+          "type": "boolean"
+        }
+      },
+      "title": "AcademicDisclosurePolicy",
+      "type": "object"
+    },
+    "AgenticProvenancePolicy": {
+      "additionalProperties": false,
+      "description": "Exclusive execution provenance store selection and remote privacy cap.",
+      "properties": {
+        "allow_dev_factory": {
+          "default": false,
+          "description": "Whether the SDK/test-only Python trace callback hook is allowed; always false when a managed policy is active.",
+          "title": "Allow Dev Factory",
+          "type": "boolean"
+        },
+        "flowcept": {
+          "$ref": "#/$defs/FlowceptStoreSettings",
+          "description": "Settings active when store is flowcept."
+        },
+        "max_remote_tier": {
+          "default": "metadata",
+          "description": "Upper privacy-tier cap enforced on remote execution provenance sinks.",
+          "enum": [
+            "off",
+            "metadata",
+            "redacted",
+            "full"
+          ],
+          "title": "Max Remote Tier",
+          "type": "string"
+        },
+        "native": {
+          "$ref": "#/$defs/NativeStoreSettings",
+          "description": "Settings active when store is native."
+        },
+        "store": {
+          "default": "native",
+          "description": "Exclusive execution provenance store: native or flowcept, never both.",
+          "enum": [
+            "native",
+            "flowcept"
+          ],
+          "title": "Store",
+          "type": "string"
+        }
+      },
+      "title": "AgenticProvenancePolicy",
+      "type": "object"
+    },
+    "ArtifactProvenancePolicy": {
+      "additionalProperties": false,
+      "description": "Exclusive artifact custody and derivation-lineage provider selection.",
+      "properties": {
+        "cmf": {
+          "$ref": "#/$defs/CmfProviderSettings",
+          "description": "Settings active when provider is cmf."
+        },
+        "max_remote_tier": {
+          "default": "redacted",
+          "description": "Upper privacy-tier cap enforced on remote artifact lineage exports.",
+          "enum": [
+            "off",
+            "metadata",
+            "redacted",
+            "full"
+          ],
+          "title": "Max Remote Tier",
+          "type": "string"
+        },
+        "provider": {
+          "default": "native",
+          "description": "Exclusive artifact lineage provider: native or cmf, never both.",
+          "enum": [
+            "native",
+            "cmf"
+          ],
+          "title": "Provider",
+          "type": "string"
+        }
+      },
+      "title": "ArtifactProvenancePolicy",
+      "type": "object"
+    },
+    "CmfProviderSettings": {
+      "additionalProperties": false,
+      "description": "Connection and privacy tier settings for the CMF artifact lineage provider.",
+      "properties": {
+        "pipeline_name": {
+          "default": "clio-agent",
+          "description": "Pipeline name registered with CMF.",
+          "minLength": 1,
+          "title": "Pipeline Name",
+          "type": "string"
+        },
+        "privacy_tier": {
+          "default": "redacted",
+          "description": "Privacy tier applied to string metadata exported to CMF; sha256 hashes stay intact.",
+          "enum": [
+            "off",
+            "metadata",
+            "redacted",
+            "full"
+          ],
+          "title": "Privacy Tier",
+          "type": "string"
+        },
+        "server_url": {
+          "default": "",
+          "description": "CMF server URL when using remote CMF artifact lineage.",
+          "title": "Server Url",
+          "type": "string"
+        }
+      },
+      "title": "CmfProviderSettings",
+      "type": "object"
+    },
+    "FlowceptStoreSettings": {
+      "additionalProperties": false,
+      "description": "Privacy tier and write-ahead spool settings for the Flowcept execution provenance store.",
+      "properties": {
+        "privacy_tier": {
+          "default": "metadata",
+          "description": "Configured privacy tier for Flowcept execution provenance exports.",
+          "enum": [
+            "off",
+            "metadata",
+            "redacted",
+            "full"
+          ],
+          "title": "Privacy Tier",
+          "type": "string"
+        },
+        "settings_path": {
+          "default": "",
+          "description": "Path to Flowcept settings YAML; empty uses the default Flowcept config.",
+          "title": "Settings Path",
+          "type": "string"
+        },
+        "spool_max_mb": {
+          "default": 256,
+          "description": "Maximum size in MiB for the bounded non-queryable Flowcept write-ahead spool.",
+          "minimum": 1,
+          "title": "Spool Max Mb",
+          "type": "integer"
+        }
+      },
+      "title": "FlowceptStoreSettings",
+      "type": "object"
+    },
+    "ModelGovernancePolicy": {
+      "additionalProperties": false,
+      "description": "Approved model provider and per-classification model rules.",
+      "properties": {
+        "allowed_providers": {
+          "description": "Explicit list of approved CLIO model provider IDs; required at compile time when require_approved_providers is true.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Providers",
+          "type": "array"
+        },
+        "by_classification": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": "Optional per-data-classification subset of approved model provider IDs.",
+          "propertyNames": {
+            "enum": [
+              "public",
+              "restricted_research",
+              "confidential"
+            ]
+          },
+          "title": "By Classification",
+          "type": "object"
+        },
+        "require_approved_providers": {
+          "default": false,
+          "description": "When true, only institution-vetted model providers in allowed_providers may be used.",
+          "title": "Require Approved Providers",
+          "type": "boolean"
+        }
+      },
+      "title": "ModelGovernancePolicy",
+      "type": "object"
+    },
+    "NativeStoreSettings": {
+      "additionalProperties": false,
+      "description": "Rotation and retention limits for the local native execution provenance store.",
+      "properties": {
+        "max_segment_mb": {
+          "default": 50,
+          "description": "Rotate the active trace file into a compressed segment at this size in MiB.",
+          "minimum": 1,
+          "title": "Max Segment Mb",
+          "type": "integer"
+        },
+        "max_total_mb": {
+          "default": 1024,
+          "description": "Maximum total size in MiB retained across rotated trace segments.",
+          "minimum": 1,
+          "title": "Max Total Mb",
+          "type": "integer"
+        },
+        "path": {
+          "default": "",
+          "description": "Directory for native semantic trace files; empty uses the default state traces folder.",
+          "title": "Path",
+          "type": "string"
+        },
+        "retention_days": {
+          "default": 30,
+          "description": "Maximum age in days before rotated trace segments are pruned.",
+          "minimum": 1,
+          "title": "Retention Days",
+          "type": "integer"
+        }
+      },
+      "title": "NativeStoreSettings",
+      "type": "object"
+    },
+    "PolicyProfile": {
+      "additionalProperties": false,
+      "description": "Declarative organizational policy profile (clio.policy_profile.v1).",
+      "properties": {
+        "academic": {
+          "$ref": "#/$defs/AcademicDisclosurePolicy"
+        },
+        "contact_email": {
+          "default": "",
+          "description": "Institutional support or security contact displayed on locked settings.",
+          "title": "Contact Email",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "description": "Plain-language summary of what this policy governs.",
+          "title": "Description",
+          "type": "string"
+        },
+        "models": {
+          "$ref": "#/$defs/ModelGovernancePolicy",
+          "description": "Approved model provider and data-classification rules."
+        },
+        "name": {
+          "description": "Human-readable policy profile name.",
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "organization": {
+          "default": "",
+          "description": "Owning organization or institution name.",
+          "title": "Organization",
+          "type": "string"
+        },
+        "privacy": {
+          "$ref": "#/$defs/PrivacyRedactionPolicy"
+        },
+        "profile_id": {
+          "description": "Stable profile identifier (for example iit-university-pilot).",
+          "minLength": 1,
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/ProvenancePolicy"
+        },
+        "reason": {
+          "default": "",
+          "description": "Human-readable reason shown in the UI when a setting is locked by this policy.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "rollout": {
+          "$ref": "#/$defs/RolloutPolicy",
+          "description": "Gradual rollout ring configuration."
+        },
+        "schema_id": {
+          "const": "clio.policy_profile.v1",
+          "default": "clio.policy_profile.v1",
+          "description": "Canonical schema identifier for CLIO policy profiles.",
+          "title": "Schema Id",
+          "type": "string"
+        },
+        "security": {
+          "$ref": "#/$defs/SecurityGovernancePolicy"
+        },
+        "telemetry": {
+          "$ref": "#/$defs/TelemetryPolicy",
+          "description": "Plane B operational and capability telemetry policy."
+        },
+        "version": {
+          "description": "Policy profile revision string.",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "workspace": {
+          "$ref": "#/$defs/WorkspaceGovernancePolicy"
+        }
+      },
+      "required": [
+        "profile_id",
+        "name",
+        "version"
+      ],
+      "title": "PolicyProfile",
+      "type": "object"
+    },
+    "PrivacyRedactionPolicy": {
+      "additionalProperties": false,
+      "description": "Additional deterministic redaction rules for Redactor v2.",
+      "properties": {
+        "org_id_patterns": {
+          "description": "Additional institutional identifier regex patterns scrubbed by Redactor v2 (for example campus IDs).",
+          "items": {
+            "type": "string"
+          },
+          "title": "Org Id Patterns",
+          "type": "array"
+        }
+      },
+      "title": "PrivacyRedactionPolicy",
+      "type": "object"
+    },
+    "ProvenancePolicy": {
+      "additionalProperties": false,
+      "description": "Plane A scientific and execution provenance policy.",
+      "properties": {
+        "agentic": {
+          "$ref": "#/$defs/AgenticProvenancePolicy",
+          "description": "Exclusive execution provenance store policy."
+        },
+        "artifacts": {
+          "$ref": "#/$defs/ArtifactProvenancePolicy",
+          "description": "Exclusive artifact custody and lineage provider policy."
+        }
+      },
+      "title": "ProvenancePolicy",
+      "type": "object"
+    },
+    "RolloutPolicy": {
+      "additionalProperties": false,
+      "description": "Gradual rollout ring configuration for institutional deployments.",
+      "properties": {
+        "canary_percent": {
+          "default": 5,
+          "description": "Deterministic percentage of seats assigned to the canary ring.",
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Canary Percent",
+          "type": "integer"
+        },
+        "cohort_overrides": {
+          "additionalProperties": {
+            "enum": [
+              "canary",
+              "pilot",
+              "general"
+            ],
+            "type": "string"
+          },
+          "description": "Explicit cohort-to-ring assignments overriding hash bucketing.",
+          "title": "Cohort Overrides",
+          "type": "object"
+        },
+        "pilot_percent": {
+          "default": 25,
+          "description": "Deterministic percentage of seats assigned to the pilot ring.",
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Pilot Percent",
+          "type": "integer"
+        },
+        "ring_required": {
+          "anyOf": [
+            {
+              "enum": [
+                "canary",
+                "pilot",
+                "general"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional rollout ring required for seats enrolled under this profile.",
+          "title": "Ring Required"
+        }
+      },
+      "title": "RolloutPolicy",
+      "type": "object"
+    },
+    "SecurityGovernancePolicy": {
+      "additionalProperties": false,
+      "description": "OS sandbox and hook enforcement rules.",
+      "properties": {
+        "hooks_managed_only": {
+          "default": false,
+          "description": "When true, only admin-managed hooks may run.",
+          "title": "Hooks Managed Only",
+          "type": "boolean"
+        },
+        "sandbox_required": {
+          "default": false,
+          "description": "When true, OS sandbox enforcement cannot be disabled by users or workspaces.",
+          "title": "Sandbox Required",
+          "type": "boolean"
+        }
+      },
+      "title": "SecurityGovernancePolicy",
+      "type": "object"
+    },
+    "TelemetryPolicy": {
+      "additionalProperties": false,
+      "description": "Plane B operational and capability telemetry policy (top-level telemetry.*).\n\nContent (prompts, results, paths, arguments, files) can never enter telemetry:\n``max_tier`` is restricted by schema construction to ``off`` or ``metadata``.",
+      "properties": {
+        "allow_external_collectors": {
+          "default": false,
+          "description": "Whether telemetry may be sent outside the institution-configured collector endpoint.",
+          "title": "Allow External Collectors",
+          "type": "boolean"
+        },
+        "collector_url": {
+          "default": "",
+          "description": "Institution-owned OTLP/HTTP collector base URL.",
+          "title": "Collector Url",
+          "type": "string"
+        },
+        "domain_metrics": {
+          "default": true,
+          "description": "Whether to emit domain capability telemetry (tools, viewers, skills, compute adapters).",
+          "title": "Domain Metrics",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": false,
+          "description": "Whether network OTLP telemetry export is enabled; public default is false.",
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "identity_mode": {
+          "default": "anonymous",
+          "description": "How seat identity is represented in continuous telemetry.",
+          "enum": [
+            "anonymous",
+            "pseudonymous_cohort",
+            "attributed"
+          ],
+          "title": "Identity Mode",
+          "type": "string"
+        },
+        "max_tier": {
+          "default": "metadata",
+          "description": "Hard privacy ceiling for operational telemetry; content is never allowed.",
+          "enum": [
+            "off",
+            "metadata"
+          ],
+          "title": "Max Tier",
+          "type": "string"
+        },
+        "org_unit": {
+          "default": "",
+          "description": "Optional organizational unit or pilot cohort label attached to telemetry.",
+          "title": "Org Unit",
+          "type": "string"
+        },
+        "product_metrics": {
+          "default": true,
+          "description": "Whether to emit product telemetry (cost, tokens, latency, reliability, host health).",
+          "title": "Product Metrics",
+          "type": "boolean"
+        },
+        "signals": {
+          "description": "OTLP signal types to export; sites running Flowcept may omit traces to avoid duplicate step spans.",
+          "items": {
+            "enum": [
+              "metrics",
+              "traces",
+              "logs"
+            ],
+            "type": "string"
+          },
+          "title": "Signals",
+          "type": "array"
+        },
+        "spool": {
+          "$ref": "#/$defs/TelemetrySpoolPolicy",
+          "description": "Bounded local write-ahead disk spool limits for OTLP batches."
+        }
+      },
+      "title": "TelemetryPolicy",
+      "type": "object"
+    },
+    "TelemetrySpoolPolicy": {
+      "additionalProperties": false,
+      "description": "Bounded local write-ahead disk spool limits for unsent OTLP batches.",
+      "properties": {
+        "max_age_days": {
+          "default": 7,
+          "description": "Maximum age in days for unsent OTLP batches in the local spool.",
+          "minimum": 1,
+          "title": "Max Age Days",
+          "type": "integer"
+        },
+        "max_mb": {
+          "default": 128,
+          "description": "Maximum local disk space in MiB for unsent OTLP batches.",
+          "minimum": 1,
+          "title": "Max Mb",
+          "type": "integer"
+        }
+      },
+      "title": "TelemetrySpoolPolicy",
+      "type": "object"
+    },
+    "WorkspaceGovernancePolicy": {
+      "additionalProperties": false,
+      "description": "Workspace data classification requirements.",
+      "properties": {
+        "allowed_classifications": {
+          "description": "Workspace data classifications permitted under this policy.",
+          "items": {
+            "enum": [
+              "public",
+              "restricted_research",
+              "confidential"
+            ],
+            "type": "string"
+          },
+          "title": "Allowed Classifications",
+          "type": "array"
+        },
+        "default_classification": {
+          "default": "public",
+          "description": "Default workspace data classification when none is set.",
+          "enum": [
+            "public",
+            "restricted_research",
+            "confidential"
+          ],
+          "title": "Default Classification",
+          "type": "string"
+        },
+        "require_data_classification": {
+          "default": false,
+          "description": "When true, workspaces must declare a data classification before model use.",
+          "title": "Require Data Classification",
+          "type": "boolean"
+        }
+      },
+      "title": "WorkspaceGovernancePolicy",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Verified policy envelope normalized from OS MDM, system file, Hub enrollment, or export.",
+  "properties": {
+    "defaults": {
+      "additionalProperties": true,
+      "description": "Compiled dot-path config keys set as org-recommended defaults.",
+      "title": "Defaults",
+      "type": "object"
+    },
+    "enrollment_url": {
+      "default": "",
+      "description": "Optional Hub enrollment URL from which policy updates are polled.",
+      "title": "Enrollment Url",
+      "type": "string"
+    },
+    "issued_at": {
+      "default": "",
+      "description": "ISO-8601 UTC timestamp when this policy envelope was compiled or issued.",
+      "title": "Issued At",
+      "type": "string"
+    },
+    "lock_reasons": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Optional per-key human-readable reasons shown when a setting is locked.",
+      "title": "Lock Reasons",
+      "type": "object"
+    },
+    "locked": {
+      "additionalProperties": true,
+      "description": "Compiled dot-path config keys unconditionally locked by this policy.",
+      "title": "Locked",
+      "type": "object"
+    },
+    "profile": {
+      "$ref": "#/$defs/PolicyProfile",
+      "description": "Declarative organizational policy profile."
+    },
+    "schema_id": {
+      "const": "clio.policy_profile.v1",
+      "default": "clio.policy_profile.v1",
+      "description": "Canonical schema identifier for the wrapped policy envelope.",
+      "title": "Schema Id",
+      "type": "string"
+    },
+    "sha256": {
+      "default": "",
+      "description": "SHA-256 hex digest of the canonical policy payload for integrity checks.",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "signature": {
+      "default": "",
+      "description": "Optional Ed25519 signature over the canonical policy payload.",
+      "title": "Signature",
+      "type": "string"
+    },
+    "source": {
+      "default": "system_file",
+      "description": "Delivery path that supplied this policy envelope.",
+      "enum": [
+        "os_mdm",
+        "system_file",
+        "hub_enrollment",
+        "bundle"
+      ],
+      "title": "Source",
+      "type": "string"
+    }
+  },
+  "required": [
+    "profile"
+  ],
+  "title": "PolicyEnvelope",
+  "type": "object"
+}
