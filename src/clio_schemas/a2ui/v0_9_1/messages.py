@@ -46,6 +46,15 @@ class _ServerOpBase(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
 
 
+def _drop_absent(data: dict[str, Any], keys: tuple[str, ...]) -> dict[str, Any]:
+    """Pop optional wire keys whose value is ``None``: the vendored schemas type them non-null."""
+
+    for key in keys:
+        if data.get(key) is None:
+            data.pop(key, None)
+    return data
+
+
 class CreateSurfacePayload(_ServerOpBase):
     """``createSurface``: begin rendering a new surface against one catalog."""
 
@@ -53,6 +62,10 @@ class CreateSurfacePayload(_ServerOpBase):
     catalogId: str
     theme: dict[str, JsonValue] | None = None
     sendDataModel: bool | None = None
+
+    @model_serializer(mode="wrap")
+    def _serialize(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        return _drop_absent(handler(self), ("theme", "sendDataModel"))
 
 
 class UpdateComponentsPayload(_ServerOpBase):
@@ -101,7 +114,7 @@ class UpdateDataModelPayload(_ServerOpBase):
         data = handler(self)
         if not self.value_provided:
             data.pop("value", None)
-        return data
+        return _drop_absent(data, ("path",))
 
 
 class DeleteSurfacePayload(_ServerOpBase):
@@ -144,10 +157,7 @@ class A2UIServerMessage(BaseModel):
         """
 
         data = handler(self)
-        for key in self._OP_FIELDS:
-            if data.get(key) is None:
-                data.pop(key, None)
-        return data
+        return _drop_absent(data, self._OP_FIELDS)
 
 
 class A2UIClientAction(BaseModel):
@@ -223,3 +233,13 @@ class A2UIClientMessage(BaseModel):
         if (self.action is None) == (self.error is None):
             raise ValueError("exactly one of action or error is required")
         return self
+
+    @model_serializer(mode="wrap")
+    def _serialize(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        """Emit only ``version`` and the present one of ``action``/``error``.
+
+        ``client_to_server.json`` closes the envelope, so the absent key dumped
+        as ``null`` would make every message this model writes wire-invalid.
+        """
+
+        return _drop_absent(handler(self), ("action", "error"))

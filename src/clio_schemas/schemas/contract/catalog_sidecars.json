@@ -1,0 +1,810 @@
+{
+  "description": "CatalogSidecar rows (catalog.clio.json), against the committed JSON Schema.",
+  "rows": [
+    {
+      "id": "gact-tui-snapshot-basic",
+      "source": "gact-tui:web/src/test-fixtures/a2ui/v0_9_1/server-snapshot.catalog-sidecars.json",
+      "valid": true,
+      "payload": {
+        "catalogId": "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json",
+        "events": {},
+        "implements": {
+          "AudioPlayer": {
+            "kernel": "AudioPlayer"
+          },
+          "Button": {
+            "kernel": "Button"
+          },
+          "Card": {
+            "kernel": "Card"
+          },
+          "CheckBox": {
+            "kernel": "CheckBox"
+          },
+          "ChoicePicker": {
+            "kernel": "ChoicePicker"
+          },
+          "Column": {
+            "kernel": "Column"
+          },
+          "DateTimeInput": {
+            "kernel": "DateTimeInput"
+          },
+          "Divider": {
+            "kernel": "Divider"
+          },
+          "Icon": {
+            "kernel": "Icon"
+          },
+          "Image": {
+            "kernel": "Image"
+          },
+          "List": {
+            "kernel": "List"
+          },
+          "Modal": {
+            "kernel": "Modal"
+          },
+          "Row": {
+            "kernel": "Row"
+          },
+          "Slider": {
+            "kernel": "Slider"
+          },
+          "Tabs": {
+            "kernel": "Tabs"
+          },
+          "Text": {
+            "kernel": "Text"
+          },
+          "TextField": {
+            "kernel": "TextField"
+          },
+          "Video": {
+            "kernel": "Video"
+          }
+        },
+        "instructions": "instructions.md",
+        "protocolVersion": "0.9.1",
+        "trust": {
+          "source": "builtin"
+        }
+      }
+    },
+    {
+      "id": "gact-tui-snapshot-clio-workspace",
+      "source": "gact-tui:web/src/test-fixtures/a2ui/v0_9_1/server-snapshot.catalog-sidecars.json",
+      "valid": true,
+      "payload": {
+        "catalogId": "https://iowarp.ai/a2ui/catalogs/clio-workspace/v1",
+        "events": {
+          "approval.respond": {
+            "destination": "permission"
+          },
+          "data_source/login/github": {
+            "context_schema": {
+              "additionalProperties": false,
+              "properties": {
+                "clio_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "workspace_id": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "clio_id",
+                "workspace_id"
+              ],
+              "type": "object"
+            },
+            "destination": "client",
+            "narration": "Open private github sign-in on this CLIO."
+          },
+          "data_source/login/globus": {
+            "context_schema": {
+              "additionalProperties": false,
+              "properties": {
+                "clio_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "workspace_id": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "clio_id",
+                "workspace_id"
+              ],
+              "type": "object"
+            },
+            "destination": "client",
+            "narration": "Open private globus sign-in on this CLIO."
+          },
+          "data_source/login/google_drive": {
+            "context_schema": {
+              "additionalProperties": false,
+              "properties": {
+                "clio_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "workspace_id": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "clio_id",
+                "workspace_id"
+              ],
+              "type": "object"
+            },
+            "destination": "client",
+            "narration": "Open private google_drive sign-in on this CLIO."
+          },
+          "data_source/login/ndp": {
+            "context_schema": {
+              "additionalProperties": false,
+              "properties": {
+                "clio_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "workspace_id": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "clio_id",
+                "workspace_id"
+              ],
+              "type": "object"
+            },
+            "destination": "client",
+            "narration": "Open private ndp sign-in on this CLIO."
+          },
+          "run.cancel": {
+            "destination": "run",
+            "operation": "cancel"
+          },
+          "run.retry": {
+            "destination": "run",
+            "operation": "retry"
+          }
+        },
+        "implements": {
+          "Button": {
+            "kernel": "Button"
+          },
+          "Carousel": {
+            "kernel": "Carousel"
+          },
+          "CheckBox": {
+            "kernel": "CheckBox"
+          },
+          "ChoicePicker": {
+            "kernel": "ChoicePicker"
+          },
+          "Column": {
+            "kernel": "Column"
+          },
+          "DateTimeInput": {
+            "kernel": "DateTimeInput"
+          },
+          "Divider": {
+            "kernel": "Divider"
+          },
+          "Frame": {
+            "kernel": "Frame"
+          },
+          "Grid": {
+            "kernel": "Grid"
+          },
+          "Icon": {
+            "kernel": "Icon"
+          },
+          "Image": {
+            "kernel": "Image"
+          },
+          "List": {
+            "kernel": "List"
+          },
+          "Modal": {
+            "kernel": "Modal"
+          },
+          "Row": {
+            "kernel": "Row"
+          },
+          "Slider": {
+            "kernel": "Slider"
+          },
+          "Tabs": {
+            "kernel": "Tabs"
+          },
+          "Text": {
+            "kernel": "Text"
+          },
+          "TextField": {
+            "kernel": "TextField"
+          },
+          "Video": {
+            "kernel": "Video"
+          },
+          "clio.action-card.v1": {
+            "kernel": "clio.action-card.v1"
+          },
+          "clio.approval.v1": {
+            "kernel": "clio.approval.v1"
+          },
+          "clio.artifact.v1": {
+            "kernel": "clio.artifact.v1"
+          },
+          "clio.callout.v1": {
+            "kernel": "clio.callout.v1"
+          },
+          "clio.chart.v1": {
+            "kernel": "clio.chart.v1"
+          },
+          "clio.code.v1": {
+            "kernel": "clio.code.v1"
+          },
+          "clio.data-table.v1": {
+            "kernel": "clio.data-table.v1"
+          },
+          "clio.diff.v1": {
+            "kernel": "clio.diff.v1"
+          },
+          "clio.map.v1": {
+            "kernel": "clio.map.v1"
+          },
+          "clio.mcp-app.v1": {
+            "kernel": "clio.mcp-app.v1"
+          },
+          "clio.mermaid.v1": {
+            "kernel": "clio.mermaid.v1"
+          },
+          "clio.mesh-viewport.v1": {
+            "kernel": "clio.mesh-viewport.v1"
+          },
+          "clio.message-draft.v1": {
+            "kernel": "clio.message-draft.v1"
+          },
+          "clio.metric.v1": {
+            "kernel": "clio.metric.v1"
+          },
+          "clio.progress.v1": {
+            "kernel": "clio.progress.v1"
+          },
+          "clio.raster-viewport.v1": {
+            "kernel": "clio.raster-viewport.v1"
+          },
+          "clio.slider.v1": {
+            "kernel": "clio.slider.v1"
+          },
+          "clio.status.v1": {
+            "kernel": "clio.status.v1"
+          },
+          "clio.steps.v1": {
+            "kernel": "clio.steps.v1"
+          },
+          "clio.weather.v1": {
+            "kernel": "clio.weather.v1"
+          },
+          "clio.workflow.v1": {
+            "kernel": "clio.workflow.v1"
+          }
+        },
+        "instructions": "instructions.md",
+        "protocolVersion": "0.9.1",
+        "trust": {
+          "source": "builtin"
+        }
+      }
+    },
+    {
+      "id": "gact-tui-with-nulls-basic",
+      "source": "gact-tui:packages/core/src/v3/a2ui/catalog-sidecars.with-nulls.fixture.json",
+      "valid": true,
+      "payload": {
+        "catalogId": "https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json",
+        "events": {},
+        "implements": {
+          "AudioPlayer": {
+            "kernel": "AudioPlayer",
+            "presets": null
+          },
+          "Button": {
+            "kernel": "Button",
+            "presets": null
+          },
+          "Card": {
+            "kernel": "Card",
+            "presets": null
+          },
+          "CheckBox": {
+            "kernel": "CheckBox",
+            "presets": null
+          },
+          "ChoicePicker": {
+            "kernel": "ChoicePicker",
+            "presets": null
+          },
+          "Column": {
+            "kernel": "Column",
+            "presets": null
+          },
+          "DateTimeInput": {
+            "kernel": "DateTimeInput",
+            "presets": null
+          },
+          "Divider": {
+            "kernel": "Divider",
+            "presets": null
+          },
+          "Icon": {
+            "kernel": "Icon",
+            "presets": null
+          },
+          "Image": {
+            "kernel": "Image",
+            "presets": null
+          },
+          "List": {
+            "kernel": "List",
+            "presets": null
+          },
+          "Modal": {
+            "kernel": "Modal",
+            "presets": null
+          },
+          "Row": {
+            "kernel": "Row",
+            "presets": null
+          },
+          "Slider": {
+            "kernel": "Slider",
+            "presets": null
+          },
+          "Tabs": {
+            "kernel": "Tabs",
+            "presets": null
+          },
+          "Text": {
+            "kernel": "Text",
+            "presets": null
+          },
+          "TextField": {
+            "kernel": "TextField",
+            "presets": null
+          },
+          "Video": {
+            "kernel": "Video",
+            "presets": null
+          }
+        },
+        "instructions": "instructions.md",
+        "protocolVersion": "0.9.1",
+        "trust": {
+          "source": "builtin"
+        }
+      }
+    },
+    {
+      "id": "gact-tui-with-nulls-clio-workspace",
+      "source": "gact-tui:packages/core/src/v3/a2ui/catalog-sidecars.with-nulls.fixture.json",
+      "valid": true,
+      "payload": {
+        "catalogId": "https://iowarp.ai/a2ui/catalogs/clio-workspace/v1",
+        "events": {
+          "approval.respond": {
+            "context_schema": null,
+            "destination": "permission",
+            "narration": null,
+            "operation": null
+          },
+          "run.cancel": {
+            "context_schema": null,
+            "destination": "run",
+            "narration": null,
+            "operation": "cancel"
+          },
+          "run.retry": {
+            "context_schema": null,
+            "destination": "run",
+            "narration": null,
+            "operation": "retry"
+          }
+        },
+        "implements": {
+          "Button": {
+            "kernel": "Button",
+            "presets": null
+          },
+          "CheckBox": {
+            "kernel": "CheckBox",
+            "presets": null
+          },
+          "ChoicePicker": {
+            "kernel": "ChoicePicker",
+            "presets": null
+          },
+          "Column": {
+            "kernel": "Column",
+            "presets": null
+          },
+          "Divider": {
+            "kernel": "Divider",
+            "presets": null
+          },
+          "Frame": {
+            "kernel": "Frame",
+            "presets": null
+          },
+          "Grid": {
+            "kernel": "Grid",
+            "presets": null
+          },
+          "Icon": {
+            "kernel": "Icon",
+            "presets": null
+          },
+          "Image": {
+            "kernel": "Image",
+            "presets": null
+          },
+          "List": {
+            "kernel": "List",
+            "presets": null
+          },
+          "Modal": {
+            "kernel": "Modal",
+            "presets": null
+          },
+          "Row": {
+            "kernel": "Row",
+            "presets": null
+          },
+          "Slider": {
+            "kernel": "Slider",
+            "presets": null
+          },
+          "Tabs": {
+            "kernel": "Tabs",
+            "presets": null
+          },
+          "Text": {
+            "kernel": "Text",
+            "presets": null
+          },
+          "TextField": {
+            "kernel": "TextField",
+            "presets": null
+          },
+          "clio.action-card.v1": {
+            "kernel": "clio.action-card.v1",
+            "presets": null
+          },
+          "clio.approval.v1": {
+            "kernel": "clio.approval.v1",
+            "presets": null
+          },
+          "clio.artifact.v1": {
+            "kernel": "clio.artifact.v1",
+            "presets": null
+          },
+          "clio.callout.v1": {
+            "kernel": "clio.callout.v1",
+            "presets": null
+          },
+          "clio.code.v1": {
+            "kernel": "clio.code.v1",
+            "presets": null
+          },
+          "clio.data-table.v1": {
+            "kernel": "clio.data-table.v1",
+            "presets": null
+          },
+          "clio.diff.v1": {
+            "kernel": "clio.diff.v1",
+            "presets": null
+          },
+          "clio.map.v1": {
+            "kernel": "clio.map.v1",
+            "presets": null
+          },
+          "clio.mermaid.v1": {
+            "kernel": "clio.mermaid.v1",
+            "presets": null
+          },
+          "clio.metric.v1": {
+            "kernel": "clio.metric.v1",
+            "presets": null
+          },
+          "clio.progress.v1": {
+            "kernel": "clio.progress.v1",
+            "presets": null
+          },
+          "clio.status.v1": {
+            "kernel": "clio.status.v1",
+            "presets": null
+          },
+          "clio.workflow.v1": {
+            "kernel": "clio.workflow.v1",
+            "presets": null
+          }
+        },
+        "instructions": "instructions.md",
+        "protocolVersion": "0.9.1",
+        "trust": {
+          "source": "builtin"
+        }
+      }
+    },
+    {
+      "id": "clio-agent-own-pack",
+      "source": "clio-agent:tests/fixtures/a2ui_plugins/a2ui-own/ai.iowarp.clio/a2ui/own/catalog.clio.json",
+      "valid": true,
+      "payload": {
+        "catalogId": "https://example.test/a2ui/catalogs/own",
+        "protocolVersion": "0.9.1",
+        "trust": {
+          "source": "pack"
+        },
+        "implements": {
+          "OwnText": {
+            "kernel": "Text"
+          },
+          "OwnButton": {
+            "kernel": "Button"
+          }
+        },
+        "events": {},
+        "instructions": "instructions.md"
+      }
+    },
+    {
+      "id": "clio-relay-compute-pack",
+      "source": "clio-relay:plugin/ai.iowarp.clio/a2ui/clio-relay-compute/catalog.clio.json",
+      "valid": true,
+      "payload": {
+        "catalogId": "https://iowarp.ai/a2ui/catalogs/clio-relay-compute/v1",
+        "protocolVersion": "0.9.1",
+        "trust": {
+          "source": "pack"
+        },
+        "implements": {
+          "Text": {
+            "kernel": "Text"
+          },
+          "Row": {
+            "kernel": "Row"
+          },
+          "Column": {
+            "kernel": "Column"
+          },
+          "Card": {
+            "kernel": "Card"
+          },
+          "Tabs": {
+            "kernel": "Tabs"
+          },
+          "Divider": {
+            "kernel": "Divider"
+          },
+          "Button": {
+            "kernel": "Button"
+          },
+          "Icon": {
+            "kernel": "Icon"
+          },
+          "TextField": {
+            "kernel": "TextField"
+          },
+          "CheckBox": {
+            "kernel": "CheckBox"
+          },
+          "ChoicePicker": {
+            "kernel": "ChoicePicker"
+          },
+          "clio.choice-table.v1": {
+            "kernel": "clio.choice-table.v1"
+          },
+          "clio.dialog.v1": {
+            "kernel": "clio.dialog.v1"
+          },
+          "clio.picker.v1": {
+            "kernel": "clio.picker.v1"
+          }
+        },
+        "instructions": "instructions.md"
+      }
+    },
+    {
+      "id": "run-cancel-operation",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "catalogId": "https://example.test/catalog",
+        "protocolVersion": "0.9.1",
+        "trust": {
+          "source": "builtin"
+        },
+        "events": {
+          "run.cancel": {
+            "destination": "run",
+            "operation": "cancel"
+          }
+        }
+      }
+    },
+    {
+      "id": "narration-names-context-fields",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "catalogId": "https://example.test/catalog",
+        "protocolVersion": "0.9.1",
+        "trust": {
+          "source": "builtin"
+        },
+        "events": {
+          "earthscope.stations.selected": {
+            "destination": "agent",
+            "context_schema": {
+              "type": "object",
+              "properties": {
+                "stationIds": {
+                  "type": "array"
+                }
+              }
+            },
+            "narration": "User requested to stage stations {stationIds}"
+          }
+        }
+      }
+    },
+    {
+      "id": "run-operation-pause",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "catalogId": "https://example.test/catalog",
+        "protocolVersion": "0.9.1",
+        "trust": {
+          "source": "builtin"
+        },
+        "events": {
+          "run.cancel": {
+            "destination": "run",
+            "operation": "pause"
+          }
+        }
+      }
+    },
+    {
+      "id": "run-without-operation",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "run.cancel",
+      "payload": {
+        "catalogId": "https://example.test/catalog",
+        "protocolVersion": "0.9.1",
+        "trust": {
+          "source": "builtin"
+        },
+        "events": {
+          "run.cancel": {
+            "destination": "run"
+          }
+        }
+      }
+    },
+    {
+      "id": "operation-on-agent-event",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "some.event",
+      "payload": {
+        "catalogId": "https://example.test/catalog",
+        "protocolVersion": "0.9.1",
+        "trust": {
+          "source": "builtin"
+        },
+        "events": {
+          "some.event": {
+            "destination": "agent",
+            "operation": "cancel"
+          }
+        }
+      }
+    },
+    {
+      "id": "narration-placeholder-undeclared",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "bogusField",
+      "payload": {
+        "catalogId": "https://example.test/catalog",
+        "protocolVersion": "0.9.1",
+        "trust": {
+          "source": "builtin"
+        },
+        "events": {
+          "earthscope.stations.selected": {
+            "destination": "agent",
+            "context_schema": {
+              "type": "object",
+              "properties": {
+                "stationIds": {
+                  "type": "array"
+                }
+              }
+            },
+            "narration": "stations {bogusField}"
+          }
+        }
+      }
+    },
+    {
+      "id": "pack-routes-to-permission",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "my.click",
+      "payload": {
+        "catalogId": "https://example.test/catalog",
+        "protocolVersion": "0.9.1",
+        "trust": {
+          "source": "pack"
+        },
+        "events": {
+          "my.click": {
+            "destination": "permission"
+          }
+        }
+      }
+    },
+    {
+      "id": "pack-routes-to-run",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "my.click",
+      "payload": {
+        "catalogId": "https://example.test/catalog",
+        "protocolVersion": "0.9.1",
+        "trust": {
+          "source": "pack"
+        },
+        "events": {
+          "my.click": {
+            "destination": "run",
+            "operation": "cancel"
+          }
+        }
+      }
+    },
+    {
+      "id": "pack-routes-to-client",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "my.click",
+      "payload": {
+        "catalogId": "https://example.test/catalog",
+        "protocolVersion": "0.9.1",
+        "trust": {
+          "source": "pack"
+        },
+        "events": {
+          "my.click": {
+            "destination": "client"
+          }
+        }
+      }
+    }
+  ]
+}

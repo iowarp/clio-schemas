@@ -50,6 +50,7 @@ export type Components1 = [
 export type Surfaceid5 = string;
 export type Path1 = string | null;
 export type Surfaceid6 = string;
+export type Value = unknown;
 export type Version2 = "v0.9" | "v0.9.1";
 /**
  * The value that applies when nothing is set, when a source states one; null means the provider's own default.
@@ -1055,9 +1056,6 @@ export interface UpdateDataModelPayload {
   path?: Path1;
   surfaceId: Surfaceid6;
   value?: Value;
-}
-export interface Value {
-  [k: string]: unknown | undefined;
 }
 /**
  * One request setting the model accepts, how to enter it, and who says so.

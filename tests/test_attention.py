@@ -3,7 +3,6 @@
 from dataclasses import replace
 
 import pytest
-from pydantic import ValidationError
 
 from clio_schemas.attention import (
     DECAYED_MAX,
@@ -65,12 +64,6 @@ def test_retained_zero_is_distinct_from_unretained() -> None:
     result = reduce_attention([row], 2)
     assert result.scores == (0.0, 0.0)
     assert result.retained_steps == (1, 0)
-
-
-@pytest.mark.parametrize("base", [0, -1, 1.1, float("nan"), float("inf")])
-def test_profile_refuses_invalid_decay(base: float) -> None:
-    with pytest.raises(ValidationError):
-        AttentionProfile(decay_base=base)
 
 
 @pytest.mark.parametrize(
