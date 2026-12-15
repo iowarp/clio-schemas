@@ -13,6 +13,7 @@
             "memory",
             "environment",
             "external_cli",
+            "remote_broker",
             "policy_blocked"
           ],
           "title": "Backend",
