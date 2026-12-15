@@ -401,11 +401,44 @@
           "title": "Allow Env Credential Seeding",
           "type": "boolean"
         },
+        "allow_remote_grant_forwarding": {
+          "default": true,
+          "description": "When true, credentials may be forwarded to remote agents over a Grant Issuer (such as laptop_relay over clio-relay). When false, forwarding fails closed.",
+          "title": "Allow Remote Grant Forwarding",
+          "type": "boolean"
+        },
+        "allowed_issuer_locations": {
+          "description": "Permitted Grant Issuer locations enforced at placement and issuance time.",
+          "items": {
+            "enum": [
+              "in_process_local",
+              "laptop_relay",
+              "org_hub"
+            ],
+            "type": "string"
+          },
+          "title": "Allowed Issuer Locations",
+          "type": "array"
+        },
         "forbid_plaintext_file_fallback": {
           "default": false,
           "description": "When true, unencrypted owner-only file fallback is forbidden (compiles to at least encrypted_or_os).",
           "title": "Forbid Plaintext File Fallback",
           "type": "boolean"
+        },
+        "max_remote_grant_ttl_s": {
+          "anyOf": [
+            {
+              "minimum": 60,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional hard ceiling in seconds on remote grant calendar lifetime (None leaves lifetime governed by provider and request bounds).",
+          "title": "Max Remote Grant Ttl S"
         },
         "mode": {
           "default": "os_preferred",

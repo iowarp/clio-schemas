@@ -1,0 +1,276 @@
+{
+  "$defs": {
+    "GrantBlock": {
+      "additionalProperties": false,
+      "description": "One Ed25519-signed attenuation block in a chained Grant.",
+      "properties": {
+        "block_index": {
+          "description": "Zero-based index in the chain (0 is signed by the Issuer root key).",
+          "minimum": 0,
+          "title": "Block Index",
+          "type": "integer"
+        },
+        "budget": {
+          "$ref": "#/$defs/GrantBudget",
+          "description": "Hard budget ceilings at this block (each <= previous block)."
+        },
+        "epoch": {
+          "default": 0,
+          "description": "Monotonic checkpoint/restart epoch (>= previous block).",
+          "minimum": 0,
+          "title": "Epoch",
+          "type": "integer"
+        },
+        "holder_slots": {
+          "$ref": "#/$defs/SlotRange",
+          "description": "Authorized half-open holder-slot interval [start, end) at this block."
+        },
+        "lifetime": {
+          "$ref": "#/$defs/GrantLifetime",
+          "description": "Active compute cap and wall-clock expiration at this block."
+        },
+        "max_delegation_depth": {
+          "default": 0,
+          "description": "Remaining offline attenuations permitted after this block (0 = leaf).",
+          "minimum": 0,
+          "title": "Max Delegation Depth",
+          "type": "integer"
+        },
+        "next_public_key_b64": {
+          "description": "Base64url Ed25519 raw 32-byte public key authorized to sign the next block or PoP.",
+          "minLength": 1,
+          "title": "Next Public Key B64",
+          "type": "string"
+        },
+        "permissions": {
+          "description": "Authorized resource/action set at this block (subset of previous block).",
+          "items": {
+            "$ref": "#/$defs/GrantPermission"
+          },
+          "minItems": 1,
+          "title": "Permissions",
+          "type": "array"
+        },
+        "signature_b64": {
+          "description": "Base64url Ed25519 signature over the canonical block payload.",
+          "minLength": 1,
+          "title": "Signature B64",
+          "type": "string"
+        }
+      },
+      "required": [
+        "block_index",
+        "permissions",
+        "holder_slots",
+        "lifetime",
+        "next_public_key_b64",
+        "signature_b64"
+      ],
+      "title": "GrantBlock",
+      "type": "object"
+    },
+    "GrantBudget": {
+      "additionalProperties": false,
+      "description": "Optional hard resource ceilings attenuated monotonically down a Grant chain.",
+      "properties": {
+        "max_cost_micro_usd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional hard spending cap in micro-USD (1 USD = 1_000_000).",
+          "title": "Max Cost Micro Usd"
+        },
+        "max_requests": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional hard request count ceiling on this grant.",
+          "title": "Max Requests"
+        },
+        "max_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional hard model token ceiling across requests on this grant.",
+          "title": "Max Tokens"
+        }
+      },
+      "title": "GrantBudget",
+      "type": "object"
+    },
+    "GrantLifetime": {
+      "additionalProperties": false,
+      "description": "Run compute cap kept separate from wall-clock deadline for queue slack.",
+      "properties": {
+        "active_compute_cap_s": {
+          "description": "Active execution budget in seconds, independent of batch queue wait.",
+          "exclusiveMinimum": 0,
+          "title": "Active Compute Cap S",
+          "type": "integer"
+        },
+        "calendar_expires_at": {
+          "description": "ISO-8601 UTC wall-clock expiration timestamp for this grant.",
+          "minLength": 1,
+          "title": "Calendar Expires At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "active_compute_cap_s",
+        "calendar_expires_at"
+      ],
+      "title": "GrantLifetime",
+      "type": "object"
+    },
+    "GrantPermission": {
+      "additionalProperties": false,
+      "description": "One typed resource pattern and allowed action set authorized by a Grant.",
+      "properties": {
+        "actions": {
+          "description": "Allowed action verbs on the resource (for example contents:read, read, complete).",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Actions",
+          "type": "array"
+        },
+        "resource": {
+          "description": "Typed resource pattern, e.g. github:repo/org/repo, globus:collection/<uuid>/path/*, or model:reasoning.",
+          "minLength": 1,
+          "title": "Resource",
+          "type": "string"
+        }
+      },
+      "required": [
+        "resource",
+        "actions"
+      ],
+      "title": "GrantPermission",
+      "type": "object"
+    },
+    "SlotRange": {
+      "additionalProperties": false,
+      "description": "Half-open integer holder-slot interval ``[start, end)`` for offline splitting.",
+      "properties": {
+        "end": {
+          "default": 1,
+          "description": "Exclusive upper bound of the holder-slot slice (strictly greater than start).",
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "start": {
+          "default": 0,
+          "description": "Inclusive lower bound of the holder-slot slice.",
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "title": "SlotRange",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Signed capability chain authorizing short-lived credential acquisition.",
+  "properties": {
+    "accountable": {
+      "description": "Accountable principal (for example person:<seat_id> or org:<id>/project:<id>).",
+      "minLength": 1,
+      "title": "Accountable",
+      "type": "string"
+    },
+    "approved_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional human approver identifier for remote or org grants.",
+      "title": "Approved By"
+    },
+    "blocks": {
+      "description": "Ordered Ed25519-chained blocks starting at block 0.",
+      "items": {
+        "$ref": "#/$defs/GrantBlock"
+      },
+      "minItems": 1,
+      "title": "Blocks",
+      "type": "array"
+    },
+    "grant_id": {
+      "description": "Unique root grant ID inherited by every attenuated sub-grant.",
+      "minLength": 1,
+      "title": "Grant Id",
+      "type": "string"
+    },
+    "issued_at": {
+      "description": "ISO-8601 UTC timestamp when block 0 was signed.",
+      "minLength": 1,
+      "title": "Issued At",
+      "type": "string"
+    },
+    "issuer_id": {
+      "description": "Identifier of the Issuer that signed block 0.",
+      "minLength": 1,
+      "title": "Issuer Id",
+      "type": "string"
+    },
+    "issuer_public_key_b64": {
+      "description": "Base64url Ed25519 raw 32-byte public key of the signing Issuer.",
+      "minLength": 1,
+      "title": "Issuer Public Key B64",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "clio.grant.v1",
+      "default": "clio.grant.v1",
+      "description": "Grant wire schema identifier.",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "target_site": {
+      "default": "local",
+      "description": "Target execution host or site identifier (local, ares, etc.).",
+      "minLength": 1,
+      "title": "Target Site",
+      "type": "string"
+    }
+  },
+  "required": [
+    "grant_id",
+    "issuer_id",
+    "issuer_public_key_b64",
+    "accountable",
+    "issued_at",
+    "blocks"
+  ],
+  "title": "Grant",
+  "type": "object"
+}

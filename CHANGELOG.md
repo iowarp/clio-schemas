@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## [0.9.11] - 2026-12-14
+
+### Added
+
+- `clio_schemas.grants`: canonical `Grant`, `GrantBlock`, `SlotRange`, `GrantPermission`,
+  `GrantBudget`, `GrantLifetime`, `GrantProofOfPossession`, `GrantSummary`,
+  `ProviderAuthSpec`, `IssuerError`, `GrantErrorCode`, `IssueGrantRequest`/`Response`,
+  `AcquireCredentialRequest`/`Response`, `RevokeGrantRequest`/`Response`,
+  `GrantRevokedPush`, and `IssuerWireFrame` (`clio.issuer.v1`) exported to JSON Schema
+  and generated TypeScript.
+- `clio_schemas.secret_storage`: additive `IssuerLocation`, `"remote_broker"` in
+  `SecretBackendKind`, and `SecretStoragePolicy` forwarding gate fields
+  (`allow_remote_grant_forwarding`, `allowed_issuer_locations`, `max_remote_grant_ttl_s`).
+
 ## [0.9.10] - 2026-12-14
 
 ### Changed
