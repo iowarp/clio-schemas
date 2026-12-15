@@ -19,7 +19,14 @@ SecretBackendKind = Literal[
     "memory",
     "environment",
     "external_cli",
+    "remote_broker",
     "policy_blocked",
+]
+
+IssuerLocation = Literal[
+    "in_process_local",
+    "laptop_relay",
+    "org_hub",
 ]
 
 SecretStorageMode = Literal[
@@ -70,6 +77,25 @@ class SecretStoragePolicy(_SecretStorageContract):
         default=True,
         description=(
             "When true, sign-out attempts upstream token revocation before purging local state."
+        ),
+    )
+    allow_remote_grant_forwarding: bool = Field(
+        default=True,
+        description=(
+            "When true, credentials may be forwarded to remote agents over a Grant Issuer "
+            "(such as laptop_relay over clio-relay). When false, forwarding fails closed."
+        ),
+    )
+    allowed_issuer_locations: list[IssuerLocation] = Field(
+        default_factory=lambda: ["in_process_local", "laptop_relay", "org_hub"],
+        description=("Permitted Grant Issuer locations enforced at placement and issuance time."),
+    )
+    max_remote_grant_ttl_s: int | None = Field(
+        default=None,
+        ge=60,
+        description=(
+            "Optional hard ceiling in seconds on remote grant calendar lifetime "
+            "(None leaves lifetime governed by provider and request bounds)."
         ),
     )
 
