@@ -194,6 +194,16 @@
       }
     },
     {
+      "id": "DataTable-study-checks-source",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "checks",
+        "component": "clio.data-table.v1",
+        "dataUri": "study://e_abc123/checks"
+      }
+    },
+    {
       "id": "MeshViewport-meshUri-bound-to-selection",
       "source": "reconstructed",
       "valid": true,

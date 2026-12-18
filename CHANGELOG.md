@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## [0.9.12] - 2026-12-18
+
+### Added
+
+- The A2UI data source pattern accepts `study://<study>/checks`, the study source with one
+  row per check of a science log.
+
 ## [0.9.11] - 2026-12-14
 
 ### Added
