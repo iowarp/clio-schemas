@@ -106,8 +106,10 @@ ChoiceIcon = Literal[
     "warning",
 ]
 ChoiceTone = Literal["neutral", "positive", "warning", "negative"]
+ChoiceRowActionsStyle = Literal["menu", "icons"]
 CHOICE_ICONS: tuple[str, ...] = get_args(ChoiceIcon)
 CHOICE_TONES: tuple[str, ...] = get_args(ChoiceTone)
+CHOICE_ROW_ACTIONS_STYLES: tuple[str, ...] = get_args(ChoiceRowActionsStyle)
 ChoiceId = Annotated[str, StringConstraints(min_length=1, max_length=MAX_CHOICE_ID_LENGTH)]
 ChoiceLabel = Annotated[str, StringConstraints(min_length=1, max_length=MAX_CHOICE_LABEL_LENGTH)]
 ChoiceText = Annotated[str, StringConstraints(max_length=MAX_CHOICE_TEXT_LENGTH)]
@@ -142,10 +144,12 @@ class ChoiceColumn(_ClosedModel):
 
 
 class ChoiceMenuItem(_ClosedModel):
-    """One row-menu entry; its action's context gets ``{row}``."""
+    """One row-menu or icon row-action entry; its action's context gets ``{row}``."""
 
     id: ChoiceId
     label: ChoiceLabel
+    icon: str | None = None
+    tooltip: str | None = None
     destructive: bool | None = None
     action: Action
 
@@ -193,6 +197,7 @@ class ChoiceTableComponent(_ComponentBase):
     defaults: ChoiceDefaults | None = None
     onChoose: Action | None = None
     rowMenu: list[ChoiceMenuItem] | None = Field(default=None, max_length=MAX_CHOICE_MENU)
+    rowActionsStyle: ChoiceRowActionsStyle | None = None
     add: ChoiceAdd | None = None
     empty: ChoiceText | None = None
 
