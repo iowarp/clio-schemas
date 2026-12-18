@@ -28,6 +28,20 @@ from clio_schemas.attention import AttentionProfile
 from clio_schemas.attention_evidence import AttentionEvidenceInspection
 from clio_schemas.connected_resources import ConnectedSource, ContentSelection, HostStorageLocations
 from clio_schemas.gact_v3 import MessageBlock
+from clio_schemas.grants import (
+    AcquireCredentialRequest,
+    AcquireCredentialResponse,
+    Grant,
+    GrantRevokedPush,
+    GrantSummary,
+    IssueGrantRequest,
+    IssueGrantResponse,
+    IssuerError,
+    IssuerWireFrame,
+    ProviderAuthSpec,
+    RevokeGrantRequest,
+    RevokeGrantResponse,
+)
 from clio_schemas.knowledge import (
     KnowledgeGraphSnapshot,
     KnowledgeLink,
@@ -37,6 +51,29 @@ from clio_schemas.knowledge import (
 from clio_schemas.model_capabilities import ModelCapabilityTags
 from clio_schemas.model_facts import ModelFacts
 from clio_schemas.model_parameters import AcceptedParameter
+from clio_schemas.policy_profile import (
+    AgenticProvenancePolicy,
+    ArtifactProvenancePolicy,
+    PolicyEnvelope,
+    PolicyProfile,
+    TelemetryPolicy,
+)
+from clio_schemas.secret_storage import (
+    CredentialLocationInfo,
+    RevocationOutcome,
+    SecretStoragePolicy,
+    SecretStorePosture,
+)
+from clio_schemas.telemetry import (
+    CapabilityUsageRow,
+    FailureHotspotRow,
+    FleetClientRow,
+    ModelUsageRow,
+    TelemetryStorageStatus,
+    TelemetrySummary,
+    TelemetryTimeseriesPoint,
+    WirePreviewComparison,
+)
 
 
 class ClioSchemaBase(BaseModel):
@@ -483,25 +520,54 @@ EXPORTED_MODELS: tuple[type[BaseModel], ...] = (
     A2UIClientMessage,
     A2UIServerMessage,
     AcceptedParameter,
+    AcquireCredentialRequest,
+    AcquireCredentialResponse,
+    AgenticProvenancePolicy,
+    ArtifactProvenancePolicy,
     ArtifactRecord,
     ArtifactVersion,
+    AttentionEvidenceInspection,
+    AttentionProfile,
+    CapabilityUsageRow,
     CatalogFile,
     CatalogSidecar,
     ConnectedSource,
     ContentSelection,
-    AttentionProfile,
-    AttentionEvidenceInspection,
+    CredentialLocationInfo,
     EnvironmentRecord,
+    FailureHotspotRow,
+    FleetClientRow,
+    Grant,
+    GrantRevokedPush,
+    GrantSummary,
     HostStorageLocations,
     IdentityEvidence,
     Instrument,
+    IssueGrantRequest,
+    IssueGrantResponse,
+    IssuerError,
+    IssuerWireFrame,
+    KnowledgeGraphSnapshot,
     KnowledgeLink,
     KnowledgeNote,
     KnowledgeSnapshot,
-    KnowledgeGraphSnapshot,
     MessageBlock,
     ModelCapabilityTags,
     ModelFacts,
+    ModelUsageRow,
+    PolicyEnvelope,
+    PolicyProfile,
     ProvEdge,
+    ProviderAuthSpec,
+    RevocationOutcome,
+    RevokeGrantRequest,
+    RevokeGrantResponse,
+    SecretStoragePolicy,
+    SecretStorePosture,
+    TelemetryPolicy,
+    TelemetryStorageStatus,
+    TelemetrySummary,
+    TelemetryTimeseriesPoint,
     TransformRecord,
+    WirePreviewComparison,
 )

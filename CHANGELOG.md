@@ -2,6 +2,56 @@
 
 ## Unreleased
 
+## [0.9.11] - 2026-12-14
+
+### Added
+
+- `clio_schemas.grants`: canonical `Grant`, `GrantBlock`, `SlotRange`, `GrantPermission`,
+  `GrantBudget`, `GrantLifetime`, `GrantProofOfPossession`, `GrantSummary`,
+  `ProviderAuthSpec`, `IssuerError`, `GrantErrorCode`, `IssueGrantRequest`/`Response`,
+  `AcquireCredentialRequest`/`Response`, `RevokeGrantRequest`/`Response`,
+  `GrantRevokedPush`, and `IssuerWireFrame` (`clio.issuer.v1`) exported to JSON Schema
+  and generated TypeScript.
+- `clio_schemas.secret_storage`: additive `IssuerLocation`, `"remote_broker"` in
+  `SecretBackendKind`, and `SecretStoragePolicy` forwarding gate fields
+  (`allow_remote_grant_forwarding`, `allowed_issuer_locations`, `max_remote_grant_ttl_s`).
+
+## [0.9.10] - 2026-12-14
+
+### Changed
+
+- Simplified `PolicyProfile` (`clio_schemas.policy_profile`) by removing `org_id_patterns` /
+  `PrivacyRedactionPolicy` and the institution-specific profile ID example. Existing policy
+  files carrying `privacy.org_id_patterns` or top-level `org_id_patterns` continue to load
+  cleanly by ignoring the removed field.
+
+## [0.9.9] - 2026-12-14
+
+### Added
+
+- `clio_schemas.secret_storage`: canonical `SecretBackendKind`, `SecretStorageMode`,
+  `SecretStorePosture`, `CredentialLocationInfo`, `RevocationStatus`,
+  `RevocationOutcome`, and `SecretStoragePolicy` contracts exported to JSON Schema and
+  generated TypeScript.
+- `SecurityGovernancePolicy.secret_storage` in `clio_schemas.policy_profile` (defaults
+  to `SecretStoragePolicy()` so existing managed-policy payloads without `secret_storage`
+  validate unchanged).
+- Optional `ConnectedSource.credential_location` in `clio_schemas.connected_resources`
+  and `"secret_store"` in `RuntimeSubsystem` in `clio_schemas.telemetry`.
+
+## [0.9.8] - 2026-12-14
+
+### Added
+
+- `clio_schemas.policy_profile`: canonical `PolicyProfile` (`clio.policy_profile.v1`),
+  `PolicyEnvelope`, privacy tiers (`off | metadata | redacted | full`), exclusive
+  `provenance.agentic.store` (`native | flowcept`) and `provenance.artifacts.provider`
+  (`native | cmf`) policies, and top-level `TelemetryPolicy` capped at `metadata`.
+- `clio_schemas.telemetry`: shared operational telemetry rollup contracts
+  (`TelemetrySummary`, `TelemetryTimeseriesPoint`, `ModelUsageRow`, `CapabilityUsageRow`,
+  `FailureHotspotRow`, `FleetClientRow`, `TelemetryStorageStatus`,
+  `WirePreviewComparison`) exported to JSON Schema and generated TypeScript.
+
 ## [0.9.7] - 2026-12-14
 
 The schema shape is unchanged. Writers stop emitting `null` for absent optional A2UI

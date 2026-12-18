@@ -7,6 +7,8 @@ from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from clio_schemas.secret_storage import CredentialLocationInfo
+
 
 class ResourceContract(BaseModel):
     """Immutable wire records with explicit validation and no unknown fields."""
@@ -73,6 +75,10 @@ class ConnectedSource(ResourceContract):
     operation_id: str | None = None
     workspace_id: str | None = None
     local_path: str | None = None
+    credential_location: CredentialLocationInfo | None = Field(
+        default=None,
+        description="Non-secret provenance describing where this source's credential is stored.",
+    )
 
     @model_validator(mode="after")
     def check_mode(self) -> Self:
