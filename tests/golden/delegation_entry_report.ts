@@ -6,5 +6,5 @@
  */
 
 export type {
-  ProviderAuthSpec
+  DelegationEntryReport
 } from "./_models";

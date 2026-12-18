@@ -1,0 +1,86 @@
+{
+  "$defs": {
+    "Upkeep": {
+      "description": "How a vaulted credential stays alive over time.",
+      "enum": [
+        "nothing",
+        "itself",
+        "source"
+      ],
+      "title": "Upkeep",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Summary of one provider credential active under a site delegation.",
+  "properties": {
+    "account": {
+      "description": "Account identifier shared under this delegation.",
+      "minLength": 1,
+      "title": "Account",
+      "type": "string"
+    },
+    "credential_id": {
+      "description": "Vault credential entry identifier.",
+      "minLength": 1,
+      "title": "Credential Id",
+      "type": "string"
+    },
+    "expires_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional ISO-8601 UTC expiration timestamp of the site copy.",
+      "title": "Expires At"
+    },
+    "minted_provider_ref": {
+      "default": "",
+      "description": "Provider-side token reference when minted on demand, empty for copied secrets.",
+      "title": "Minted Provider Ref",
+      "type": "string"
+    },
+    "probe": {
+      "default": "ok",
+      "description": "Latest observed probe status for this provider on the site.",
+      "enum": [
+        "ok",
+        "rejected",
+        "unreachable",
+        "skipped"
+      ],
+      "title": "Probe",
+      "type": "string"
+    },
+    "provider": {
+      "description": "Catalog provider identifier.",
+      "minLength": 1,
+      "title": "Provider",
+      "type": "string"
+    },
+    "provider_title": {
+      "description": "Human-readable provider name.",
+      "minLength": 1,
+      "title": "Provider Title",
+      "type": "string"
+    },
+    "upkeep": {
+      "$ref": "#/$defs/Upkeep",
+      "description": "How this delegated credential stays alive."
+    }
+  },
+  "required": [
+    "provider",
+    "provider_title",
+    "credential_id",
+    "account",
+    "upkeep"
+  ],
+  "title": "DelegationProviderSummary",
+  "type": "object"
+}

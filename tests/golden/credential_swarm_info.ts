@@ -6,12 +6,5 @@
  */
 
 export type {
-  Grant,
-  GrantBlock,
-  GrantBudget,
-  GrantLifetime,
-  GrantPermission,
-  GrantSummary,
-  IssueGrantResponse,
-  SlotRange
+  CredentialSwarmInfo
 } from "./_models";

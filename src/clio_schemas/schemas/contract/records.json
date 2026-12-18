@@ -4432,10 +4432,6 @@
         "allow_env_credential_seeding": false,
         "require_revoke_on_signout": true,
         "allow_remote_grant_forwarding": true,
-        "allowed_issuer_locations": [
-          "in_process_local",
-          "laptop_relay"
-        ],
         "max_remote_grant_ttl_s": 14400
       }
     },
@@ -4466,6 +4462,31 @@
         "locked": false,
         "policy_locked": false,
         "detail": ""
+      }
+    },
+    {
+      "model": "CredentialLocationInfo",
+      "id": "CredentialLocationInfo/os-keyring-with-swarm",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "backend": "os_keyring",
+        "store_label": "Windows Credential Manager",
+        "scope": "vault/github/octocat",
+        "locked": false,
+        "policy_locked": false,
+        "detail": "",
+        "swarm": {
+          "provider_id": "github",
+          "provider_title": "GitHub",
+          "state": "renews_itself",
+          "enabled": true,
+          "can_toggle": true,
+          "until": null,
+          "duration_seconds": null,
+          "reason_code": null,
+          "reason": ""
+        }
       }
     },
     {
@@ -4627,10 +4648,6 @@
             "allow_env_credential_seeding": false,
             "require_revoke_on_signout": true,
             "allow_remote_grant_forwarding": true,
-            "allowed_issuer_locations": [
-              "in_process_local",
-              "laptop_relay"
-            ],
             "max_remote_grant_ttl_s": 14400
           }
         },
@@ -4730,10 +4747,6 @@
               "allow_env_credential_seeding": false,
               "require_revoke_on_signout": true,
               "allow_remote_grant_forwarding": true,
-              "allowed_issuer_locations": [
-                "in_process_local",
-                "laptop_relay"
-              ],
               "max_remote_grant_ttl_s": 14400
             }
           },
@@ -4946,440 +4959,552 @@
       }
     },
     {
-      "model": "Grant",
-      "id": "Grant/single-holder-github",
+      "model": "CredentialSwarmInfo",
+      "id": "CredentialSwarmInfo/renews-itself",
       "source": "reconstructed",
       "valid": true,
       "payload": {
-        "schema_version": "clio.grant.v1",
-        "grant_id": "grt_01j9k8m2n3p4q5r6s7t8u9v0",
-        "issuer_id": "issuer_laptop_01",
-        "issuer_public_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-        "accountable": "person:seat_01",
-        "approved_by": "person:seat_01",
-        "target_site": "ares",
-        "issued_at": "2026-12-15T00:00:00Z",
-        "blocks": [
+        "provider_id": "globus",
+        "provider_title": "Globus",
+        "state": "renews_itself",
+        "enabled": true,
+        "can_toggle": true,
+        "until": null,
+        "duration_seconds": null,
+        "reason_code": null,
+        "reason": ""
+      }
+    },
+    {
+      "model": "CredentialSwarmInfo",
+      "id": "CredentialSwarmInfo/off-claude-terms",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "provider_id": "claude_code",
+        "provider_title": "Claude",
+        "state": "off",
+        "enabled": false,
+        "can_toggle": false,
+        "until": null,
+        "duration_seconds": null,
+        "reason_code": "claude_terms",
+        "reason": "Claude sign-ins stay on this computer."
+      }
+    },
+    {
+      "model": "CredentialSwarmInfo",
+      "id": "CredentialSwarmInfo/bad-state",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "provider_id": "github",
+        "provider_title": "GitHub",
+        "state": "forever",
+        "enabled": true,
+        "can_toggle": true
+      }
+    },
+    {
+      "model": "CredentialInfo",
+      "id": "CredentialInfo/github-signed-in",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "github/octocat",
+        "provider": "github",
+        "provider_title": "GitHub",
+        "kind": "oauth_token",
+        "account": "octocat",
+        "resource": null,
+        "upkeep": "itself",
+        "expires_at": "2026-12-19T00:00:00Z",
+        "renew_until": "2027-06-18T00:00:00Z",
+        "origin": {
+          "kind": "signed_in"
+        },
+        "rejected_at": null,
+        "updated_at": "2026-12-18T12:00:00Z",
+        "lease_until": null,
+        "leased_from": [],
+        "location": {
+          "backend": "os_keyring",
+          "store_label": "Windows Credential Manager",
+          "scope": "vault/github/octocat",
+          "locked": false,
+          "policy_locked": false,
+          "detail": "",
+          "swarm": {
+            "provider_id": "github",
+            "provider_title": "GitHub",
+            "state": "renews_until",
+            "enabled": true,
+            "can_toggle": true,
+            "until": "2027-06-18T00:00:00Z",
+            "duration_seconds": null,
+            "reason_code": null,
+            "reason": ""
+          }
+        }
+      }
+    },
+    {
+      "model": "CredentialInfo",
+      "id": "CredentialInfo/globus-delegated",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "globus/researcher@example.edu/transfer.api.globus.org",
+        "provider": "globus",
+        "provider_title": "Globus",
+        "kind": "oauth_token",
+        "account": "researcher@example.edu",
+        "resource": "transfer.api.globus.org",
+        "upkeep": "source",
+        "expires_at": "2026-12-18T16:00:00Z",
+        "renew_until": null,
+        "origin": {
+          "kind": "delegated",
+          "vault_id": "vault_laptop_01",
+          "vault_label": "Laptop"
+        },
+        "rejected_at": null,
+        "updated_at": "2026-12-18T12:00:00Z",
+        "lease_until": "2026-12-19T12:00:00Z",
+        "leased_from": [
           {
-            "block_index": 0,
-            "permissions": [
-              {
-                "resource": "github:repo/iowarp/clio-agent",
-                "actions": [
-                  "contents:read",
-                  "issues:read"
-                ]
+            "id": "vault_laptop_01",
+            "label": "Laptop",
+            "role": "home"
+          }
+        ],
+        "location": null
+      }
+    },
+    {
+      "model": "CredentialInfo",
+      "id": "CredentialInfo/invalid-upkeep",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "github/octocat",
+        "provider": "github",
+        "provider_title": "GitHub",
+        "kind": "oauth_token",
+        "account": "octocat",
+        "upkeep": "magic",
+        "origin": {
+          "kind": "signed_in"
+        },
+        "updated_at": "2026-12-18T12:00:00Z"
+      }
+    },
+    {
+      "model": "DelegationItemPlan",
+      "id": "DelegationItemPlan/github-copy",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "provider": "github",
+        "provider_title": "GitHub",
+        "credential_id": "github/octocat",
+        "account": "octocat",
+        "kind": "oauth_token",
+        "upkeep": "itself",
+        "mode": "copy",
+        "reused_existing": false,
+        "expires_at": "2026-12-19T00:00:00Z",
+        "renew_until": "2027-06-18T00:00:00Z",
+        "duration_seconds": null,
+        "swarm": {
+          "provider_id": "github",
+          "provider_title": "GitHub",
+          "state": "renews_until",
+          "enabled": true,
+          "can_toggle": true,
+          "until": "2027-06-18T00:00:00Z",
+          "duration_seconds": null,
+          "reason_code": null,
+          "reason": ""
+        }
+      }
+    },
+    {
+      "model": "ExcludedProviderPlan",
+      "id": "ExcludedProviderPlan/claude-terms",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "provider": "claude_code",
+        "provider_title": "Claude",
+        "reason_code": "claude_terms",
+        "reason": "Claude sign-ins stay on this computer.",
+        "swarm": {
+          "provider_id": "claude_code",
+          "provider_title": "Claude",
+          "state": "off",
+          "enabled": false,
+          "can_toggle": false,
+          "until": null,
+          "duration_seconds": null,
+          "reason_code": "claude_terms",
+          "reason": "Claude sign-ins stay on this computer."
+        }
+      }
+    },
+    {
+      "model": "SiteTargetStatus",
+      "id": "SiteTargetStatus/ares-supported",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "site_id": "ares",
+        "site_label": "Ares Cluster",
+        "supported": true,
+        "vault_dir": "/home/user/.config/clio-agent/vault",
+        "store_kind": "owner_file",
+        "problem_code": null,
+        "problem": ""
+      }
+    },
+    {
+      "model": "DelegationPlan",
+      "id": "DelegationPlan/ares-launch",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "plan_id": "plan_01j9k8m2n3p4",
+        "sites": [
+          {
+            "site_id": "ares",
+            "site_label": "Ares Cluster",
+            "supported": true,
+            "vault_dir": "/home/user/.config/clio-agent/vault",
+            "store_kind": "owner_file",
+            "problem_code": null,
+            "problem": ""
+          }
+        ],
+        "items": [
+          {
+            "provider": "github",
+            "provider_title": "GitHub",
+            "credential_id": "github/octocat",
+            "account": "octocat",
+            "kind": "oauth_token",
+            "upkeep": "itself",
+            "mode": "copy",
+            "reused_existing": false,
+            "expires_at": "2026-12-19T00:00:00Z",
+            "renew_until": "2027-06-18T00:00:00Z",
+            "duration_seconds": null,
+            "swarm": {
+              "provider_id": "github",
+              "provider_title": "GitHub",
+              "state": "renews_until",
+              "enabled": true,
+              "can_toggle": true,
+              "until": "2027-06-18T00:00:00Z",
+              "duration_seconds": null,
+              "reason_code": null,
+              "reason": ""
+            }
+          }
+        ],
+        "excluded": [
+          {
+            "provider": "claude_code",
+            "provider_title": "Claude",
+            "reason_code": "claude_terms",
+            "reason": "Claude sign-ins stay on this computer.",
+            "swarm": {
+              "provider_id": "claude_code",
+              "provider_title": "Claude",
+              "state": "off",
+              "enabled": false,
+              "can_toggle": false,
+              "until": null,
+              "duration_seconds": null,
+              "reason_code": "claude_terms",
+              "reason": "Claude sign-ins stay on this computer."
+            }
+          }
+        ],
+        "lease_until": "2026-12-19T12:00:00Z",
+        "until_recalled": false,
+        "lease_shortened_by_policy": false,
+        "max_lease_until": "2026-12-25T12:00:00Z",
+        "requires_approval": true,
+        "ask_mode": "every_launch",
+        "suggested_ask_mode": "once_per_site"
+      }
+    },
+    {
+      "model": "DelegationPlan",
+      "id": "DelegationPlan/unknown-ask-mode",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "plan_id": "plan_01j9k8m2n3p4",
+        "sites": [],
+        "items": [],
+        "ask_mode": "sometimes"
+      }
+    },
+    {
+      "model": "PendingDelegationPrompt",
+      "id": "PendingDelegationPrompt/ares-approval",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "request_id": "dlgreq_01j9k8m2n3p4",
+        "created_at": "2026-12-18T12:00:00Z",
+        "plan": {
+          "plan_id": "plan_01j9k8m2n3p4",
+          "sites": [
+            {
+              "site_id": "ares",
+              "site_label": "Ares Cluster",
+              "supported": true,
+              "vault_dir": "/home/user/.config/clio-agent/vault",
+              "store_kind": "owner_file",
+              "problem_code": null,
+              "problem": ""
+            }
+          ],
+          "items": [
+            {
+              "provider": "github",
+              "provider_title": "GitHub",
+              "credential_id": "github/octocat",
+              "account": "octocat",
+              "kind": "oauth_token",
+              "upkeep": "itself",
+              "mode": "copy",
+              "reused_existing": false,
+              "expires_at": "2026-12-19T00:00:00Z",
+              "renew_until": "2027-06-18T00:00:00Z",
+              "duration_seconds": null,
+              "swarm": {
+                "provider_id": "github",
+                "provider_title": "GitHub",
+                "state": "renews_until",
+                "enabled": true,
+                "can_toggle": true,
+                "until": "2027-06-18T00:00:00Z",
+                "duration_seconds": null,
+                "reason_code": null,
+                "reason": ""
               }
-            ],
-            "holder_slots": {
-              "start": 0,
-              "end": 1
-            },
-            "budget": {
-              "max_cost_micro_usd": null,
-              "max_tokens": null,
-              "max_requests": 100
-            },
-            "lifetime": {
-              "active_compute_cap_s": 3600,
-              "calendar_expires_at": "2026-12-15T04:00:00Z"
-            },
-            "epoch": 0,
-            "max_delegation_depth": 1,
-            "next_public_key_b64": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-            "signature_b64": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+            }
+          ],
+          "excluded": [],
+          "lease_until": "2026-12-19T12:00:00Z",
+          "until_recalled": false,
+          "lease_shortened_by_policy": false,
+          "max_lease_until": null,
+          "requires_approval": true,
+          "ask_mode": "every_launch",
+          "suggested_ask_mode": "once_per_site"
+        },
+        "session_id": "sess_01",
+        "run_label": "Ares benchmark sweep"
+      }
+    },
+    {
+      "model": "DelegationEntryReport",
+      "id": "DelegationEntryReport/github-ok",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "github/octocat",
+        "provider": "github",
+        "stored": true,
+        "kept_existing_longer_lived": false,
+        "probe": "ok",
+        "http_status": 200,
+        "expires_at": "2026-12-19T00:00:00Z",
+        "detail": ""
+      }
+    },
+    {
+      "model": "ReceiveReport",
+      "id": "ReceiveReport/ares-received",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "delegation_id": "dlg_01j9k8m2n3p4",
+        "site_vault": {
+          "id": "vault_ares_01",
+          "label": "Ares Cluster",
+          "role": "site"
+        },
+        "swept_count": 1,
+        "entries": [
+          {
+            "id": "github/octocat",
+            "provider": "github",
+            "stored": true,
+            "kept_existing_longer_lived": false,
+            "probe": "ok",
+            "http_status": 200,
+            "expires_at": "2026-12-19T00:00:00Z",
+            "detail": ""
           }
         ]
       }
     },
     {
-      "model": "GrantSummary",
-      "id": "GrantSummary/active-remote",
+      "model": "DelegationProviderSummary",
+      "id": "DelegationProviderSummary/github-active",
       "source": "reconstructed",
       "valid": true,
       "payload": {
-        "grant_id": "grt_01j9k8m2n3p4q5r6s7t8u9v0",
-        "status": "active",
-        "accountable": "person:seat_01",
-        "approved_by": "person:seat_01",
-        "issuer_location": "laptop_relay",
-        "target_site": "ares",
+        "provider": "github",
+        "provider_title": "GitHub",
+        "credential_id": "github/octocat",
+        "account": "octocat",
+        "upkeep": "itself",
+        "minted_provider_ref": "",
+        "expires_at": "2026-12-19T00:00:00Z",
+        "probe": "ok"
+      }
+    },
+    {
+      "model": "Delegation",
+      "id": "Delegation/ares-working",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "dlg_01j9k8m2n3p4",
+        "site_id": "ares",
+        "site_label": "Ares Cluster",
+        "from_vault": {
+          "id": "vault_laptop_01",
+          "label": "Laptop",
+          "role": "home"
+        },
         "providers": [
+          {
+            "provider": "github",
+            "provider_title": "GitHub",
+            "credential_id": "github/octocat",
+            "account": "octocat",
+            "upkeep": "itself",
+            "minted_provider_ref": "",
+            "expires_at": "2026-12-19T00:00:00Z",
+            "probe": "ok"
+          }
+        ],
+        "lease_until": "2026-12-19T12:00:00Z",
+        "until_recalled": false,
+        "state": "working",
+        "needs_home_by": null,
+        "attention_provider": null,
+        "last_error_code": "",
+        "last_error": "",
+        "created_at": "2026-12-18T12:00:00Z",
+        "updated_at": "2026-12-18T12:05:00Z",
+        "ended_at": null
+      }
+    },
+    {
+      "model": "Delegation",
+      "id": "Delegation/invalid-state",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "dlg_01j9k8m2n3p4",
+        "site_id": "ares",
+        "site_label": "Ares Cluster",
+        "from_vault": {
+          "id": "vault_laptop_01",
+          "label": "Laptop",
+          "role": "home"
+        },
+        "providers": [],
+        "state": "paused",
+        "created_at": "2026-12-18T12:00:00Z",
+        "updated_at": "2026-12-18T12:05:00Z"
+      }
+    },
+    {
+      "model": "RecallResult",
+      "id": "RecallResult/ares-recalled",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "delegation_id": "dlg_01j9k8m2n3p4",
+        "site_id": "ares",
+        "site_reached": true,
+        "entries_released": 1,
+        "minted_deleted": [],
+        "sessions_revoked": [],
+        "copied_still_valid": [
           "github"
         ],
-        "permissions": [
-          {
-            "resource": "github:repo/iowarp/clio-agent",
-            "actions": [
-              "contents:read"
-            ]
-          }
-        ],
-        "holder_slots": {
-          "start": 0,
-          "end": 1
+        "manage_urls": {
+          "github": "https://github.com/settings/applications"
         },
-        "budget": {
-          "max_cost_micro_usd": null,
-          "max_tokens": null,
-          "max_requests": 100
-        },
-        "lifetime": {
-          "active_compute_cap_s": 3600,
-          "calendar_expires_at": "2026-12-15T04:00:00Z"
-        },
-        "epoch": 0,
-        "max_delegation_depth": 1,
-        "issued_at": "2026-12-15T00:00:00Z",
-        "revoked_at": null,
-        "revocation_reason": "",
-        "last_used_at": null,
-        "requests_used": 0
-      }
-    },
-    {
-      "model": "ProviderAuthSpec",
-      "id": "ProviderAuthSpec/globus-delegated",
-      "source": "reconstructed",
-      "valid": true,
-      "payload": {
-        "provider_id": "globus",
-        "display_name": "Globus",
-        "mode": "delegated_token",
-        "allowed_issuer_locations": [
-          "in_process_local",
-          "laptop_relay"
-        ],
-        "max_holders": 1,
-        "default_ttl_s": 3600,
-        "max_ttl_s": 14400,
-        "mint_coalescing": "per_grant_scope",
-        "resource_prefixes": [
-          "globus:"
-        ],
-        "secret_store_prefix": "storage-oauth/globus/",
-        "disallow_reason": ""
-      }
-    },
-    {
-      "model": "IssuerError",
-      "id": "IssuerError/grant-revoked",
-      "source": "reconstructed",
-      "valid": true,
-      "payload": {
-        "code": "grant_revoked",
-        "message": "Grant was revoked by the user.",
-        "retryable": false,
-        "detail": {
-          "grant_id": "grt_01j9k8m2n3p4q5r6s7t8u9v0"
-        }
-      }
-    },
-    {
-      "model": "IssueGrantRequest",
-      "id": "IssueGrantRequest/ares-github",
-      "source": "reconstructed",
-      "valid": true,
-      "payload": {
-        "accountable": "person:seat_01",
-        "approved_by": "person:seat_01",
-        "target_site": "ares",
-        "permissions": [
-          {
-            "resource": "github:repo/iowarp/clio-agent",
-            "actions": [
-              "contents:read"
-            ]
-          }
-        ],
-        "holder_slots": {
-          "start": 0,
-          "end": 1
-        },
-        "budget": {
-          "max_cost_micro_usd": null,
-          "max_tokens": null,
-          "max_requests": 100
-        },
-        "lifetime": {
-          "active_compute_cap_s": 3600,
-          "calendar_expires_at": "2026-12-15T04:00:00Z"
-        },
-        "epoch": 0,
-        "max_delegation_depth": 1,
-        "leaf_public_key_b64": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-        "grant_id": null
-      }
-    },
-    {
-      "model": "IssueGrantResponse",
-      "id": "IssueGrantResponse/ares-github",
-      "source": "reconstructed",
-      "valid": true,
-      "payload": {
-        "grant": {
-          "schema_version": "clio.grant.v1",
-          "grant_id": "grt_01j9k8m2n3p4q5r6s7t8u9v0",
-          "issuer_id": "issuer_laptop_01",
-          "issuer_public_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-          "accountable": "person:seat_01",
-          "approved_by": "person:seat_01",
-          "target_site": "ares",
-          "issued_at": "2026-12-15T00:00:00Z",
-          "blocks": [
-            {
-              "block_index": 0,
-              "permissions": [
-                {
-                  "resource": "github:repo/iowarp/clio-agent",
-                  "actions": [
-                    "contents:read",
-                    "issues:read"
-                  ]
-                }
-              ],
-              "holder_slots": {
-                "start": 0,
-                "end": 1
-              },
-              "budget": {
-                "max_cost_micro_usd": null,
-                "max_tokens": null,
-                "max_requests": 100
-              },
-              "lifetime": {
-                "active_compute_cap_s": 3600,
-                "calendar_expires_at": "2026-12-15T04:00:00Z"
-              },
-              "epoch": 0,
-              "max_delegation_depth": 1,
-              "next_public_key_b64": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-              "signature_b64": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
-            }
-          ]
-        },
-        "issuer_location": "laptop_relay",
-        "summary": {
-          "grant_id": "grt_01j9k8m2n3p4q5r6s7t8u9v0",
-          "status": "active",
-          "accountable": "person:seat_01",
-          "approved_by": "person:seat_01",
-          "issuer_location": "laptop_relay",
-          "target_site": "ares",
-          "providers": [
-            "github"
-          ],
-          "permissions": [
-            {
-              "resource": "github:repo/iowarp/clio-agent",
-              "actions": [
-                "contents:read"
-              ]
-            }
-          ],
-          "holder_slots": {
-            "start": 0,
-            "end": 1
-          },
-          "budget": {
-            "max_cost_micro_usd": null,
-            "max_tokens": null,
-            "max_requests": 100
-          },
-          "lifetime": {
-            "active_compute_cap_s": 3600,
-            "calendar_expires_at": "2026-12-15T04:00:00Z"
-          },
-          "epoch": 0,
-          "max_delegation_depth": 1,
-          "issued_at": "2026-12-15T00:00:00Z",
-          "revoked_at": null,
-          "revocation_reason": "",
-          "last_used_at": null,
-          "requests_used": 0
-        }
-      }
-    },
-    {
-      "model": "AcquireCredentialRequest",
-      "id": "AcquireCredentialRequest/github-read",
-      "source": "reconstructed",
-      "valid": true,
-      "payload": {
-        "grant": {
-          "schema_version": "clio.grant.v1",
-          "grant_id": "grt_01j9k8m2n3p4q5r6s7t8u9v0",
-          "issuer_id": "issuer_laptop_01",
-          "issuer_public_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-          "accountable": "person:seat_01",
-          "approved_by": "person:seat_01",
-          "target_site": "ares",
-          "issued_at": "2026-12-15T00:00:00Z",
-          "blocks": [
-            {
-              "block_index": 0,
-              "permissions": [
-                {
-                  "resource": "github:repo/iowarp/clio-agent",
-                  "actions": [
-                    "contents:read",
-                    "issues:read"
-                  ]
-                }
-              ],
-              "holder_slots": {
-                "start": 0,
-                "end": 1
-              },
-              "budget": {
-                "max_cost_micro_usd": null,
-                "max_tokens": null,
-                "max_requests": 100
-              },
-              "lifetime": {
-                "active_compute_cap_s": 3600,
-                "calendar_expires_at": "2026-12-15T04:00:00Z"
-              },
-              "epoch": 0,
-              "max_delegation_depth": 1,
-              "next_public_key_b64": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
-              "signature_b64": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
-            }
-          ]
-        },
-        "proof": {
-          "nonce": "nonce_01j9k8m2n3p4",
-          "timestamp": "2026-12-15T00:05:00Z",
-          "signature_b64": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
-        },
-        "resource": "github:repo/iowarp/clio-agent",
-        "actions": [
-          "contents:read"
-        ],
-        "min_ttl_s": 300,
-        "provider_id": "github",
-        "resource_server": null
-      }
-    },
-    {
-      "model": "AcquireCredentialResponse",
-      "id": "AcquireCredentialResponse/github-bearer",
-      "source": "reconstructed",
-      "valid": true,
-      "payload": {
-        "provider_id": "github",
-        "mode": "delegated_token",
-        "endpoint": "https://api.github.com",
-        "credential": "ghu_example_short_lived_token",
-        "credential_type": "bearer",
-        "expires_at": "2026-12-15T01:05:00Z",
-        "grant_id": "grt_01j9k8m2n3p4q5r6s7t8u9v0",
-        "epoch": 0,
-        "headers": {
-          "Accept": "application/vnd.github+json"
-        }
-      }
-    },
-    {
-      "model": "RevokeGrantRequest",
-      "id": "RevokeGrantRequest/user-revoked",
-      "source": "reconstructed",
-      "valid": true,
-      "payload": {
-        "grant_id": "grt_01j9k8m2n3p4q5r6s7t8u9v0",
-        "reason": "user_revoked",
-        "revoke_upstream": true
-      }
-    },
-    {
-      "model": "RevokeGrantResponse",
-      "id": "RevokeGrantResponse/revoked",
-      "source": "reconstructed",
-      "valid": true,
-      "payload": {
-        "grant_id": "grt_01j9k8m2n3p4q5r6s7t8u9v0",
-        "revoked": true,
-        "revoked_at": "2026-12-15T00:30:00Z",
-        "upstream_revoked": 1,
         "detail": ""
       }
     },
     {
-      "model": "GrantRevokedPush",
-      "id": "GrantRevokedPush/ares-revoked",
+      "model": "SignOutResult",
+      "id": "SignOutResult/globus-signed-out",
       "source": "reconstructed",
       "valid": true,
       "payload": {
-        "kind": "grant_revoked",
-        "grant_id": "grt_01j9k8m2n3p4q5r6s7t8u9v0",
-        "revoked_at": "2026-12-15T00:30:00Z",
-        "reason": "user_revoked",
-        "target_site": "ares"
-      }
-    },
-    {
-      "model": "IssuerWireFrame",
-      "id": "IssuerWireFrame/revoke-request",
-      "source": "reconstructed",
-      "valid": true,
-      "payload": {
-        "schema_version": "clio.issuer.v1",
-        "frame_type": "request",
-        "correlation_id": "corr_01",
-        "method": "revoke",
-        "push_kind": null,
-        "ok": true,
-        "payload": {
-          "grant_id": "grt_01j9k8m2n3p4q5r6s7t8u9v0",
-          "reason": "user_revoked",
-          "revoke_upstream": true
-        },
-        "error": null
-      }
-    },
-    {
-      "model": "IssuerWireFrame",
-      "id": "IssuerWireFrame/grant-revoked-push",
-      "source": "reconstructed",
-      "valid": true,
-      "payload": {
-        "schema_version": "clio.issuer.v1",
-        "frame_type": "push",
-        "correlation_id": "",
-        "method": null,
-        "push_kind": "grant_revoked",
-        "ok": true,
-        "payload": {
-          "kind": "grant_revoked",
-          "grant_id": "grt_01j9k8m2n3p4q5r6s7t8u9v0",
-          "revoked_at": "2026-12-15T00:30:00Z",
-          "reason": "user_revoked",
-          "target_site": "ares"
-        },
-        "error": null
-      }
-    },
-    {
-      "model": "IssuerWireFrame",
-      "id": "IssuerWireFrame/error-response",
-      "source": "reconstructed",
-      "valid": true,
-      "payload": {
-        "schema_version": "clio.issuer.v1",
-        "frame_type": "response",
-        "correlation_id": "corr_02",
-        "method": "acquire_credential",
-        "push_kind": null,
-        "ok": false,
-        "payload": {},
-        "error": {
-          "code": "grant_revoked",
-          "message": "Grant was revoked by the user.",
-          "retryable": false,
-          "detail": {
-            "grant_id": "grt_01j9k8m2n3p4q5r6s7t8u9v0"
-          }
+        "credential_id": "globus/researcher@example.edu",
+        "provider": "globus",
+        "recalled_sites": [
+          "ares"
+        ],
+        "pending_recall_sites": [],
+        "revocation": {
+          "provider": "globus",
+          "status": "revoked",
+          "local_purged": true,
+          "tokens_revoked": 2,
+          "manage_url": null,
+          "detail": ""
         }
+      }
+    },
+    {
+      "model": "VaultErrorPayload",
+      "id": "VaultErrorPayload/ambiguous-account",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "code": "ambiguous_account",
+        "provider": "github",
+        "account": "",
+        "resource": null,
+        "message": "Multiple GitHub accounts are signed in; specify which account to use.",
+        "home_vaults": [
+          {
+            "id": "vault_laptop_01",
+            "label": "Laptop",
+            "role": "home"
+          }
+        ],
+        "accounts": [
+          "octocat",
+          "work-octocat"
+        ],
+        "manage_url": null
+      }
+    },
+    {
+      "model": "VaultErrorPayload",
+      "id": "VaultErrorPayload/unknown-code",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "code": "unknown_error",
+        "provider": "github",
+        "message": "Something went wrong."
       }
     }
   ]

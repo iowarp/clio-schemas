@@ -6,9 +6,6 @@
  */
 
 export type {
-  GrantBudget,
-  GrantLifetime,
-  GrantPermission,
-  IssueGrantRequest,
-  SlotRange
+  DelegationProviderSummary,
+  Upkeep
 } from "./_models";

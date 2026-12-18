@@ -1,0 +1,73 @@
+{
+  "additionalProperties": false,
+  "description": "Readiness and vault capability status for one target site in a delegation plan.",
+  "properties": {
+    "problem": {
+      "default": "",
+      "description": "Optional plain-language explanation of the site problem.",
+      "title": "Problem",
+      "type": "string"
+    },
+    "problem_code": {
+      "anyOf": [
+        {
+          "enum": [
+            "site_unsupported",
+            "clio_missing",
+            "clio_outdated",
+            "policy_blocked",
+            "unreachable",
+            "needs_sign_in"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional structured problem code when supported is False or action is needed.",
+      "title": "Problem Code"
+    },
+    "site_id": {
+      "description": "Stable target site identifier.",
+      "minLength": 1,
+      "title": "Site Id",
+      "type": "string"
+    },
+    "site_label": {
+      "description": "Human-readable target site name.",
+      "minLength": 1,
+      "title": "Site Label",
+      "type": "string"
+    },
+    "store_kind": {
+      "default": "owner_file",
+      "description": "Vault storage backend used on the target site.",
+      "enum": [
+        "owner_file",
+        "os_keyring"
+      ],
+      "title": "Store Kind",
+      "type": "string"
+    },
+    "supported": {
+      "default": true,
+      "description": "True when this target site can receive a token-vault bundle.",
+      "title": "Supported",
+      "type": "boolean"
+    },
+    "vault_dir": {
+      "default": "",
+      "description": "Non-secret vault directory path on the target site when known.",
+      "title": "Vault Dir",
+      "type": "string"
+    }
+  },
+  "required": [
+    "site_id",
+    "site_label"
+  ],
+  "title": "SiteTargetStatus",
+  "type": "object"
+}
