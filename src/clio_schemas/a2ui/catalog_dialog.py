@@ -56,6 +56,7 @@ _TAB_DEF: dict[str, Any] = {
         "id": _NAME,
         "title": _NAME,
         "icon": {**_TEXT, "description": "An icon name. Narrow dialogs show only the icons."},
+        "tooltip": _TEXT,
         "child": {**_CHILD, "description": "The component the tab shows."},
     },
     "required": ["id", "title", "child"],
@@ -97,6 +98,13 @@ _DIALOG_SCHEMA: dict[str, Any] = {
                     "items": {"$ref": "#/$defs/DialogTab"},
                 },
                 "activeTab": {**_BINDING, "description": "The id of the tab shown."},
+                "onTabChange": {
+                    **_ACTION,
+                    "description": (
+                        "Fired when the person switches tabs, with {tab, value} merged into "
+                        "context."
+                    ),
+                },
                 "rail": {
                     "type": "object",
                     "properties": {
@@ -123,7 +131,7 @@ _DIALOG_SCHEMA: dict[str, Any] = {
                         "tone": {"type": "string", "enum": list(DIALOG_STATUS_TONES)},
                         "text": _NAME,
                         "detail": _TEXT,
-                        "action": _button(),
+                        "action": _button(icon=_TEXT, tooltip=_TEXT),
                     },
                     "required": ["tone", "text"],
                     "additionalProperties": False,
@@ -132,6 +140,10 @@ _DIALOG_SCHEMA: dict[str, Any] = {
                 "test": {
                     **_button(keyboard=_TEXT),
                     "description": "At the footer's start. Ctrl+Shift+Enter presses it.",
+                },
+                "back": {
+                    **_button(),
+                    "description": "Secondary navigation button at the footer's start.",
                 },
                 "cancel": {
                     "type": "object",
@@ -146,6 +158,14 @@ _DIALOG_SCHEMA: dict[str, Any] = {
                 "confirm": {
                     **_button(tone={"type": "string", "enum": list(DIALOG_CONFIRM_TONES)}),
                     "description": "The main button. Ctrl+Enter presses it.",
+                },
+                "footerNote": {
+                    **_TEXT,
+                    "description": "Quiet inline guidance line shown in the footer.",
+                },
+                "alert": {
+                    "type": "boolean",
+                    "description": "Uses alertdialog semantics for destructive confirmations.",
                 },
                 "onClose": {
                     **_ACTION,
@@ -238,7 +258,16 @@ _PICKER_SCHEMA: dict[str, Any] = {
                     **_TEXT,
                     "description": "A search box's placeholder; no search box when absent.",
                 },
+                "help": {**_TEXT, "description": "One line of explanation under the label."},
                 "hint": _TEXT,
+                "hiddenNote": {
+                    **_TEXT,
+                    "description": "Note explaining items filtered out or hidden by default.",
+                },
+                "rowActionLabel": {
+                    **_NAME,
+                    "description": "Trailing action button label shown on each row.",
+                },
                 "error": {**_TEXT, "description": "A problem with the pick, shown beneath."},
                 "value": {
                     **_BINDING,

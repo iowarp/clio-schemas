@@ -672,6 +672,9 @@ class ChartComponent(_ComponentBase):
 from clio_schemas.a2ui.v0_9_1.choice_components import (  # noqa: E402
     CHOICE_COMPONENT_MODELS as _CHOICE_MODELS,
 )
+from clio_schemas.a2ui.v0_9_1.content_components import (  # noqa: E402
+    CONTENT_COMPONENT_MODELS as _CONTENT_MODELS,
+)
 from clio_schemas.a2ui.v0_9_1.dialog_components import (  # noqa: E402
     DIALOG_COMPONENT_MODELS as _DIALOG_MODELS,
 )
@@ -725,4 +728,5 @@ COMPONENT_MODELS: tuple[type[BaseModel], ...] = (
     *_FIELD_MODELS,
     *_CHOICE_MODELS,
     *_DIALOG_MODELS,
+    *_CONTENT_MODELS,
 )

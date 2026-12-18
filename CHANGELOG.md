@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+## [0.9.12] - 2026-12-18
+
+### Added
+
+- `clio-workspace/v1` kernel components (`catalog.json`, `catalog.clio.json`, `instructions.md`,
+  and pydantic models in `clio_schemas.a2ui.v0_9_1.content_components`):
+  - `clio.step-list.v1` (live numbered check/connection steps with Stop control and inline prompts).
+  - `clio.markdown.v1` (read-only Markdown document, inline `markdown` or artifact `dataUri`).
+  - `clio.fact-groups.v1` (grouped plain-language facts with secondary technical terms and provenance).
+- Promoted extended kernel props across `clio-workspace/v1` matching `gact-tui`'s renderer bounds:
+  - `Tabs`: `tabs[].id`, `tabs[].icon`, `tabs[].tooltip`, `onTabChange`.
+  - `TextField`: `help`, `placeholder`.
+  - `ChoicePicker`: `help`.
+  - `Button`: `tooltip`, `tone` (`default` | `destructive`).
+  - `clio.picker.v1`: `help`, `hiddenNote`, `rowActionLabel`.
+  - `clio.choice-table.v1`: `rowActionsStyle` (`menu` | `icons`), `ChoiceMenuItem.icon`, `ChoiceMenuItem.tooltip`.
+  - `clio.dialog.v1`: `tabs` `maxItems` raised to `8`, `DialogTab.tooltip`, `onTabChange`, `back`,
+    `footerNote`, `alert`, and `status.action.{icon, tooltip}`.
+
 ## [0.9.11] - 2026-12-14
 
 ### Added

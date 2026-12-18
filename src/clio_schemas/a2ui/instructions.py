@@ -213,7 +213,9 @@ helps, a `description`, an `icon` (camelCase, from the catalog's list) and a
 list in `inherited`. A row's `options` (`{"protocol": ["ssh"]}`) narrows a
 column to some of its values for that row. A pick fires `onChoose` with
 `{row, column, value}` in its context; apply it and re-send the surface.
-`rowMenu` and `add` are further actions. `rows` is inline or a binding such as
+`rowMenu` and `add` are further actions; set `rowActionsStyle: "icons"` (with
+`icon` and `tooltip` on menu items) to render row actions as inline icon
+buttons instead of an overflow menu. `rows` is inline or a binding such as
 `{"path": "/items"}`:
 `{"id": "c1", "component": "clio.choice-table.v1", "label": "Endpoints", \
 "columns": [{"id": "access", "title": "Access", "options": [{"value": "open", \
@@ -223,22 +225,25 @@ column to some of its values for that row. A pick fires `onChoose` with
 
 **Dialog** — `clio.dialog.v1` is a modal the person opens from a `trigger`
 (the id of a component drawn in place, such as a `Button`) or that you open by
-setting its `open` binding to true. Its body is one `content` component, or
-`tabs` whose `child` ids each name a component, with `activeTab` bound to the
-shown tab's id. `rail` shows numbered steps, `status` one line above the
-footer, and the footer holds `test`, `cancel` and `confirm` actions. A `cancel`
-without an action, Escape and the close button fire `onClose`:
+setting its `open` binding to true. Its body is one `content` component, or up
+to 8 `tabs` whose `child` ids each name a component, with `activeTab` bound to
+the shown tab's id and optional `onTabChange` action. `rail` shows numbered steps,
+`status` one line above the footer (whose `action` may carry `icon` and
+`tooltip`), and the footer holds `test`, `back`, `cancel`, `confirm`, and
+optional `footerNote`; set `alert: true` for destructive confirmation semantics.
+A `cancel` without an action, Escape and the close button fire `onClose`:
 `{"id": "d1", "component": "clio.dialog.v1", "title": "Add endpoint", \
 "open": {"path": "/dialogs/add"}, "trigger": "add-open", "content": "add-body", \
 "cancel": {"label": "Cancel"}, "confirm": {"label": "Save", "action": \
 {"event": {"name": "save", "context": {"values": {"path": "/add"}}}}}}`.
 
 **Picker** — `clio.picker.v1` lets the person pick one item from a list with a
-`title`, `subtitle`, `chips` and `meta` per item. `search` adds a search box,
-`limit` shows that many until the person searches, items sharing a `group` sit
-under one heading, and `variant: "select"` draws a compact dropdown instead. A
-pick writes the item's `value` to the `value` binding and fires `onPick` with
-`{value}` in its context:
+`title`, `subtitle`, `chips` and `meta` per item. `help` sits under `label`,
+`search` adds a search box, `limit` shows that many until the person searches,
+`hiddenNote` explains hidden items, `rowActionLabel` labels a trailing row
+action, items sharing a `group` sit under one heading, and `variant: "select"`
+draws a compact dropdown instead. A pick writes the item's `value` to the
+`value` binding and fires `onPick` with `{value}` in its context:
 `{"id": "p1", "component": "clio.picker.v1", "label": "Site", "search": \
 "Search sites", "value": {"path": "/add/site"}, "items": [{"value": "alpha", \
 "title": "Alpha", "chips": ["SSH"]}], "onPick": {"event": {"name": "pick"}}}`.
@@ -247,10 +252,32 @@ each item's `cells` keyed by column id; the person sorts by a heading, searches,
 and filters a column marked `filter`. `groups` (`{title, note, collapsed}`) orders
 the group headings; a collapsed group opens when a search or filter matches in it.
 
-**Enabling a field** — a `TextField`'s `enabled` is shaded while false. Compute it
-from another choice with `includes`, true when a value or list holds an item:
-`"enabled": {"call": "includes", "args": {"value": {"path": "/add/spend"}, \
-"item": "above"}, "returnType": "boolean"}`.
+**StepList** — `clio.step-list.v1` shows ordered live check or connection steps
+(`steps[]` with `id`, `title`, `state`, optional `detail` and inline `prompt`
+carrying `verbatim`, `input`, or `actions`) plus an optional header `stop`
+action:
+`{"id": "sl1", "component": "clio.step-list.v1", "title": "Connection check", \
+"status": "running", "steps": [{"id": "s1", "title": "Open tunnel", "state": "running"}]}`.
+
+**Markdown** — `clio.markdown.v1` renders a read-only Markdown document. Pass
+exactly one of inline `markdown` or `dataUri` (a registered artifact):
+`{"id": "md1", "component": "clio.markdown.v1", "title": "Site guide", \
+"markdown": "## Login\\nUse SSH keys."}`.
+
+**FactGroups** — `clio.fact-groups.v1` displays grouped plain-language facts
+with optional `technical` labels, `source`/`sourceTone` provenance badges, and
+explicit `unknown`/`unknownLabel` gaps:
+`{"id": "fg1", "component": "clio.fact-groups.v1", "groups": [{"title": "Compute", \
+"facts": [{"label": "Scheduler", "technical": "slurm", "value": "Slurm 24.05"}]}]}`.
+
+**Form and navigation controls** — `TextField` supports `help`, `placeholder`,
+and `enabled` (shaded while false; compute it from another choice with
+`includes`: `"enabled": {"call": "includes", "args": {"value": {"path": "/add/spend"}, \
+"item": "above"}, "returnType": "boolean"}`). `ChoicePicker` supports `help`.
+`Button` supports `tooltip` and `tone` (`"default"` or `"destructive"`); wrap an
+`Icon` child with `accessibility.label` or `tooltip` for a square icon button.
+`Tabs` supports `tabs[].id`, `tabs[].icon`, `tabs[].tooltip`, `activeTab`, and
+`onTabChange`.
 
 **Mermaid** — declarative diagram source rendered with Pele, with compatibility
 for existing Mermaid documents. Pele is the renderer; keep the component name
