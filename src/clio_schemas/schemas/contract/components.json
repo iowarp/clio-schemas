@@ -5254,6 +5254,162 @@
           }
         ]
       }
+    },
+    {
+      "id": "RasterViewport-overlay-valid-0",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": {
+          "variable": "classes"
+        }
+      }
+    },
+    {
+      "id": "RasterViewport-overlay-valid-1",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": {
+          "variable": "classes",
+          "opacity": 0.5
+        }
+      }
+    },
+    {
+      "id": "RasterViewport-overlay-valid-2",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": {
+          "variable": "classes",
+          "opacity": 0
+        }
+      }
+    },
+    {
+      "id": "RasterViewport-overlay-valid-3",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": {
+          "variable": "classes",
+          "opacity": 1.0
+        }
+      }
+    },
+    {
+      "id": "RasterViewport-overlay-invalid-0",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": {}
+      }
+    },
+    {
+      "id": "RasterViewport-overlay-invalid-1",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": {
+          "opacity": 0.5
+        }
+      }
+    },
+    {
+      "id": "RasterViewport-overlay-invalid-2",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": {
+          "variable": ""
+        }
+      }
+    },
+    {
+      "id": "RasterViewport-overlay-invalid-3",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": {
+          "variable": "classes",
+          "opacity": 1.5
+        }
+      }
+    },
+    {
+      "id": "RasterViewport-overlay-invalid-4",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": {
+          "variable": "classes",
+          "opacity": -0.1
+        }
+      }
+    },
+    {
+      "id": "RasterViewport-overlay-invalid-5",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": {
+          "variable": "classes",
+          "colormap": "turbo"
+        }
+      }
+    },
+    {
+      "id": "RasterViewport-overlay-invalid-6",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": "classes"
+      }
     }
   ]
 }

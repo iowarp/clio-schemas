@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## [0.9.13] - 2026-12-18
+
+Additive: every 0.9.12 surface still validates. A reader on 0.9.12 or older refuses a
+surface that uses this, so ship a writer only behind readers that pin 0.9.13. (Written as
+0.9.5 on its branch; renumbered after `develop` moved on to 0.9.12.)
+
+### Added
+
+- `clio.raster-viewport.v1`: optional `overlay` (`RasterOverlay` with `variable` and
+  optional `opacity` from 0 to 1, default 0.5): a second, integer variable of the same
+  NetCDF or zipped Zarr store drawn over the grid with a categorical palette. 0 and
+  missing cells are clear; the overlay follows the base's frame, extent and sampling.
+
 ## [0.9.12] - 2026-12-18
 
 ### Added
