@@ -25,7 +25,7 @@ from clio_schemas.a2ui.v0_9_1.components import (
     _DataBinding,
 )
 
-MAX_DIALOG_TABS = 6
+MAX_DIALOG_TABS = 8
 MIN_DIALOG_STEPS = 2
 MAX_DIALOG_STEPS = 6
 MAX_PICKER_ITEMS = 200
@@ -72,11 +72,12 @@ class DialogCancel(_ClosedModel):
 
 
 class DialogTab(_ClosedModel):
-    """One tab: its id, title, icon and the component it shows."""
+    """One tab: its id, title, icon, tooltip, and the component it shows."""
 
     id: _Name
     title: _Name
     icon: str | None = None
+    tooltip: str | None = None
     child: ComponentId
 
 
@@ -88,13 +89,20 @@ class DialogRail(_ClosedModel):
     tabs: list[_Name] | None = None
 
 
+class DialogStatusAction(DialogButton):
+    """The action button on a status line, optionally rendered as an icon button."""
+
+    icon: str | None = None
+    tooltip: str | None = None
+
+
 class DialogStatus(_ClosedModel):
     """The line above the footer: a test's result or progress."""
 
     tone: DialogStatusTone
     text: _Name
     detail: str | None = None
-    action: DialogButton | None = None
+    action: DialogStatusAction | None = None
 
 
 class DialogComponent(_ComponentBase):
@@ -108,11 +116,15 @@ class DialogComponent(_ComponentBase):
     content: ComponentId | None = None
     tabs: list[DialogTab] | None = Field(default=None, min_length=1, max_length=MAX_DIALOG_TABS)
     activeTab: _DataBinding | None = None
+    onTabChange: Action | None = None
     rail: DialogRail | None = None
     status: DialogStatus | None = None
     test: DialogTest | None = None
+    back: DialogButton | None = None
     cancel: DialogCancel | None = None
     confirm: DialogConfirm | None = None
+    footerNote: str | None = None
+    alert: bool | None = None
     onClose: Action | None = None
     width: DialogWidth | None = None
 
@@ -165,7 +177,10 @@ class PickerComponent(_ComponentBase):
     component: Literal["clio.picker.v1"] = "clio.picker.v1"
     label: _Name
     search: str | None = None
+    help: str | None = None
     hint: str | None = None
+    hiddenNote: str | None = None
+    rowActionLabel: _Name | None = None
     error: str | None = None
     value: _DataBinding
     items: list[PickerItem] = Field(max_length=MAX_PICKER_ITEMS)
