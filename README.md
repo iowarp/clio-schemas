@@ -150,6 +150,9 @@ export interface KnowledgeLink {
 | `knowledge`, `connected_resources` | Notes and links from knowledge sources such as Obsidian vaults, connected file sources, storage locations on a host, and a selection within a piece of content. |
 | `model_capabilities`, `model_facts`, `model_parameters` | What a language model takes and produces, its description, release date, pricing and size, and the request settings it accepts. Every value names the source it came from; a value no source stated is left out or `null`. |
 | `attention`, `attention_evidence` | Settings for the heat-map view of a model's attention over a transcript item, the reducer that recomputes a captured view, and the inspection record a reviewer rechecks against the session. |
+| `policy_profile` | Canonical organizational policy profiles (`clio.policy_profile.v1`), verified policy envelopes, privacy tiers, exclusive provenance store/provider selectors, and top-level operational telemetry policy. |
+| `telemetry` | Shared operational telemetry rollup rows (`TelemetrySummary`, `TelemetryTimeseriesPoint`, `ModelUsageRow`, `CapabilityUsageRow`, `FailureHotspotRow`, `FleetClientRow`), storage hygiene status, and side-by-side wire preview comparisons. |
+| `secret_storage` | Secret-storage posture (`SecretStorePosture`), non-secret credential provenance (`CredentialLocationInfo`), sign-out revocation outcomes (`RevocationOutcome`), and managed secret-storage policy locks (`SecretStoragePolicy`). |
 
 `clio_schemas.export.EXPORTED_MODELS` lists every model that gets a JSON Schema
 file.
@@ -239,9 +242,18 @@ uv run pytest
 cd tools/ts-gen && npm ci && npm run check   # generate TypeScript and type-check it
 ```
 
-`tests/golden/` holds the expected TypeScript output. `tests/test_roundtrip.py`
+`tests/golden/` holds the expected TypeScript output. `tests/test_generated.py`
 regenerates it and fails on any difference, which catches a change to a model,
 a schema or the generator that nobody meant to make.
+
+`src/clio_schemas/schemas/contract/` is the contract corpus: the payloads
+clio-agent, gact-tui and clio-relay exchange, each row marked captured (a live
+run or a consumer's committed fixture) or reconstructed. It ships in the wheel
+so the consumers can run the same rows. `tests/test_contract.py` reads every
+row with the models and the JSON Schemas and writes the valid ones back;
+`scripts/write_contract_ts.py` types the same rows against the generated
+TypeScript, which `tsc -p tools/ts-gen/tsconfig.check.json` checks. A new
+payload shape or a fixed bug gets a row there, not a new test.
 
 ### Adding a model
 

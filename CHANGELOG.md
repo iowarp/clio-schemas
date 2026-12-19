@@ -2,11 +2,11 @@
 
 ## Unreleased
 
-## [0.9.7] - 2026-12-13
+## [0.9.13] - 2026-12-18
 
-Additive: every 0.9.6 surface still validates. A reader on 0.9.6 or older refuses a
-surface that uses this, so ship a writer only behind readers that pin 0.9.7. (Written as
-0.9.5 on its branch; renumbered when 0.9.5 and 0.9.6 were released from `develop` first.)
+Additive: every 0.9.12 surface still validates. A reader on 0.9.12 or older refuses a
+surface that uses this, so ship a writer only behind readers that pin 0.9.13. (Written as
+0.9.5 on its branch; renumbered after `develop` moved on to 0.9.12.)
 
 ### Added
 
@@ -14,6 +14,110 @@ surface that uses this, so ship a writer only behind readers that pin 0.9.7. (Wr
   optional `opacity` from 0 to 1, default 0.5): a second, integer variable of the same
   NetCDF or zipped Zarr store drawn over the grid with a categorical palette. 0 and
   missing cells are clear; the overlay follows the base's frame, extent and sampling.
+
+## [0.9.12] - 2026-12-18
+
+### Added
+
+- `clio-workspace/v1` kernel components (`catalog.json`, `catalog.clio.json`, `instructions.md`,
+  and pydantic models in `clio_schemas.a2ui.v0_9_1.content_components`):
+  - `clio.step-list.v1` (live numbered check/connection steps with Stop control and inline prompts).
+  - `clio.markdown.v1` (read-only Markdown document, inline `markdown` or artifact `dataUri`).
+  - `clio.fact-groups.v1` (grouped plain-language facts with secondary technical terms and provenance).
+- Promoted extended kernel props across `clio-workspace/v1` matching `gact-tui`'s renderer bounds:
+  - `Tabs`: `tabs[].id`, `tabs[].icon`, `tabs[].tooltip`, `onTabChange`.
+  - `TextField`: `help`, `placeholder`.
+  - `ChoicePicker`: `help`.
+  - `Button`: `tooltip`, `tone` (`default` | `destructive`).
+  - `clio.picker.v1`: `help`, `hiddenNote`, `rowActionLabel`.
+  - `clio.choice-table.v1`: `rowActionsStyle` (`menu` | `icons`), `ChoiceMenuItem.icon`, `ChoiceMenuItem.tooltip`.
+  - `clio.dialog.v1`: `tabs` `maxItems` raised to `8`, `DialogTab.tooltip`, `onTabChange`, `back`,
+    `footerNote`, `alert`, and `status.action.{icon, tooltip}`.
+
+## [0.9.11] - 2026-12-14
+
+### Added
+
+- `clio_schemas.grants`: canonical `Grant`, `GrantBlock`, `SlotRange`, `GrantPermission`,
+  `GrantBudget`, `GrantLifetime`, `GrantProofOfPossession`, `GrantSummary`,
+  `ProviderAuthSpec`, `IssuerError`, `GrantErrorCode`, `IssueGrantRequest`/`Response`,
+  `AcquireCredentialRequest`/`Response`, `RevokeGrantRequest`/`Response`,
+  `GrantRevokedPush`, and `IssuerWireFrame` (`clio.issuer.v1`) exported to JSON Schema
+  and generated TypeScript.
+- `clio_schemas.secret_storage`: additive `IssuerLocation`, `"remote_broker"` in
+  `SecretBackendKind`, and `SecretStoragePolicy` forwarding gate fields
+  (`allow_remote_grant_forwarding`, `allowed_issuer_locations`, `max_remote_grant_ttl_s`).
+
+## [0.9.10] - 2026-12-14
+
+### Changed
+
+- Simplified `PolicyProfile` (`clio_schemas.policy_profile`) by removing `org_id_patterns` /
+  `PrivacyRedactionPolicy` and the institution-specific profile ID example. Existing policy
+  files carrying `privacy.org_id_patterns` or top-level `org_id_patterns` continue to load
+  cleanly by ignoring the removed field.
+
+## [0.9.9] - 2026-12-14
+
+### Added
+
+- `clio_schemas.secret_storage`: canonical `SecretBackendKind`, `SecretStorageMode`,
+  `SecretStorePosture`, `CredentialLocationInfo`, `RevocationStatus`,
+  `RevocationOutcome`, and `SecretStoragePolicy` contracts exported to JSON Schema and
+  generated TypeScript.
+- `SecurityGovernancePolicy.secret_storage` in `clio_schemas.policy_profile` (defaults
+  to `SecretStoragePolicy()` so existing managed-policy payloads without `secret_storage`
+  validate unchanged).
+- Optional `ConnectedSource.credential_location` in `clio_schemas.connected_resources`
+  and `"secret_store"` in `RuntimeSubsystem` in `clio_schemas.telemetry`.
+
+## [0.9.8] - 2026-12-14
+
+### Added
+
+- `clio_schemas.policy_profile`: canonical `PolicyProfile` (`clio.policy_profile.v1`),
+  `PolicyEnvelope`, privacy tiers (`off | metadata | redacted | full`), exclusive
+  `provenance.agentic.store` (`native | flowcept`) and `provenance.artifacts.provider`
+  (`native | cmf`) policies, and top-level `TelemetryPolicy` capped at `metadata`.
+- `clio_schemas.telemetry`: shared operational telemetry rollup contracts
+  (`TelemetrySummary`, `TelemetryTimeseriesPoint`, `ModelUsageRow`, `CapabilityUsageRow`,
+  `FailureHotspotRow`, `FleetClientRow`, `TelemetryStorageStatus`,
+  `WirePreviewComparison`) exported to JSON Schema and generated TypeScript.
+
+## [0.9.7] - 2026-12-14
+
+The schema shape is unchanged. Writers stop emitting `null` for absent optional A2UI
+fields, and the wheel ships a contract corpus.
+
+### Added
+
+- `clio_schemas/schemas/contract/`, shipped in the wheel: the payloads clio-agent,
+  gact-tui and clio-relay exchange (server and client messages, client capabilities,
+  catalog sidecars, components and persisted records), with each row marked as
+  captured from a live run or a consumer fixture, or as reconstructed. Consumers can
+  run the same rows.
+
+### Fixed
+
+- `A2UIClientMessage` no longer dumps `"action": null` or `"error": null`; the dump
+  failed the vendored `client_to_server.json` it is meant to satisfy. The same fix
+  covers `createSurface`'s `theme` and `sendDataModel`, `updateDataModel`'s `path`,
+  and unset optional component properties.
+- Components no longer write defaults that were never set. An action's function call
+  used to dump `returnType: "boolean"`, which the catalog refuses for an action
+  (`void`). Client capabilities no longer write `inlineCatalogs: null`.
+- The generated TypeScript types `updateDataModel`'s `value` as `unknown`. It was an
+  object-only `Value` interface, which refused the strings, numbers, arrays and `null`
+  the wire allows.
+
+### Changed
+
+- CI is narrow and deep. The roughly 1,100 per-feature and per-bug tests are replaced
+  by the contract corpus, read and written back both ways in Python and typechecked
+  against the generated TypeScript. CI also runs the upstream A2UI corpus,
+  generated-TS freshness, the chart guard and preset fixtures gact-tui shares,
+  legacy-record parity, `vendor_a2ui_spec.py --verify` (which now also covers
+  untracked files, LICENSE and NOTICE), and a built-wheel install smoke.
 
 ## [0.9.6] - 2026-12-10
 

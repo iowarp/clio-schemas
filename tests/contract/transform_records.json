@@ -1,0 +1,542 @@
+{
+  "description": "artifact.transform.recorded payloads captured from a live CLIO run (paths scrubbed). TransformRecord reads each one and to_payload() writes it back unchanged.",
+  "rows": [
+    {
+      "id": "create_artifact-success-call_44c5402ae02b",
+      "source": "rig:sess_5da4b78c2141",
+      "payload": {
+        "agent_id": "alembic",
+        "agent_role": "executing",
+        "annotation": "",
+        "call_id": "call_44c5402ae02b",
+        "candidates": [],
+        "ended_at": "2026-12-13T18:25:16.423022+00:00",
+        "environment": {
+          "arch": "AMD64",
+          "clio_version": "0.9.7.5",
+          "image_digest": "",
+          "launcher_fingerprint": "129993:1797177047",
+          "lockfile_sha256": "acca995f6c777bf50bc10697cda15cba5f947da160a2cd64b15da833652fbd07",
+          "model_id": "copilot/gpt-6.2-sol",
+          "model_source": "executing_lm",
+          "model_variant": "",
+          "os": "Windows",
+          "provider_id": "copilot",
+          "python_version": "3.14.6",
+          "sandbox_mechanism": "codex",
+          "sandbox_reason": "fence_active",
+          "tier": "lockfile-hash"
+        },
+        "event_id": "sem_102002148ab24b76",
+        "generated": [
+          {
+            "arg": "",
+            "artifact_id": "artifact_bc8f08fff3c143f28ab75fa044add945",
+            "authority": "",
+            "cross_workspace_bind": false,
+            "evidence": "hash-pair",
+            "external_ref": "",
+            "fence_proven": true,
+            "name": "",
+            "net_at": "",
+            "net_domain": "",
+            "net_mechanism": "",
+            "net_resolved_ip": "",
+            "note": "",
+            "path": "/workspace/copper/cu100/Cu100-starting-models.zip",
+            "role": "generated",
+            "sha256": "254b40d93236f5b95759112713384482f59286eb795ef239a0f7d135623fc86a",
+            "version": 1
+          }
+        ],
+        "instrument": {
+          "args": {
+            "annotation": "",
+            "artifacts": null,
+            "content": "",
+            "kind": "other",
+            "name": "",
+            "path": "/workspace/copper/cu100/Cu100-starting-models.zip",
+            "pdf_preview": null,
+            "purpose": "deliverable",
+            "used": [
+              "https://pmc.ncbi.nlm.nih.gov/articles/PMC11826130/",
+              "https://archive.materialscloud.org/records/rcyfm-68h65/files/SSSP_1.3.0_PBE_efficiency.json?download=1"
+            ]
+          },
+          "cmd": "",
+          "script_artifact_id": "",
+          "script_hash": "",
+          "tool": "create_artifact"
+        },
+        "kind": "ordinary",
+        "notes": [],
+        "replay": "re-runnable",
+        "replay_reason": "inputs_unpinned:2",
+        "session_id": "sess_5da4b78c2141",
+        "started_at": "2026-12-13T18:25:16.361187+00:00",
+        "status": "success",
+        "turn_id": "turn_1bdad98bad7b4007a24dc4daf065d78d",
+        "used": [
+          {
+            "arg": "used",
+            "artifact_id": "",
+            "authority": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11826130/",
+            "cross_workspace_bind": false,
+            "evidence": "assertion",
+            "external_ref": "external:https://pmc.ncbi.nlm.nih.gov/articles/PMC11826130/",
+            "fence_proven": false,
+            "name": "pmc.ncbi.nlm.nih.gov",
+            "net_at": "",
+            "net_domain": "pmc.ncbi.nlm.nih.gov",
+            "net_mechanism": "tool-declared",
+            "net_resolved_ip": "",
+            "note": "model_declared_url",
+            "path": "",
+            "role": "used",
+            "sha256": null,
+            "version": null
+          },
+          {
+            "arg": "used",
+            "artifact_id": "",
+            "authority": "https://archive.materialscloud.org/records/rcyfm-68h65/files/SSSP_1.3.0_PBE_efficiency.json?download=1",
+            "cross_workspace_bind": false,
+            "evidence": "assertion",
+            "external_ref": "external:https://archive.materialscloud.org/records/rcyfm-68h65/files/SSSP_1.3.0_PBE_efficiency.json?download=1",
+            "fence_proven": false,
+            "name": "archive.materialscloud.org",
+            "net_at": "",
+            "net_domain": "archive.materialscloud.org",
+            "net_mechanism": "tool-declared",
+            "net_resolved_ip": "",
+            "note": "model_declared_url",
+            "path": "",
+            "role": "used",
+            "sha256": null,
+            "version": null
+          }
+        ],
+        "workspace_id": "ws_e9dd9778989b"
+      }
+    },
+    {
+      "id": "create_artifact-success-call_acea64881545",
+      "source": "rig:sess_34f39b42a07d",
+      "payload": {
+        "agent_id": "standard",
+        "agent_role": "executing",
+        "annotation": "",
+        "call_id": "call_acea64881545",
+        "candidates": [],
+        "ended_at": "2026-12-13T13:25:47.409706+00:00",
+        "environment": {
+          "arch": "AMD64",
+          "clio_version": "0.9.7.5",
+          "image_digest": "",
+          "launcher_fingerprint": "201818:1797168282",
+          "lockfile_sha256": "acca995f6c777bf50bc10697cda15cba5f947da160a2cd64b15da833652fbd07",
+          "model_id": "copilot/gpt-6.2-sol",
+          "model_source": "executing_lm",
+          "model_variant": "",
+          "os": "Windows",
+          "provider_id": "copilot",
+          "python_version": "3.14.6",
+          "sandbox_mechanism": "codex",
+          "sandbox_reason": "fence_active",
+          "tier": "lockfile-hash"
+        },
+        "event_id": "sem_6ae0464a50b84d12",
+        "generated": [
+          {
+            "arg": "",
+            "artifact_id": "artifact_f4483d933fa54ceabbc8706ded895d37",
+            "authority": "",
+            "cross_workspace_bind": false,
+            "evidence": "hash-pair",
+            "external_ref": "",
+            "fence_proven": true,
+            "name": "",
+            "net_at": "",
+            "net_domain": "",
+            "net_mechanism": "",
+            "net_resolved_ip": "",
+            "note": "",
+            "path": "/workspace/wing/wing_flow/naca0012_solver.stl",
+            "role": "generated",
+            "sha256": "e61d1423e7e295663df9f510046776c857708edebc85d94cad9fcd920a11113d",
+            "version": 1
+          }
+        ],
+        "instrument": {
+          "args": {
+            "annotation": "Verified solver-coordinate input geometry, expressed in chord units. Not a flow result.",
+            "artifacts": null,
+            "content": "",
+            "kind": "model",
+            "name": "",
+            "path": "/workspace/wing/wing_flow/naca0012_solver.stl",
+            "pdf_preview": null,
+            "purpose": "deliverable",
+            "used": [
+              "/workspace/wing/naca0012_wing.stl",
+              "/workspace/wing/wing_flow/prepare_case.py"
+            ]
+          },
+          "cmd": "create_artifact /workspace/wing/wing_flow/prepare_case.py",
+          "script_artifact_id": "artifact_90b6f5e42a6c4360a11980739f23cc88",
+          "script_hash": "349e8ba3f81cd382400d70b06d9f7e19485129dde3617250927be54b98aebd34",
+          "tool": "create_artifact"
+        },
+        "kind": "ordinary",
+        "notes": [],
+        "replay": "reproducible",
+        "replay_reason": "",
+        "session_id": "sess_34f39b42a07d",
+        "started_at": "2026-12-13T13:25:47.322174+00:00",
+        "status": "success",
+        "turn_id": "turn_e94d8adeccea49c887b1011da46af9a9",
+        "used": [
+          {
+            "arg": "used",
+            "artifact_id": "artifact_a544f0a8435f49c9aa22fd4266f995fb",
+            "authority": "",
+            "cross_workspace_bind": false,
+            "evidence": "hash-pair",
+            "external_ref": "",
+            "fence_proven": false,
+            "name": "naca0012_wing.stl",
+            "net_at": "",
+            "net_domain": "",
+            "net_mechanism": "",
+            "net_resolved_ip": "",
+            "note": "",
+            "path": "/workspace/wing/naca0012_wing.stl",
+            "role": "used",
+            "sha256": "041e90cb9d3f2f169b9d889abdf451314c224a352072b27f77e770226f97ee5d",
+            "version": 1
+          },
+          {
+            "arg": "used",
+            "artifact_id": "artifact_90b6f5e42a6c4360a11980739f23cc88",
+            "authority": "",
+            "cross_workspace_bind": false,
+            "evidence": "hash-pair",
+            "external_ref": "",
+            "fence_proven": false,
+            "name": "prepare_case.py",
+            "net_at": "",
+            "net_domain": "",
+            "net_mechanism": "",
+            "net_resolved_ip": "",
+            "note": "",
+            "path": "/workspace/wing/wing_flow/prepare_case.py",
+            "role": "used",
+            "sha256": "349e8ba3f81cd382400d70b06d9f7e19485129dde3617250927be54b98aebd34",
+            "version": 1
+          }
+        ],
+        "workspace_id": "ws_986d0cfd3fd8"
+      }
+    },
+    {
+      "id": "relay_exec_read-failed-call_04cc6dfb0597",
+      "source": "rig:sess_2d5705c7deee0f88eb9869f307fb3e41",
+      "payload": {
+        "agent_id": "standard",
+        "agent_role": "executing",
+        "annotation": "",
+        "call_id": "call_04cc6dfb0597",
+        "candidates": [],
+        "ended_at": "2026-12-13T13:25:12.709584+00:00",
+        "environment": {
+          "arch": "AMD64",
+          "clio_version": "0.9.7.5",
+          "image_digest": "",
+          "launcher_fingerprint": "201818:1797168282",
+          "lockfile_sha256": "acca995f6c777bf50bc10697cda15cba5f947da160a2cd64b15da833652fbd07",
+          "model_id": "copilot/gpt-6.2-sol",
+          "model_source": "executing_lm",
+          "model_variant": "",
+          "os": "Windows",
+          "provider_id": "copilot",
+          "python_version": "3.14.6",
+          "sandbox_mechanism": "codex",
+          "sandbox_reason": "fence_active",
+          "tier": "lockfile-hash"
+        },
+        "event_id": "sem_20a0c005b5e041ad",
+        "generated": [],
+        "instrument": {
+          "args": {
+            "command": [
+              "env",
+              "SPACK_DISABLE_LOCAL_CONFIG=1",
+              ".clio-relay/spack/bin/spack",
+              "info",
+              "xcompact3d"
+            ],
+            "site": "ares"
+          },
+          "cmd": "",
+          "script_artifact_id": "",
+          "script_hash": "",
+          "tool": "relay_exec_read"
+        },
+        "kind": "ordinary",
+        "notes": [],
+        "replay": "reproducible",
+        "replay_reason": "",
+        "session_id": "sess_2d5705c7deee0f88eb9869f307fb3e41",
+        "started_at": "2026-12-13T13:25:11.537462+00:00",
+        "status": "failed",
+        "turn_id": "turn_05be04c8cfb5408ab974eddf710c04de",
+        "used": [],
+        "workspace_id": "ws_986d0cfd3fd8"
+      }
+    },
+    {
+      "id": "fs_list_directory-success-call_b3dd2d8e312a",
+      "source": "rig:sess_2d5705c7deee0f88eb9869f307fb3e41",
+      "payload": {
+        "agent_id": "standard",
+        "agent_role": "executing",
+        "annotation": "",
+        "call_id": "call_b3dd2d8e312a",
+        "candidates": [],
+        "ended_at": "2026-12-13T13:23:49.889753+00:00",
+        "environment": {
+          "arch": "AMD64",
+          "clio_version": "0.9.7.5",
+          "image_digest": "",
+          "launcher_fingerprint": "154276:1797166614",
+          "lockfile_sha256": "acca995f6c777bf50bc10697cda15cba5f947da160a2cd64b15da833652fbd07",
+          "model_id": "copilot/gpt-6.2-sol",
+          "model_source": "executing_lm",
+          "model_variant": "",
+          "os": "Windows",
+          "provider_id": "copilot",
+          "python_version": "3.14.6",
+          "sandbox_mechanism": "codex",
+          "sandbox_reason": "fence_active",
+          "tier": "lockfile-hash"
+        },
+        "event_id": "sem_78a75564802e4109",
+        "generated": [],
+        "instrument": {
+          "args": {
+            "path": "/workspace/wing"
+          },
+          "cmd": "",
+          "script_artifact_id": "",
+          "script_hash": "",
+          "tool": "fs_list_directory"
+        },
+        "kind": "ordinary",
+        "notes": [
+          {
+            "arg": "path",
+            "reason": "unresolved_path_arg",
+            "value": "/workspace/wing"
+          }
+        ],
+        "replay": "reproducible",
+        "replay_reason": "",
+        "session_id": "sess_2d5705c7deee0f88eb9869f307fb3e41",
+        "started_at": "2026-12-13T13:23:49.791771+00:00",
+        "status": "success",
+        "turn_id": "turn_05be04c8cfb5408ab974eddf710c04de",
+        "used": [],
+        "workspace_id": "ws_986d0cfd3fd8"
+      }
+    },
+    {
+      "id": "create_a2ui_surface-success-call_298d0597a491",
+      "source": "rig:sess_34f39b42a07d",
+      "payload": {
+        "agent_id": "standard",
+        "agent_role": "executing",
+        "annotation": "",
+        "call_id": "call_298d0597a491",
+        "candidates": [],
+        "ended_at": "2026-12-13T13:09:53.428462+00:00",
+        "environment": {
+          "arch": "AMD64",
+          "clio_version": "0.9.7.5",
+          "image_digest": "",
+          "launcher_fingerprint": "154276:1797166614",
+          "lockfile_sha256": "acca995f6c777bf50bc10697cda15cba5f947da160a2cd64b15da833652fbd07",
+          "model_id": "copilot/gpt-6.2-sol",
+          "model_source": "executing_lm",
+          "model_variant": "",
+          "os": "Windows",
+          "provider_id": "copilot",
+          "python_version": "3.14.6",
+          "sandbox_mechanism": "codex",
+          "sandbox_reason": "fence_active",
+          "tier": "lockfile-hash"
+        },
+        "event_id": "sem_36bba9dd555d4986",
+        "generated": [],
+        "instrument": {
+          "args": {
+            "catalog_id": "clio-workspace",
+            "components": [
+              {
+                "camera": {
+                  "fov": 38,
+                  "position": [
+                    1150,
+                    -1000,
+                    800
+                  ],
+                  "target": [
+                    500,
+                    200,
+                    -50
+                  ],
+                  "up": [
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                "component": "clio.mesh-viewport.v1",
+                "format": "stl",
+                "height": 430,
+                "id": "root",
+                "meshUri": "artifact://artifact_a544f0a8435f49c9aa22fd4266f995fb",
+                "title": "NACA 0012 | 1000 mm chord, 400 mm span, 8° nose-up",
+                "upAxis": "z"
+              }
+            ],
+            "components_path": "",
+            "data_model": null,
+            "surface_id": "naca0012-wing"
+          },
+          "cmd": "",
+          "script_artifact_id": "",
+          "script_hash": "",
+          "tool": "create_a2ui_surface"
+        },
+        "kind": "ordinary",
+        "notes": [],
+        "replay": "reproducible",
+        "replay_reason": "",
+        "session_id": "sess_34f39b42a07d",
+        "started_at": "2026-12-13T13:09:53.308222+00:00",
+        "status": "success",
+        "turn_id": "turn_085dac863a3a4f84af8493d834717f5c",
+        "used": [],
+        "workspace_id": "ws_986d0cfd3fd8"
+      }
+    },
+    {
+      "id": "relay_exec_read-success-call_2fa60d198a12",
+      "source": "rig:sess_2d5705c7deee0f88eb9869f307fb3e41",
+      "payload": {
+        "agent_id": "standard",
+        "agent_role": "executing",
+        "annotation": "",
+        "call_id": "call_2fa60d198a12",
+        "candidates": [],
+        "ended_at": "2026-12-13T13:24:12.787557+00:00",
+        "environment": {
+          "arch": "AMD64",
+          "clio_version": "0.9.7.5",
+          "image_digest": "",
+          "launcher_fingerprint": "154276:1797166614",
+          "lockfile_sha256": "acca995f6c777bf50bc10697cda15cba5f947da160a2cd64b15da833652fbd07",
+          "model_id": "copilot/gpt-6.2-sol",
+          "model_source": "executing_lm",
+          "model_variant": "",
+          "os": "Windows",
+          "provider_id": "copilot",
+          "python_version": "3.14.6",
+          "sandbox_mechanism": "codex",
+          "sandbox_reason": "fence_active",
+          "tier": "lockfile-hash"
+        },
+        "event_id": "sem_11413596cd3a4e96",
+        "generated": [],
+        "instrument": {
+          "args": {
+            "command": [
+              "env",
+              "SPACK_DISABLE_LOCAL_CONFIG=1",
+              ".clio-relay/spack/bin/spack",
+              "find",
+              "--json",
+              "/dy77wrb"
+            ],
+            "site": "ares"
+          },
+          "cmd": "",
+          "script_artifact_id": "",
+          "script_hash": "",
+          "tool": "relay_exec_read"
+        },
+        "kind": "ordinary",
+        "notes": [],
+        "replay": "reproducible",
+        "replay_reason": "",
+        "session_id": "sess_2d5705c7deee0f88eb9869f307fb3e41",
+        "started_at": "2026-12-13T13:24:11.396302+00:00",
+        "status": "success",
+        "turn_id": "turn_05be04c8cfb5408ab974eddf710c04de",
+        "used": [],
+        "workspace_id": "ws_986d0cfd3fd8"
+      }
+    },
+    {
+      "id": "web_fetch-success-call_47ee7c5187ce",
+      "source": "rig:sess_34f39b42a07d",
+      "payload": {
+        "agent_id": "standard",
+        "agent_role": "executing",
+        "annotation": "",
+        "call_id": "call_47ee7c5187ce",
+        "candidates": [],
+        "ended_at": "2026-12-13T13:11:55.457564+00:00",
+        "environment": {
+          "arch": "AMD64",
+          "clio_version": "0.9.7.5",
+          "image_digest": "",
+          "launcher_fingerprint": "154276:1797166614",
+          "lockfile_sha256": "acca995f6c777bf50bc10697cda15cba5f947da160a2cd64b15da833652fbd07",
+          "model_id": "copilot/gpt-6.2-sol",
+          "model_source": "executing_lm",
+          "model_variant": "",
+          "os": "Windows",
+          "provider_id": "copilot",
+          "python_version": "3.14.6",
+          "sandbox_mechanism": "codex",
+          "sandbox_reason": "fence_active",
+          "tier": "lockfile-hash"
+        },
+        "event_id": "sem_3a72b945d9b94f0c",
+        "generated": [],
+        "instrument": {
+          "args": {
+            "max_chars": 27000,
+            "url": "https://xcompact3d.readthedocs.io/en/latest/pages/user_guide/import_stl.html"
+          },
+          "cmd": "",
+          "script_artifact_id": "",
+          "script_hash": "",
+          "tool": "web_fetch"
+        },
+        "kind": "ordinary",
+        "notes": [],
+        "replay": "reproducible",
+        "replay_reason": "",
+        "session_id": "sess_34f39b42a07d",
+        "started_at": "2026-12-13T13:11:50.097386+00:00",
+        "status": "success",
+        "turn_id": "user_d2f0ca3ba430b53cb7954a115dc2751c87efe61940b02802da791a4c2951d5b0",
+        "used": [],
+        "workspace_id": "ws_986d0cfd3fd8"
+      }
+    }
+  ]
+}

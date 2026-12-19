@@ -1,0 +1,106 @@
+{
+  "$defs": {
+    "TelemetrySpoolPolicy": {
+      "additionalProperties": false,
+      "description": "Bounded local write-ahead disk spool limits for unsent OTLP batches.",
+      "properties": {
+        "max_age_days": {
+          "default": 7,
+          "description": "Maximum age in days for unsent OTLP batches in the local spool.",
+          "minimum": 1,
+          "title": "Max Age Days",
+          "type": "integer"
+        },
+        "max_mb": {
+          "default": 128,
+          "description": "Maximum local disk space in MiB for unsent OTLP batches.",
+          "minimum": 1,
+          "title": "Max Mb",
+          "type": "integer"
+        }
+      },
+      "title": "TelemetrySpoolPolicy",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Plane B operational and capability telemetry policy (top-level telemetry.*).\n\nContent (prompts, results, paths, arguments, files) can never enter telemetry:\n``max_tier`` is restricted by schema construction to ``off`` or ``metadata``.",
+  "properties": {
+    "allow_external_collectors": {
+      "default": false,
+      "description": "Whether telemetry may be sent outside the institution-configured collector endpoint.",
+      "title": "Allow External Collectors",
+      "type": "boolean"
+    },
+    "collector_url": {
+      "default": "",
+      "description": "Institution-owned OTLP/HTTP collector base URL.",
+      "title": "Collector Url",
+      "type": "string"
+    },
+    "domain_metrics": {
+      "default": true,
+      "description": "Whether to emit domain capability telemetry (tools, viewers, skills, compute adapters).",
+      "title": "Domain Metrics",
+      "type": "boolean"
+    },
+    "enabled": {
+      "default": false,
+      "description": "Whether network OTLP telemetry export is enabled; public default is false.",
+      "title": "Enabled",
+      "type": "boolean"
+    },
+    "identity_mode": {
+      "default": "anonymous",
+      "description": "How seat identity is represented in continuous telemetry.",
+      "enum": [
+        "anonymous",
+        "pseudonymous_cohort",
+        "attributed"
+      ],
+      "title": "Identity Mode",
+      "type": "string"
+    },
+    "max_tier": {
+      "default": "metadata",
+      "description": "Hard privacy ceiling for operational telemetry; content is never allowed.",
+      "enum": [
+        "off",
+        "metadata"
+      ],
+      "title": "Max Tier",
+      "type": "string"
+    },
+    "org_unit": {
+      "default": "",
+      "description": "Optional organizational unit or pilot cohort label attached to telemetry.",
+      "title": "Org Unit",
+      "type": "string"
+    },
+    "product_metrics": {
+      "default": true,
+      "description": "Whether to emit product telemetry (cost, tokens, latency, reliability, host health).",
+      "title": "Product Metrics",
+      "type": "boolean"
+    },
+    "signals": {
+      "description": "OTLP signal types to export; sites running Flowcept may omit traces to avoid duplicate step spans.",
+      "items": {
+        "enum": [
+          "metrics",
+          "traces",
+          "logs"
+        ],
+        "type": "string"
+      },
+      "title": "Signals",
+      "type": "array"
+    },
+    "spool": {
+      "$ref": "#/$defs/TelemetrySpoolPolicy",
+      "description": "Bounded local write-ahead disk spool limits for OTLP batches."
+    }
+  },
+  "title": "TelemetryPolicy",
+  "type": "object"
+}

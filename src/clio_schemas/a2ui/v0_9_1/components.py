@@ -24,15 +24,18 @@ import importlib.resources
 import json
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Annotated, Any, Literal, cast
+from typing import Annotated, Any, Literal, cast, get_args, get_origin
 
 from pydantic import (
     BaseModel,
     ConfigDict,
     Field,
     JsonValue,
+    SerializationInfo,
+    SerializerFunctionWrapHandler,
     create_model,
     field_validator,
+    model_serializer,
     model_validator,
 )
 
@@ -100,10 +103,38 @@ def _known_function_names() -> frozenset[str]:
     return frozenset(basic["functions"]) | CLIO_FUNCTION_NAMES
 
 
+def _is_identity(annotation: Any) -> bool:
+    """A single-value ``Literal``: a discriminator, not a default."""
+
+    return get_origin(annotation) is Literal and len(get_args(annotation)) == 1
+
+
 class _ClosedModel(BaseModel):
     """Strict immutable model used at the trusted catalog boundary."""
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True, populate_by_name=True)
+
+    @model_serializer(mode="wrap")
+    def _omit_unset(self, handler: SerializerFunctionWrapHandler, info: SerializationInfo) -> Any:
+        """Write only the properties that were set, plus the shape's identity.
+
+        A default is the reader's to apply. Writing it can break the catalog
+        the component was read against: a default ``None`` where the catalog
+        types the property non-null, or ``_FunctionCall``'s ``returnType:
+        "boolean"`` inside an action, where the catalog requires ``"void"``.
+        A single-value ``Literal`` (``component``, a typed call's
+        ``returnType``) names the shape, so it is always written.
+        """
+
+        data = handler(self)
+        if not isinstance(data, dict):
+            return data
+        for name, field in type(self).model_fields.items():
+            if name in self.model_fields_set or _is_identity(field.annotation):
+                continue
+            key = (field.serialization_alias or field.alias or name) if info.by_alias else name
+            data.pop(key, None)
+        return data
 
 
 class _DataBinding(_ClosedModel):
@@ -254,7 +285,10 @@ Checks = list[_CheckRule]
 
 
 class _TabDefinition(_ClosedModel):
+    id: Annotated[str, Field(min_length=1)] | None = None
     title: DynamicString
+    icon: str | None = None
+    tooltip: str | None = None
     child: ComponentId
 
 
@@ -507,13 +541,21 @@ TabsComponent = _component_model(
             DynamicString,
             Field(
                 description=(
-                    "Exactly a tabs[].child id, optionally bound to a data-model path. "
+                    "A tabs[].id or tabs[].child id, optionally bound to a data-model path. "
                     "For tabs=[{title:'Lifecycle',child:'lifecycleFrame'}], use "
-                    "'lifecycleFrame', not a nested diagram id or the title. "
+                    "'lifecycleFrame' (or its id), not a nested diagram id or the title. "
                     "Bind it for agent-driven tab review and shared dashboard navigation."
                 )
             ),
-        ]
+        ],
+        "onTabChange": Annotated[
+            Action,
+            Field(
+                description=(
+                    "Fired when the person switches tabs, with {tab, value} merged into context."
+                )
+            ),
+        ],
     },
 )
 ModalComponent = _component_model(
@@ -531,10 +573,13 @@ DividerComponent = _component_model(
 ButtonComponent = _component_model(
     "ButtonComponent",
     "Button",
-    "A clickable control wrapping one child, firing an action.",
+    "A clickable control wrapping one child (use Icon with accessibility.label or tooltip for an "
+    "icon-only square button), firing an action.",
     required={"child": ComponentId, "action": Action},
     optional={
         "variant": Literal["default", "primary", "borderless"],
+        "tone": Literal["default", "destructive"],
+        "tooltip": DynamicString,
         "checks": Checks,
     },
 )
@@ -551,6 +596,11 @@ TextFieldComponent = _component_model(
     "A single- or multi-line text input.",
     required={"label": DynamicString},
     optional={
+        "help": Annotated[
+            DynamicString,
+            Field(description="One line of explanation under the label."),
+        ],
+        "placeholder": DynamicString,
         "value": DynamicString,
         "variant": Literal["longText", "number", "shortText", "obscured"],
         "validationRegexp": str,
@@ -573,6 +623,10 @@ ChoicePickerComponent = _component_model(
     required={"options": list[_ChoiceOption], "value": DynamicStringList},
     optional={
         "label": DynamicString,
+        "help": Annotated[
+            DynamicString,
+            Field(description="One line of explanation under the label."),
+        ],
         "variant": Literal["multipleSelection", "mutuallyExclusive"],
         "displayStyle": Literal["checkbox", "chips"],
         "filterable": bool,

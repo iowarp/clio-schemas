@@ -1,0 +1,26 @@
+{
+  "additionalProperties": false,
+  "description": "Wire payload for Issuer ``revoke`` requests.",
+  "properties": {
+    "grant_id": {
+      "minLength": 1,
+      "title": "Grant Id",
+      "type": "string"
+    },
+    "reason": {
+      "default": "user_revoked",
+      "title": "Reason",
+      "type": "string"
+    },
+    "revoke_upstream": {
+      "default": true,
+      "title": "Revoke Upstream",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "grant_id"
+  ],
+  "title": "RevokeGrantRequest",
+  "type": "object"
+}

@@ -1,0 +1,129 @@
+{
+  "additionalProperties": false,
+  "description": "Per-seat fleet version, rollout ring, policy alignment, and host health row.",
+  "properties": {
+    "client_version": {
+      "description": "Reported CLIO client version string.",
+      "minLength": 1,
+      "title": "Client Version",
+      "type": "string"
+    },
+    "clio_core_posture": {
+      "default": "healthy",
+      "description": "Current embedded clio-core storage posture on the client.",
+      "enum": [
+        "healthy",
+        "degraded",
+        "error"
+      ],
+      "title": "Clio Core Posture",
+      "type": "string"
+    },
+    "host_arch": {
+      "default": "",
+      "description": "Client CPU architecture (for example x86_64 or arm64).",
+      "title": "Host Arch",
+      "type": "string"
+    },
+    "last_seen_at": {
+      "default": "",
+      "description": "ISO-8601 UTC timestamp when the Hub last received telemetry from this seat.",
+      "title": "Last Seen At",
+      "type": "string"
+    },
+    "org_unit": {
+      "default": "",
+      "description": "Optional organizational unit or cohort label.",
+      "title": "Org Unit",
+      "type": "string"
+    },
+    "os_type": {
+      "description": "Client operating system family.",
+      "enum": [
+        "windows",
+        "darwin",
+        "linux"
+      ],
+      "title": "Os Type",
+      "type": "string"
+    },
+    "policy_drift": {
+      "default": false,
+      "description": "True when the client's applied policy differs from the Hub target.",
+      "title": "Policy Drift",
+      "type": "boolean"
+    },
+    "policy_profile_id": {
+      "default": "",
+      "description": "Policy profile ID currently applied on the client.",
+      "title": "Policy Profile Id",
+      "type": "string"
+    },
+    "policy_version": {
+      "default": "",
+      "description": "Policy profile version currently applied on the client.",
+      "title": "Policy Version",
+      "type": "string"
+    },
+    "provenance_queue_posture": {
+      "default": "healthy",
+      "description": "Current provenance dispatcher queue posture on the client.",
+      "enum": [
+        "healthy",
+        "degraded",
+        "error"
+      ],
+      "title": "Provenance Queue Posture",
+      "type": "string"
+    },
+    "rollout_ring": {
+      "default": "general",
+      "description": "Active gradual rollout ring for this seat.",
+      "enum": [
+        "canary",
+        "pilot",
+        "general"
+      ],
+      "title": "Rollout Ring",
+      "type": "string"
+    },
+    "sandbox_posture": {
+      "default": "healthy",
+      "description": "Current OS sandbox enforcement posture on the client.",
+      "enum": [
+        "healthy",
+        "degraded",
+        "error"
+      ],
+      "title": "Sandbox Posture",
+      "type": "string"
+    },
+    "seat_id": {
+      "description": "Seat identifier per identity_mode (daily HMAC, salted cohort HMAC, or OIDC sub); never a hostname or OS username.",
+      "minLength": 1,
+      "title": "Seat Id",
+      "type": "string"
+    },
+    "spool_queued_bytes": {
+      "default": 0,
+      "description": "Unsent OTLP spool bytes currently queued on the client.",
+      "minimum": 0,
+      "title": "Spool Queued Bytes",
+      "type": "integer"
+    },
+    "turns_in_window": {
+      "default": 0,
+      "description": "Turns reported by this seat in the active time window.",
+      "minimum": 0,
+      "title": "Turns In Window",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "seat_id",
+    "client_version",
+    "os_type"
+  ],
+  "title": "FleetClientRow",
+  "type": "object"
+}

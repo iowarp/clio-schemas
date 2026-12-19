@@ -1,0 +1,73 @@
+{
+  "additionalProperties": false,
+  "description": "Side-by-side comparison of Plane A provenance vs Plane B telemetry wire payloads.",
+  "properties": {
+    "dropped_fields": {
+      "description": "Field names omitted by construction from metadata_payload.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Dropped Fields",
+      "type": "array"
+    },
+    "effective_provenance_tier": {
+      "default": "full",
+      "description": "Effective privacy tier enforced for the active Plane A provenance store.",
+      "enum": [
+        "off",
+        "metadata",
+        "redacted",
+        "full"
+      ],
+      "title": "Effective Provenance Tier",
+      "type": "string"
+    },
+    "effective_telemetry_tier": {
+      "default": "metadata",
+      "description": "Effective privacy tier enforced for Plane B OTLP export.",
+      "enum": [
+        "off",
+        "metadata"
+      ],
+      "title": "Effective Telemetry Tier",
+      "type": "string"
+    },
+    "event_type": {
+      "description": "SemanticEvent type inspected (for example llm.response.completed).",
+      "minLength": 1,
+      "title": "Event Type",
+      "type": "string"
+    },
+    "metadata_payload": {
+      "additionalProperties": true,
+      "description": "Constructive metadata-tier OTLP payload containing only allow-listed operational scalars and zero free-text content.",
+      "title": "Metadata Payload",
+      "type": "object"
+    },
+    "provenance_record": {
+      "additionalProperties": true,
+      "description": "Plane A provenance representation of the event.",
+      "title": "Provenance Record",
+      "type": "object"
+    },
+    "redacted_payload": {
+      "additionalProperties": true,
+      "description": "Redactor v2 sanitized payload for redacted provenance or opt-in case bundles.",
+      "title": "Redacted Payload",
+      "type": "object"
+    },
+    "redaction_rule_counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "description": "Per-rule replacement counts emitted by Redactor v2.",
+      "title": "Redaction Rule Counts",
+      "type": "object"
+    }
+  },
+  "required": [
+    "event_type"
+  ],
+  "title": "WirePreviewComparison",
+  "type": "object"
+}

@@ -100,6 +100,14 @@ function normalize(ts) {
 // ProbeKind1). For TypeScript we only care about the referenced type, so
 // collapse any `{$ref, ...siblings}` node to a bare `{$ref}`. This is a
 // type-generation-only transform; the canonical JSON Schema is untouched.
+//
+// It also types an annotation-only schema (pydantic's `Any`, e.g.
+// `{"title": "Value", "default": null}`) as `unknown`: json-schema-to-typescript
+// otherwise compiles it to an object index type, which refuses the strings,
+// numbers, arrays and nulls the wire allows. The title stays so the numbering
+// of other same-titled types does not shift.
+const ANNOTATION_KEYS = new Set(["title", "default", "description", "examples", "deprecated"]);
+
 function flattenRefSiblings(node) {
   if (Array.isArray(node)) {
     return node.map(flattenRefSiblings);
@@ -107,6 +115,13 @@ function flattenRefSiblings(node) {
   if (node && typeof node === "object") {
     if (typeof node.$ref === "string") {
       return { $ref: node.$ref };
+    }
+    const keys = Object.keys(node);
+    if (
+      typeof node.title === "string" &&
+      keys.every((key) => ANNOTATION_KEYS.has(key))
+    ) {
+      return { ...node, tsType: "unknown" };
     }
     const out = {};
     for (const [key, value] of Object.entries(node)) {

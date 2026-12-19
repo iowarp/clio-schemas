@@ -1,0 +1,61 @@
+{
+  "additionalProperties": false,
+  "description": "Typed, non-secret Issuer failure payload (no silent fallback).",
+  "properties": {
+    "code": {
+      "description": "Deterministic machine-readable failure code.",
+      "enum": [
+        "grant_invalid_signature",
+        "grant_malformed",
+        "grant_attenuation_violation",
+        "grant_revoked",
+        "grant_expired",
+        "grant_budget_exhausted",
+        "grant_epoch_superseded",
+        "grant_depth_exceeded",
+        "grant_permission_denied",
+        "grant_slot_violation",
+        "grant_not_found",
+        "grant_pending_approval",
+        "issuer_placement_unavailable",
+        "issuer_policy_denied",
+        "provider_not_supported",
+        "provider_disallowed",
+        "provider_holder_limit_exceeded",
+        "provider_credential_unavailable",
+        "vault_locked",
+        "vault_policy_blocked",
+        "upstream_mint_failed",
+        "transport_unavailable"
+      ],
+      "title": "Code",
+      "type": "string"
+    },
+    "detail": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Optional non-secret structured fields (for example provider_id, grant_id).",
+      "title": "Detail",
+      "type": "object"
+    },
+    "message": {
+      "description": "Human-readable diagnostic explanation.",
+      "minLength": 1,
+      "title": "Message",
+      "type": "string"
+    },
+    "retryable": {
+      "default": false,
+      "description": "True only when retrying the same request without changing the grant may succeed.",
+      "title": "Retryable",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "code",
+    "message"
+  ],
+  "title": "IssuerError",
+  "type": "object"
+}
