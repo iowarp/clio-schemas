@@ -2,12 +2,47 @@
 
 ## Unreleased
 
-## [0.9.12] - 2026-12-18
+## [0.9.14] - 2026-12-19
+
+Additive: every 0.9.13 surface still validates. (Written as 0.9.12 on its branch;
+renumbered after the integration branch moved on to 0.9.13.)
 
 ### Added
 
 - The A2UI data source pattern accepts `study://<study>/checks`, the study source with one
   row per check of a science log.
+
+## [0.9.13] - 2026-12-18
+
+Additive: every 0.9.12 surface still validates. A reader on 0.9.12 or older refuses a
+surface that uses this, so ship a writer only behind readers that pin 0.9.13. (Written as
+0.9.5 on its branch; renumbered after `develop` moved on to 0.9.12.)
+
+### Added
+
+- `clio.raster-viewport.v1`: optional `overlay` (`RasterOverlay` with `variable` and
+  optional `opacity` from 0 to 1, default 0.5): a second, integer variable of the same
+  NetCDF or zipped Zarr store drawn over the grid with a categorical palette. 0 and
+  missing cells are clear; the overlay follows the base's frame, extent and sampling.
+
+## [0.9.12] - 2026-12-18
+
+### Added
+
+- `clio-workspace/v1` kernel components (`catalog.json`, `catalog.clio.json`, `instructions.md`,
+  and pydantic models in `clio_schemas.a2ui.v0_9_1.content_components`):
+  - `clio.step-list.v1` (live numbered check/connection steps with Stop control and inline prompts).
+  - `clio.markdown.v1` (read-only Markdown document, inline `markdown` or artifact `dataUri`).
+  - `clio.fact-groups.v1` (grouped plain-language facts with secondary technical terms and provenance).
+- Promoted extended kernel props across `clio-workspace/v1` matching `gact-tui`'s renderer bounds:
+  - `Tabs`: `tabs[].id`, `tabs[].icon`, `tabs[].tooltip`, `onTabChange`.
+  - `TextField`: `help`, `placeholder`.
+  - `ChoicePicker`: `help`.
+  - `Button`: `tooltip`, `tone` (`default` | `destructive`).
+  - `clio.picker.v1`: `help`, `hiddenNote`, `rowActionLabel`.
+  - `clio.choice-table.v1`: `rowActionsStyle` (`menu` | `icons`), `ChoiceMenuItem.icon`, `ChoiceMenuItem.tooltip`.
+  - `clio.dialog.v1`: `tabs` `maxItems` raised to `8`, `DialogTab.tooltip`, `onTabChange`, `back`,
+    `footerNote`, `alert`, and `status.action.{icon, tooltip}`.
 
 ## [0.9.11] - 2026-12-14
 

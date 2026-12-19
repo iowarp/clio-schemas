@@ -1126,10 +1126,16 @@ def hand_authored_components() -> tuple[dict[str, Any], dict[str, Any]]:
         "SelectionState": _SELECTION_STATE_DEF,
     }
     from clio_schemas.a2ui.catalog_choice import choice_components  # noqa: PLC0415
+    from clio_schemas.a2ui.catalog_content import content_components  # noqa: PLC0415
     from clio_schemas.a2ui.catalog_dialog import dialog_components  # noqa: PLC0415
     from clio_schemas.a2ui.catalog_fields import field_components  # noqa: PLC0415
 
-    for extra, extra_defs in (field_components(), choice_components(), dialog_components()):
+    for extra, extra_defs in (
+        field_components(),
+        choice_components(),
+        dialog_components(),
+        content_components(),
+    ):
         components.update(extra)
         defs.update(extra_defs)
     return components, defs

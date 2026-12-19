@@ -5100,6 +5100,326 @@
           }
         }
       }
+    },
+    {
+      "id": "StepList-valid-with-prompt",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "steps_1",
+        "component": "clio.step-list.v1",
+        "title": "Connection check",
+        "status": "waiting",
+        "numbered": true,
+        "stop": {
+          "label": "Stop",
+          "action": {
+            "event": {
+              "name": "test.stop"
+            }
+          }
+        },
+        "steps": [
+          {
+            "id": "auth",
+            "title": "Verify code",
+            "state": "waiting",
+            "prompt": {
+              "title": "Enter one-time code",
+              "verbatim": "Token:",
+              "input": {
+                "value": {
+                  "path": "/otp"
+                },
+                "obscured": true,
+                "submitLabel": "Continue",
+                "action": {
+                  "event": {
+                    "name": "test.submit"
+                  }
+                }
+              },
+              "actions": [
+                {
+                  "label": "Cancel",
+                  "tone": "destructive",
+                  "action": {
+                    "event": {
+                      "name": "test.cancel"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "StepList-empty-steps-invalid",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "steps_empty",
+        "component": "clio.step-list.v1",
+        "steps": []
+      }
+    },
+    {
+      "id": "Markdown-inline-valid",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "md_inline",
+        "component": "clio.markdown.v1",
+        "title": "Site guide",
+        "markdown": "## Connecting\nUse your site key."
+      }
+    },
+    {
+      "id": "Markdown-dataUri-valid",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "md_uri",
+        "component": "clio.markdown.v1",
+        "title": "Site guide",
+        "dataUri": "artifact://artifact_guide01"
+      }
+    },
+    {
+      "id": "Markdown-both-markdown-and-dataUri-invalid",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "md_both",
+        "component": "clio.markdown.v1",
+        "markdown": "# Hi",
+        "dataUri": "artifact://artifact_guide01"
+      }
+    },
+    {
+      "id": "Markdown-neither-markdown-nor-dataUri-invalid",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "md_neither",
+        "component": "clio.markdown.v1",
+        "title": "Empty"
+      }
+    },
+    {
+      "id": "FactGroups-valid",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "facts_1",
+        "component": "clio.fact-groups.v1",
+        "meta": "Measured 2 minutes ago",
+        "unknownLabel": "Not measured yet",
+        "groups": [
+          {
+            "id": "compute",
+            "title": "Compute",
+            "technical": "slurm",
+            "facts": [
+              {
+                "label": "Scheduler",
+                "value": "Slurm 24.05",
+                "source": "probe",
+                "sourceTone": "positive"
+              },
+              {
+                "label": "GPU memory",
+                "value": null,
+                "unknown": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "Tabs-extended-props-valid",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "tabs_1",
+        "component": "Tabs",
+        "activeTab": {
+          "path": "/tab"
+        },
+        "onTabChange": {
+          "event": {
+            "name": "tab.change"
+          }
+        },
+        "tabs": [
+          {
+            "id": "overview",
+            "title": "Overview",
+            "icon": "info",
+            "tooltip": "Site overview",
+            "child": "overview_panel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RasterViewport-overlay-valid-0",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": {
+          "variable": "classes"
+        }
+      }
+    },
+    {
+      "id": "RasterViewport-overlay-valid-1",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": {
+          "variable": "classes",
+          "opacity": 0.5
+        }
+      }
+    },
+    {
+      "id": "RasterViewport-overlay-valid-2",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": {
+          "variable": "classes",
+          "opacity": 0
+        }
+      }
+    },
+    {
+      "id": "RasterViewport-overlay-valid-3",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": {
+          "variable": "classes",
+          "opacity": 1.0
+        }
+      }
+    },
+    {
+      "id": "RasterViewport-overlay-invalid-0",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": {}
+      }
+    },
+    {
+      "id": "RasterViewport-overlay-invalid-1",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": {
+          "opacity": 0.5
+        }
+      }
+    },
+    {
+      "id": "RasterViewport-overlay-invalid-2",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": {
+          "variable": ""
+        }
+      }
+    },
+    {
+      "id": "RasterViewport-overlay-invalid-3",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": {
+          "variable": "classes",
+          "opacity": 1.5
+        }
+      }
+    },
+    {
+      "id": "RasterViewport-overlay-invalid-4",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": {
+          "variable": "classes",
+          "opacity": -0.1
+        }
+      }
+    },
+    {
+      "id": "RasterViewport-overlay-invalid-5",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": {
+          "variable": "classes",
+          "colormap": "turbo"
+        }
+      }
+    },
+    {
+      "id": "RasterViewport-overlay-invalid-6",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "r",
+        "component": "clio.raster-viewport.v1",
+        "rasterUri": "artifact://artifact_a",
+        "variable": "field",
+        "overlay": "classes"
+      }
     }
   ]
 }

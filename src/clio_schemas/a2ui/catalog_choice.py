@@ -15,6 +15,7 @@ from typing import Any
 from clio_schemas.a2ui.catalog_render import COMMON_TYPES_ID
 from clio_schemas.a2ui.v0_9_1.choice_components import (
     CHOICE_ICONS,
+    CHOICE_ROW_ACTIONS_STYLES,
     CHOICE_TONES,
     MAX_CHOICE_COLUMNS,
     MAX_CHOICE_ID_LENGTH,
@@ -87,6 +88,8 @@ _MENU_ITEM_DEF: dict[str, Any] = {
     "properties": {
         "id": _ID,
         "label": _LABEL,
+        "icon": {"type": "string", "description": "Icon name for icon-style row actions."},
+        "tooltip": {"type": "string", "description": "Hover tooltip for icon-style row actions."},
         "destructive": {"type": "boolean"},
         "action": {**_ACTION, "description": "Its context gets {row}."},
     },
@@ -188,6 +191,14 @@ _CHOICE_TABLE_SCHEMA: dict[str, Any] = {
                     ),
                 },
                 "rowMenu": {**_MENU, "description": "Entries on every row's menu."},
+                "rowActionsStyle": {
+                    "type": "string",
+                    "enum": list(CHOICE_ROW_ACTIONS_STYLES),
+                    "description": (
+                        "How row actions render: 'menu' shows an overflow dropdown (default); "
+                        "'icons' renders each action as a square icon button with a tooltip."
+                    ),
+                },
                 "add": {
                     "type": "object",
                     "properties": {"label": _LABEL, "action": _ACTION},
