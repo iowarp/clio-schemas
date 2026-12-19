@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## [0.9.14] - 2026-12-19
+
+Additive: every 0.9.13 surface still validates. (Written as 0.9.12 on its branch;
+renumbered after the integration branch moved on to 0.9.13.)
+
+### Added
+
+- The A2UI data source pattern accepts `study://<study>/checks`, the study source with one
+  row per check of a science log.
+
 ## [0.9.13] - 2026-12-18
 
 Additive: every 0.9.12 surface still validates. A reader on 0.9.12 or older refuses a
