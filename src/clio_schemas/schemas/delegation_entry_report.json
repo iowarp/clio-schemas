@@ -1,0 +1,80 @@
+{
+  "additionalProperties": false,
+  "description": "Per-entry outcome reported by a site vault after receiving a credential bundle.",
+  "properties": {
+    "detail": {
+      "default": "",
+      "description": "Optional non-secret diagnostic note.",
+      "title": "Detail",
+      "type": "string"
+    },
+    "expires_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional ISO-8601 UTC expiration timestamp of the active entry on the site.",
+      "title": "Expires At"
+    },
+    "http_status": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional HTTP status code observed during the post-receive probe.",
+      "title": "Http Status"
+    },
+    "id": {
+      "description": "Vault credential entry identifier.",
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "kept_existing_longer_lived": {
+      "default": false,
+      "description": "True when the site kept an existing entry that outlives the incoming one.",
+      "title": "Kept Existing Longer Lived",
+      "type": "boolean"
+    },
+    "probe": {
+      "default": "ok",
+      "description": "Result of the site's non-secret credential probe after receive.",
+      "enum": [
+        "ok",
+        "rejected",
+        "unreachable",
+        "skipped"
+      ],
+      "title": "Probe",
+      "type": "string"
+    },
+    "provider": {
+      "description": "Catalog provider identifier.",
+      "minLength": 1,
+      "title": "Provider",
+      "type": "string"
+    },
+    "stored": {
+      "description": "True when the site vault stored or updated this entry.",
+      "title": "Stored",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "provider",
+    "stored"
+  ],
+  "title": "DelegationEntryReport",
+  "type": "object"
+}

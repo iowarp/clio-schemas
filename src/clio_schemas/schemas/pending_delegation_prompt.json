@@ -1,0 +1,521 @@
+{
+  "$defs": {
+    "CredentialSwarmInfo": {
+      "additionalProperties": false,
+      "description": "Non-secret swarm behavior and toggle state for one provider credential.",
+      "properties": {
+        "can_toggle": {
+          "default": true,
+          "description": "True when the user can switch swarm sharing on or off for this provider.",
+          "title": "Can Toggle",
+          "type": "boolean"
+        },
+        "duration_seconds": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional lifetime in seconds of one copy when kept alive from home.",
+          "title": "Duration Seconds"
+        },
+        "enabled": {
+          "default": true,
+          "description": "True when this provider is enabled for swarms.",
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "provider_id": {
+          "description": "Catalog provider identifier.",
+          "minLength": 1,
+          "title": "Provider Id",
+          "type": "string"
+        },
+        "provider_title": {
+          "description": "Human-readable provider name shown in hover text.",
+          "minLength": 1,
+          "title": "Provider Title",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Optional plain-language sentence explaining why state is 'off'.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "reason_code": {
+          "anyOf": [
+            {
+              "enum": [
+                "claude_terms",
+                "host_cloud_signin",
+                "github_app_rotation",
+                "local_only",
+                "policy_disabled",
+                "user_disabled",
+                "custom"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional structured reason code when state is 'off'.",
+          "title": "Reason Code"
+        },
+        "state": {
+          "description": "Swarm behavior state determining the summary phrase and hover explanation.",
+          "enum": [
+            "copied_forever",
+            "copied_until",
+            "renews_itself",
+            "renews_until",
+            "session_per_machine",
+            "needs_home",
+            "off"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp when the copy or sign-in stops working.",
+          "title": "Until"
+        }
+      },
+      "required": [
+        "provider_id",
+        "provider_title",
+        "state"
+      ],
+      "title": "CredentialSwarmInfo",
+      "type": "object"
+    },
+    "DelegationItemPlan": {
+      "additionalProperties": false,
+      "description": "One provider credential planned for delivery to a target site.",
+      "properties": {
+        "account": {
+          "description": "Account identifier being shared.",
+          "minLength": 1,
+          "title": "Account",
+          "type": "string"
+        },
+        "credential_id": {
+          "description": "Source vault credential entry identifier.",
+          "minLength": 1,
+          "title": "Credential Id",
+          "type": "string"
+        },
+        "duration_seconds": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional lifetime in seconds of one copy when kept alive from home.",
+          "title": "Duration Seconds"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp when the delivered secret expires.",
+          "title": "Expires At"
+        },
+        "kind": {
+          "description": "Credential kind being shared.",
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "mode": {
+          "default": "copy",
+          "description": "Whether the site receives a copy of the credential or a minted child token.",
+          "enum": [
+            "copy",
+            "mint"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "provider": {
+          "description": "Catalog provider identifier.",
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "provider_title": {
+          "description": "Human-readable provider name.",
+          "minLength": 1,
+          "title": "Provider Title",
+          "type": "string"
+        },
+        "renew_until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp after which renewal stops.",
+          "title": "Renew Until"
+        },
+        "reused_existing": {
+          "default": false,
+          "description": "True when the site already holds a valid credential that will be reused.",
+          "title": "Reused Existing",
+          "type": "boolean"
+        },
+        "swarm": {
+          "$ref": "#/$defs/CredentialSwarmInfo",
+          "description": "Swarm behavior summary shown to the user before approval."
+        },
+        "upkeep": {
+          "$ref": "#/$defs/Upkeep",
+          "description": "How the delivered credential stays alive on the site."
+        }
+      },
+      "required": [
+        "provider",
+        "provider_title",
+        "credential_id",
+        "account",
+        "kind",
+        "upkeep",
+        "swarm"
+      ],
+      "title": "DelegationItemPlan",
+      "type": "object"
+    },
+    "DelegationPlan": {
+      "additionalProperties": false,
+      "description": "Dry-run plan presented for user review before sharing credentials with target sites.",
+      "properties": {
+        "ask_mode": {
+          "default": "every_launch",
+          "description": "Current prompt cadence configured for this site.",
+          "enum": [
+            "every_launch",
+            "once_per_site",
+            "never"
+          ],
+          "title": "Ask Mode",
+          "type": "string"
+        },
+        "excluded": {
+          "description": "Providers excluded from this delegation and why.",
+          "items": {
+            "$ref": "#/$defs/ExcludedProviderPlan"
+          },
+          "title": "Excluded",
+          "type": "array"
+        },
+        "items": {
+          "description": "Provider credentials that will be shared with the target sites.",
+          "items": {
+            "$ref": "#/$defs/DelegationItemPlan"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "lease_shortened_by_policy": {
+          "default": false,
+          "description": "True when managed policy capped the requested lease duration.",
+          "title": "Lease Shortened By Policy",
+          "type": "boolean"
+        },
+        "lease_until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp when the planned lease ends.",
+          "title": "Lease Until"
+        },
+        "max_lease_until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC ceiling enforced by managed policy.",
+          "title": "Max Lease Until"
+        },
+        "plan_id": {
+          "description": "Unique identifier for this delegation plan.",
+          "minLength": 1,
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "requires_approval": {
+          "default": true,
+          "description": "True when user confirmation is required before pushing the bundle.",
+          "title": "Requires Approval",
+          "type": "boolean"
+        },
+        "sites": {
+          "description": "Target sites evaluated for this delegation.",
+          "items": {
+            "$ref": "#/$defs/SiteTargetStatus"
+          },
+          "title": "Sites",
+          "type": "array"
+        },
+        "suggested_ask_mode": {
+          "default": "once_per_site",
+          "description": "Recommended prompt cadence offered in the approval dialog.",
+          "enum": [
+            "every_launch",
+            "once_per_site",
+            "never"
+          ],
+          "title": "Suggested Ask Mode",
+          "type": "string"
+        },
+        "until_recalled": {
+          "default": false,
+          "description": "True when the planned lease continues until explicitly recalled.",
+          "title": "Until Recalled",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "plan_id",
+        "sites",
+        "items"
+      ],
+      "title": "DelegationPlan",
+      "type": "object"
+    },
+    "ExcludedProviderPlan": {
+      "additionalProperties": false,
+      "description": "One provider excluded from a planned site delegation, with plain-language reason.",
+      "properties": {
+        "provider": {
+          "description": "Catalog provider identifier.",
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "provider_title": {
+          "description": "Human-readable provider name.",
+          "minLength": 1,
+          "title": "Provider Title",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Plain-language explanation shown to the user.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "reason_code": {
+          "description": "Structured reason why this provider is excluded from the delegation.",
+          "enum": [
+            "claude_terms",
+            "host_cloud_signin",
+            "github_app_rotation",
+            "local_only",
+            "policy_disabled",
+            "user_disabled",
+            "custom",
+            "not_signed_in",
+            "site_unsupported",
+            "clio_missing",
+            "clio_outdated",
+            "policy_blocked"
+          ],
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "swarm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CredentialSwarmInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional swarm state explaining the provider's sharing posture."
+        }
+      },
+      "required": [
+        "provider",
+        "provider_title",
+        "reason_code",
+        "reason"
+      ],
+      "title": "ExcludedProviderPlan",
+      "type": "object"
+    },
+    "SiteTargetStatus": {
+      "additionalProperties": false,
+      "description": "Readiness and vault capability status for one target site in a delegation plan.",
+      "properties": {
+        "problem": {
+          "default": "",
+          "description": "Optional plain-language explanation of the site problem.",
+          "title": "Problem",
+          "type": "string"
+        },
+        "problem_code": {
+          "anyOf": [
+            {
+              "enum": [
+                "site_unsupported",
+                "clio_missing",
+                "clio_outdated",
+                "policy_blocked",
+                "unreachable",
+                "needs_sign_in"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional structured problem code when supported is False or action is needed.",
+          "title": "Problem Code"
+        },
+        "site_id": {
+          "description": "Stable target site identifier.",
+          "minLength": 1,
+          "title": "Site Id",
+          "type": "string"
+        },
+        "site_label": {
+          "description": "Human-readable target site name.",
+          "minLength": 1,
+          "title": "Site Label",
+          "type": "string"
+        },
+        "store_kind": {
+          "default": "owner_file",
+          "description": "Vault storage backend used on the target site.",
+          "enum": [
+            "owner_file",
+            "os_keyring"
+          ],
+          "title": "Store Kind",
+          "type": "string"
+        },
+        "supported": {
+          "default": true,
+          "description": "True when this target site can receive a token-vault bundle.",
+          "title": "Supported",
+          "type": "boolean"
+        },
+        "vault_dir": {
+          "default": "",
+          "description": "Non-secret vault directory path on the target site when known.",
+          "title": "Vault Dir",
+          "type": "string"
+        }
+      },
+      "required": [
+        "site_id",
+        "site_label"
+      ],
+      "title": "SiteTargetStatus",
+      "type": "object"
+    },
+    "Upkeep": {
+      "description": "How a vaulted credential stays alive over time.",
+      "enum": [
+        "nothing",
+        "itself",
+        "source"
+      ],
+      "title": "Upkeep",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Pending user approval prompt requesting confirmation for a DelegationPlan.",
+  "properties": {
+    "created_at": {
+      "description": "ISO-8601 UTC timestamp when the approval prompt was created.",
+      "minLength": 1,
+      "title": "Created At",
+      "type": "string"
+    },
+    "plan": {
+      "$ref": "#/$defs/DelegationPlan",
+      "description": "Delegation plan awaiting user approval."
+    },
+    "request_id": {
+      "description": "Unique prompt request identifier used to approve or decline.",
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "run_label": {
+      "default": "",
+      "description": "Optional human-readable label for the swarm or remote run requesting access.",
+      "title": "Run Label",
+      "type": "string"
+    },
+    "session_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional session identifier that triggered this delegation prompt.",
+      "title": "Session Id"
+    }
+  },
+  "required": [
+    "request_id",
+    "created_at",
+    "plan"
+  ],
+  "title": "PendingDelegationPrompt",
+  "type": "object"
+}

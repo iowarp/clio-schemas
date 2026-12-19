@@ -6,5 +6,6 @@
  */
 
 export type {
-  CredentialLocationInfo
+  CredentialLocationInfo,
+  CredentialSwarmInfo
 } from "./_models";

@@ -6,5 +6,6 @@
  */
 
 export type {
-  RevokeGrantResponse
+  RevocationOutcome,
+  SignOutResult
 } from "./_models";

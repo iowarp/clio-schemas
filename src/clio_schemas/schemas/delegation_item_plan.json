@@ -1,0 +1,229 @@
+{
+  "$defs": {
+    "CredentialSwarmInfo": {
+      "additionalProperties": false,
+      "description": "Non-secret swarm behavior and toggle state for one provider credential.",
+      "properties": {
+        "can_toggle": {
+          "default": true,
+          "description": "True when the user can switch swarm sharing on or off for this provider.",
+          "title": "Can Toggle",
+          "type": "boolean"
+        },
+        "duration_seconds": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional lifetime in seconds of one copy when kept alive from home.",
+          "title": "Duration Seconds"
+        },
+        "enabled": {
+          "default": true,
+          "description": "True when this provider is enabled for swarms.",
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "provider_id": {
+          "description": "Catalog provider identifier.",
+          "minLength": 1,
+          "title": "Provider Id",
+          "type": "string"
+        },
+        "provider_title": {
+          "description": "Human-readable provider name shown in hover text.",
+          "minLength": 1,
+          "title": "Provider Title",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Optional plain-language sentence explaining why state is 'off'.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "reason_code": {
+          "anyOf": [
+            {
+              "enum": [
+                "claude_terms",
+                "host_cloud_signin",
+                "github_app_rotation",
+                "local_only",
+                "policy_disabled",
+                "user_disabled",
+                "custom"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional structured reason code when state is 'off'.",
+          "title": "Reason Code"
+        },
+        "state": {
+          "description": "Swarm behavior state determining the summary phrase and hover explanation.",
+          "enum": [
+            "copied_forever",
+            "copied_until",
+            "renews_itself",
+            "renews_until",
+            "session_per_machine",
+            "needs_home",
+            "off"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp when the copy or sign-in stops working.",
+          "title": "Until"
+        }
+      },
+      "required": [
+        "provider_id",
+        "provider_title",
+        "state"
+      ],
+      "title": "CredentialSwarmInfo",
+      "type": "object"
+    },
+    "Upkeep": {
+      "description": "How a vaulted credential stays alive over time.",
+      "enum": [
+        "nothing",
+        "itself",
+        "source"
+      ],
+      "title": "Upkeep",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One provider credential planned for delivery to a target site.",
+  "properties": {
+    "account": {
+      "description": "Account identifier being shared.",
+      "minLength": 1,
+      "title": "Account",
+      "type": "string"
+    },
+    "credential_id": {
+      "description": "Source vault credential entry identifier.",
+      "minLength": 1,
+      "title": "Credential Id",
+      "type": "string"
+    },
+    "duration_seconds": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional lifetime in seconds of one copy when kept alive from home.",
+      "title": "Duration Seconds"
+    },
+    "expires_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional ISO-8601 UTC timestamp when the delivered secret expires.",
+      "title": "Expires At"
+    },
+    "kind": {
+      "description": "Credential kind being shared.",
+      "minLength": 1,
+      "title": "Kind",
+      "type": "string"
+    },
+    "mode": {
+      "default": "copy",
+      "description": "Whether the site receives a copy of the credential or a minted child token.",
+      "enum": [
+        "copy",
+        "mint"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "provider": {
+      "description": "Catalog provider identifier.",
+      "minLength": 1,
+      "title": "Provider",
+      "type": "string"
+    },
+    "provider_title": {
+      "description": "Human-readable provider name.",
+      "minLength": 1,
+      "title": "Provider Title",
+      "type": "string"
+    },
+    "renew_until": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional ISO-8601 UTC timestamp after which renewal stops.",
+      "title": "Renew Until"
+    },
+    "reused_existing": {
+      "default": false,
+      "description": "True when the site already holds a valid credential that will be reused.",
+      "title": "Reused Existing",
+      "type": "boolean"
+    },
+    "swarm": {
+      "$ref": "#/$defs/CredentialSwarmInfo",
+      "description": "Swarm behavior summary shown to the user before approval."
+    },
+    "upkeep": {
+      "$ref": "#/$defs/Upkeep",
+      "description": "How the delivered credential stays alive on the site."
+    }
+  },
+  "required": [
+    "provider",
+    "provider_title",
+    "credential_id",
+    "account",
+    "kind",
+    "upkeep",
+    "swarm"
+  ],
+  "title": "DelegationItemPlan",
+  "type": "object"
+}

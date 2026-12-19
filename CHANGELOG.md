@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+## [0.9.14] - 2026-12-19
+
+### Added
+
+- `clio_schemas.vault`: canonical token vault and swarm delegation contracts
+  (`Upkeep`, `Secret`, `Renewal`, `Origin`, `Credential`, `Bundle`, `VaultIdentity`,
+  `CredentialInfo`, `DelegationItemPlan`, `ExcludedProviderPlan`, `SiteTargetStatus`,
+  `DelegationPlan`, `PendingDelegationPrompt`, `DelegationEntryReport`, `ReceiveReport`,
+  `DelegationProviderSummary`, `Delegation`, `RecallResult`, `SignOutResult`,
+  `VaultErrorPayload`, and typed `VaultError` exception hierarchy).
+- `clio_schemas.secret_storage`: `CredentialSwarmState`, `SwarmOffReasonCode`,
+  `CredentialSwarmInfo`, and optional `CredentialLocationInfo.swarm`.
+
+### Removed
+
+- Removed the superseded grant/issuer protocol module and its exported schemas, along
+  with `IssuerLocation`, `SecretStoragePolicy.allowed_issuer_locations`, and
+  `"remote_broker"` from `SecretBackendKind`.
+
 ## [0.9.13] - 2026-12-18
 
 Additive: every 0.9.12 surface still validates. A reader on 0.9.12 or older refuses a
@@ -38,15 +57,10 @@ surface that uses this, so ship a writer only behind readers that pin 0.9.13. (W
 
 ### Added
 
-- `clio_schemas.grants`: canonical `Grant`, `GrantBlock`, `SlotRange`, `GrantPermission`,
-  `GrantBudget`, `GrantLifetime`, `GrantProofOfPossession`, `GrantSummary`,
-  `ProviderAuthSpec`, `IssuerError`, `GrantErrorCode`, `IssueGrantRequest`/`Response`,
-  `AcquireCredentialRequest`/`Response`, `RevokeGrantRequest`/`Response`,
-  `GrantRevokedPush`, and `IssuerWireFrame` (`clio.issuer.v1`) exported to JSON Schema
-  and generated TypeScript.
-- `clio_schemas.secret_storage`: additive `IssuerLocation`, `"remote_broker"` in
-  `SecretBackendKind`, and `SecretStoragePolicy` forwarding gate fields
-  (`allow_remote_grant_forwarding`, `allowed_issuer_locations`, `max_remote_grant_ttl_s`).
+- Former grants module (superseded by `clio_schemas.vault` in 0.9.14): canonical grant
+  and issuer wire contracts exported to JSON Schema and generated TypeScript.
+- `clio_schemas.secret_storage`: additive forwarding gate fields on
+  `SecretStoragePolicy` (`allow_remote_grant_forwarding`, `max_remote_grant_ttl_s`).
 
 ## [0.9.10] - 2026-12-14
 

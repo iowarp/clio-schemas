@@ -1,0 +1,75 @@
+{
+  "additionalProperties": false,
+  "description": "Truthful outcome of taking back (recalling) a site delegation.",
+  "properties": {
+    "copied_still_valid": {
+      "description": "Provider IDs whose copied credentials could not be revoked remotely and may remain valid until rotated or expired.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Copied Still Valid",
+      "type": "array"
+    },
+    "delegation_id": {
+      "description": "Identifier of the delegation being recalled.",
+      "minLength": 1,
+      "title": "Delegation Id",
+      "type": "string"
+    },
+    "detail": {
+      "default": "",
+      "description": "Optional plain-language summary of partial or offline recall outcomes.",
+      "title": "Detail",
+      "type": "string"
+    },
+    "entries_released": {
+      "default": 0,
+      "description": "Number of credential entries deleted or released on the site vault.",
+      "minimum": 0,
+      "title": "Entries Released",
+      "type": "integer"
+    },
+    "manage_urls": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Provider ID to account management URL for manual token rotation.",
+      "title": "Manage Urls",
+      "type": "object"
+    },
+    "minted_deleted": {
+      "description": "Provider IDs whose minted child tokens were deleted upstream.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Minted Deleted",
+      "type": "array"
+    },
+    "sessions_revoked": {
+      "description": "Provider IDs whose upstream sessions were revoked.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Sessions Revoked",
+      "type": "array"
+    },
+    "site_id": {
+      "description": "Identifier of the target site.",
+      "minLength": 1,
+      "title": "Site Id",
+      "type": "string"
+    },
+    "site_reached": {
+      "description": "True when the site vault was reached and instructed to drop the lease.",
+      "title": "Site Reached",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "delegation_id",
+    "site_id",
+    "site_reached"
+  ],
+  "title": "RecallResult",
+  "type": "object"
+}

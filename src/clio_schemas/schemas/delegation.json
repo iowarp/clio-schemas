@@ -1,0 +1,263 @@
+{
+  "$defs": {
+    "DelegationProviderSummary": {
+      "additionalProperties": false,
+      "description": "Summary of one provider credential active under a site delegation.",
+      "properties": {
+        "account": {
+          "description": "Account identifier shared under this delegation.",
+          "minLength": 1,
+          "title": "Account",
+          "type": "string"
+        },
+        "credential_id": {
+          "description": "Vault credential entry identifier.",
+          "minLength": 1,
+          "title": "Credential Id",
+          "type": "string"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC expiration timestamp of the site copy.",
+          "title": "Expires At"
+        },
+        "minted_provider_ref": {
+          "default": "",
+          "description": "Provider-side token reference when minted on demand, empty for copied secrets.",
+          "title": "Minted Provider Ref",
+          "type": "string"
+        },
+        "probe": {
+          "default": "ok",
+          "description": "Latest observed probe status for this provider on the site.",
+          "enum": [
+            "ok",
+            "rejected",
+            "unreachable",
+            "skipped"
+          ],
+          "title": "Probe",
+          "type": "string"
+        },
+        "provider": {
+          "description": "Catalog provider identifier.",
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "provider_title": {
+          "description": "Human-readable provider name.",
+          "minLength": 1,
+          "title": "Provider Title",
+          "type": "string"
+        },
+        "upkeep": {
+          "$ref": "#/$defs/Upkeep",
+          "description": "How this delegated credential stays alive."
+        }
+      },
+      "required": [
+        "provider",
+        "provider_title",
+        "credential_id",
+        "account",
+        "upkeep"
+      ],
+      "title": "DelegationProviderSummary",
+      "type": "object"
+    },
+    "Upkeep": {
+      "description": "How a vaulted credential stays alive over time.",
+      "enum": [
+        "nothing",
+        "itself",
+        "source"
+      ],
+      "title": "Upkeep",
+      "type": "string"
+    },
+    "VaultIdentity": {
+      "additionalProperties": false,
+      "description": "Non-secret identity of a home or site vault.",
+      "properties": {
+        "id": {
+          "description": "Stable vault identifier.",
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "description": "Human-readable vault label (for example hostname or site name).",
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "role": {
+          "default": "home",
+          "description": "Whether this vault acts as a user home vault or a remote site vault.",
+          "enum": [
+            "home",
+            "site"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "VaultIdentity",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Durable record of one home-to-site credential delegation.",
+  "properties": {
+    "attention_provider": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional provider ID requiring user action when state is not working.",
+      "title": "Attention Provider"
+    },
+    "created_at": {
+      "description": "ISO-8601 UTC timestamp when this delegation was created.",
+      "minLength": 1,
+      "title": "Created At",
+      "type": "string"
+    },
+    "ended_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional ISO-8601 UTC timestamp when this delegation ended or was recalled.",
+      "title": "Ended At"
+    },
+    "from_vault": {
+      "$ref": "#/$defs/VaultIdentity",
+      "description": "Identity of the home vault that created this delegation."
+    },
+    "id": {
+      "description": "Unique delegation identifier.",
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "last_error": {
+      "default": "",
+      "description": "Optional plain-language description of the last failure.",
+      "title": "Last Error",
+      "type": "string"
+    },
+    "last_error_code": {
+      "default": "",
+      "description": "Optional machine-readable code from the last failed upkeep or recall attempt.",
+      "title": "Last Error Code",
+      "type": "string"
+    },
+    "lease_until": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional ISO-8601 UTC timestamp when this delegation lease expires.",
+      "title": "Lease Until"
+    },
+    "needs_home_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional ISO-8601 UTC deadline by which home must push a fresh copy.",
+      "title": "Needs Home By"
+    },
+    "providers": {
+      "description": "Providers included in this delegation.",
+      "items": {
+        "$ref": "#/$defs/DelegationProviderSummary"
+      },
+      "title": "Providers",
+      "type": "array"
+    },
+    "site_id": {
+      "description": "Target site identifier.",
+      "minLength": 1,
+      "title": "Site Id",
+      "type": "string"
+    },
+    "site_label": {
+      "description": "Human-readable target site name.",
+      "minLength": 1,
+      "title": "Site Label",
+      "type": "string"
+    },
+    "state": {
+      "default": "working",
+      "description": "Current operational state of this delegation.",
+      "enum": [
+        "working",
+        "needs_home",
+        "needs_site_signin",
+        "needs_provider_signin",
+        "taking_back",
+        "ended"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "until_recalled": {
+      "default": false,
+      "description": "True when this delegation remains active until explicitly recalled.",
+      "title": "Until Recalled",
+      "type": "boolean"
+    },
+    "updated_at": {
+      "description": "ISO-8601 UTC timestamp when this delegation was last updated.",
+      "minLength": 1,
+      "title": "Updated At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "site_id",
+    "site_label",
+    "from_vault",
+    "providers",
+    "created_at",
+    "updated_at"
+  ],
+  "title": "Delegation",
+  "type": "object"
+}

@@ -19,14 +19,7 @@ SecretBackendKind = Literal[
     "memory",
     "environment",
     "external_cli",
-    "remote_broker",
     "policy_blocked",
-]
-
-IssuerLocation = Literal[
-    "in_process_local",
-    "laptop_relay",
-    "org_hub",
 ]
 
 SecretStorageMode = Literal[
@@ -39,6 +32,26 @@ RevocationStatus = Literal[
     "revoked",
     "local_purged_public_client",
     "network_failed_local_purged",
+]
+
+CredentialSwarmState = Literal[
+    "copied_forever",
+    "copied_until",
+    "renews_itself",
+    "renews_until",
+    "session_per_machine",
+    "needs_home",
+    "off",
+]
+
+SwarmOffReasonCode = Literal[
+    "claude_terms",
+    "host_cloud_signin",
+    "github_app_rotation",
+    "local_only",
+    "policy_disabled",
+    "user_disabled",
+    "custom",
 ]
 
 
@@ -82,20 +95,16 @@ class SecretStoragePolicy(_SecretStorageContract):
     allow_remote_grant_forwarding: bool = Field(
         default=True,
         description=(
-            "When true, credentials may be forwarded to remote agents over a Grant Issuer "
-            "(such as laptop_relay over clio-relay). When false, forwarding fails closed."
+            "When true, credentials may be shared with remote sites via the token vault. "
+            "When false, giving a site access fails closed."
         ),
-    )
-    allowed_issuer_locations: list[IssuerLocation] = Field(
-        default_factory=lambda: ["in_process_local", "laptop_relay", "org_hub"],
-        description=("Permitted Grant Issuer locations enforced at placement and issuance time."),
     )
     max_remote_grant_ttl_s: int | None = Field(
         default=None,
         ge=60,
         description=(
-            "Optional hard ceiling in seconds on remote grant calendar lifetime "
-            "(None leaves lifetime governed by provider and request bounds)."
+            "Optional hard ceiling in seconds on the longest lease when giving a site access "
+            "(None leaves lease duration governed by provider and user choices)."
         ),
     )
 
@@ -138,6 +147,47 @@ class SecretStorePosture(_SecretStorageContract):
     )
 
 
+class CredentialSwarmInfo(_SecretStorageContract):
+    """Non-secret swarm behavior and toggle state for one provider credential."""
+
+    provider_id: str = Field(
+        min_length=1,
+        description="Catalog provider identifier.",
+    )
+    provider_title: str = Field(
+        min_length=1,
+        description="Human-readable provider name shown in hover text.",
+    )
+    state: CredentialSwarmState = Field(
+        description="Swarm behavior state determining the summary phrase and hover explanation.",
+    )
+    enabled: bool = Field(
+        default=True,
+        description="True when this provider is enabled for swarms.",
+    )
+    can_toggle: bool = Field(
+        default=True,
+        description="True when the user can switch swarm sharing on or off for this provider.",
+    )
+    until: str | None = Field(
+        default=None,
+        description="Optional ISO-8601 UTC timestamp when the copy or sign-in stops working.",
+    )
+    duration_seconds: int | None = Field(
+        default=None,
+        ge=1,
+        description="Optional lifetime in seconds of one copy when kept alive from home.",
+    )
+    reason_code: SwarmOffReasonCode | None = Field(
+        default=None,
+        description="Optional structured reason code when state is 'off'.",
+    )
+    reason: str = Field(
+        default="",
+        description="Optional plain-language sentence explaining why state is 'off'.",
+    )
+
+
 class CredentialLocationInfo(_SecretStorageContract):
     """Non-secret provenance describing where one credential is stored or resolved."""
 
@@ -166,6 +216,10 @@ class CredentialLocationInfo(_SecretStorageContract):
     detail: str = Field(
         default="",
         description="Optional plain-language detail or remediation note (never a secret value).",
+    )
+    swarm: CredentialSwarmInfo | None = Field(
+        default=None,
+        description="Optional swarm sharing behavior and toggle state for signed-in providers.",
     )
 
 

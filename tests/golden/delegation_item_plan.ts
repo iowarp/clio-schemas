@@ -6,5 +6,7 @@
  */
 
 export type {
-  IssuerError
+  CredentialSwarmInfo,
+  DelegationItemPlan,
+  Upkeep
 } from "./_models";
