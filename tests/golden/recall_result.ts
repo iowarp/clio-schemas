@@ -6,6 +6,5 @@
  */
 
 export type {
-  IssuerError,
-  IssuerWireFrame
+  RecallResult
 } from "./_models";

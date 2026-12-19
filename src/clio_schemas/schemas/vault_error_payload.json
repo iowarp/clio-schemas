@@ -1,0 +1,125 @@
+{
+  "$defs": {
+    "VaultIdentity": {
+      "additionalProperties": false,
+      "description": "Non-secret identity of a home or site vault.",
+      "properties": {
+        "id": {
+          "description": "Stable vault identifier.",
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "description": "Human-readable vault label (for example hostname or site name).",
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "role": {
+          "default": "home",
+          "description": "Whether this vault acts as a user home vault or a remote site vault.",
+          "enum": [
+            "home",
+            "site"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "VaultIdentity",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Non-secret structured error payload returned when a vault operation cannot proceed.",
+  "properties": {
+    "account": {
+      "default": "",
+      "description": "Optional account identifier associated with the error.",
+      "title": "Account",
+      "type": "string"
+    },
+    "accounts": {
+      "description": "Available account identifiers when code is 'ambiguous_account'.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Accounts",
+      "type": "array"
+    },
+    "code": {
+      "description": "Machine-readable vault error code.",
+      "enum": [
+        "credential_missing",
+        "credential_expired",
+        "sign_in_required",
+        "consent_required",
+        "renewal_failed",
+        "ambiguous_account",
+        "swarm_off",
+        "policy_blocked",
+        "vault_locked"
+      ],
+      "title": "Code",
+      "type": "string"
+    },
+    "home_vaults": {
+      "description": "Home vaults that can supply or refresh this credential.",
+      "items": {
+        "$ref": "#/$defs/VaultIdentity"
+      },
+      "title": "Home Vaults",
+      "type": "array"
+    },
+    "manage_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional provider URL where the user can resolve sign-in or consent.",
+      "title": "Manage Url"
+    },
+    "message": {
+      "description": "Plain-language explanation and remediation guidance.",
+      "minLength": 1,
+      "title": "Message",
+      "type": "string"
+    },
+    "provider": {
+      "description": "Catalog provider identifier associated with the error.",
+      "minLength": 1,
+      "title": "Provider",
+      "type": "string"
+    },
+    "resource": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional resource scope associated with the error.",
+      "title": "Resource"
+    }
+  },
+  "required": [
+    "code",
+    "provider",
+    "message"
+  ],
+  "title": "VaultErrorPayload",
+  "type": "object"
+}

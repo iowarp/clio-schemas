@@ -6,5 +6,7 @@
  */
 
 export type {
-  GrantRevokedPush
+  DelegationEntryReport,
+  ReceiveReport,
+  VaultIdentity
 } from "./_models";

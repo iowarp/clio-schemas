@@ -6,12 +6,6 @@
  */
 
 export type {
-  AcquireCredentialRequest,
-  Grant,
-  GrantBlock,
-  GrantBudget,
-  GrantLifetime,
-  GrantPermission,
-  GrantProofOfPossession,
-  SlotRange
+  VaultErrorPayload,
+  VaultIdentity
 } from "./_models";

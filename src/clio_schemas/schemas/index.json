@@ -472,142 +472,6 @@
       "title": "AcceptedParameter",
       "type": "object"
     },
-    "AcquireCredentialRequest": {
-      "additionalProperties": false,
-      "description": "Wire payload for Issuer ``acquire_credential`` requests.",
-      "properties": {
-        "actions": {
-          "items": {
-            "type": "string"
-          },
-          "minItems": 1,
-          "title": "Actions",
-          "type": "array"
-        },
-        "grant": {
-          "$ref": "#/$defs/Grant"
-        },
-        "min_ttl_s": {
-          "default": 0,
-          "minimum": 0,
-          "title": "Min Ttl S",
-          "type": "integer"
-        },
-        "proof": {
-          "$ref": "#/$defs/GrantProofOfPossession"
-        },
-        "provider_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Provider Id"
-        },
-        "resource": {
-          "minLength": 1,
-          "title": "Resource",
-          "type": "string"
-        },
-        "resource_server": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Resource Server"
-        }
-      },
-      "required": [
-        "grant",
-        "proof",
-        "resource",
-        "actions"
-      ],
-      "title": "AcquireCredentialRequest",
-      "type": "object"
-    },
-    "AcquireCredentialResponse": {
-      "additionalProperties": false,
-      "description": "Wire payload for Issuer ``acquire_credential`` responses.",
-      "properties": {
-        "credential": {
-          "default": "",
-          "title": "Credential",
-          "type": "string"
-        },
-        "credential_type": {
-          "default": "bearer",
-          "enum": [
-            "bearer",
-            "gateway_ticket",
-            "grant_proof",
-            "api_key"
-          ],
-          "title": "Credential Type",
-          "type": "string"
-        },
-        "endpoint": {
-          "default": "",
-          "title": "Endpoint",
-          "type": "string"
-        },
-        "epoch": {
-          "default": 0,
-          "minimum": 0,
-          "title": "Epoch",
-          "type": "integer"
-        },
-        "expires_at": {
-          "minLength": 1,
-          "title": "Expires At",
-          "type": "string"
-        },
-        "grant_id": {
-          "minLength": 1,
-          "title": "Grant Id",
-          "type": "string"
-        },
-        "headers": {
-          "additionalProperties": {
-            "type": "string"
-          },
-          "title": "Headers",
-          "type": "object"
-        },
-        "mode": {
-          "enum": [
-            "delegated_token",
-            "gateway_proxy",
-            "ephemeral_run_service",
-            "personal_single_holder"
-          ],
-          "title": "Mode",
-          "type": "string"
-        },
-        "provider_id": {
-          "minLength": 1,
-          "title": "Provider Id",
-          "type": "string"
-        }
-      },
-      "required": [
-        "provider_id",
-        "mode",
-        "expires_at",
-        "grant_id"
-      ],
-      "title": "AcquireCredentialResponse",
-      "type": "object"
-    },
     "ActionCardAction": {
       "additionalProperties": false,
       "description": "One action exposed by an action card.",
@@ -2059,6 +1923,175 @@
       "title": "CreateSurfacePayload",
       "type": "object"
     },
+    "CredentialInfo": {
+      "additionalProperties": false,
+      "description": "Non-secret metadata view of one credential stored in a vault.",
+      "properties": {
+        "account": {
+          "description": "Account identifier within the provider.",
+          "minLength": 1,
+          "title": "Account",
+          "type": "string"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp when the current secret expires.",
+          "title": "Expires At"
+        },
+        "id": {
+          "description": "Canonical vault entry identifier.",
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Credential kind (for example oauth_token, api_key, pat).",
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "lease_until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp when the active site lease expires.",
+          "title": "Lease Until"
+        },
+        "leased_from": {
+          "description": "Home vaults currently leasing this credential to a site vault.",
+          "items": {
+            "$ref": "#/$defs/VaultIdentity"
+          },
+          "title": "Leased From",
+          "type": "array"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CredentialLocationInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional storage posture and swarm sharing metadata for this credential."
+        },
+        "origin": {
+          "description": "Provenance describing where this credential came from.",
+          "discriminator": {
+            "mapping": {
+              "delegated": "#/$defs/DelegatedOrigin",
+              "external": "#/$defs/ExternalOrigin",
+              "minted": "#/$defs/MintedOrigin",
+              "signed_in": "#/$defs/SignedInOrigin"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/SignedInOrigin"
+            },
+            {
+              "$ref": "#/$defs/ExternalOrigin"
+            },
+            {
+              "$ref": "#/$defs/DelegatedOrigin"
+            },
+            {
+              "$ref": "#/$defs/MintedOrigin"
+            }
+          ],
+          "title": "Origin"
+        },
+        "provider": {
+          "description": "Catalog provider identifier.",
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "provider_title": {
+          "default": "",
+          "description": "Human-readable provider name.",
+          "title": "Provider Title",
+          "type": "string"
+        },
+        "rejected_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp when upstream rejected this credential.",
+          "title": "Rejected At"
+        },
+        "renew_until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp after which renewal stops.",
+          "title": "Renew Until"
+        },
+        "resource": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional resource scope for this credential.",
+          "title": "Resource"
+        },
+        "updated_at": {
+          "description": "ISO-8601 UTC timestamp when this entry was last updated.",
+          "minLength": 1,
+          "title": "Updated At",
+          "type": "string"
+        },
+        "upkeep": {
+          "$ref": "#/$defs/Upkeep",
+          "description": "How this credential stays alive: nothing, itself, or source."
+        }
+      },
+      "required": [
+        "id",
+        "provider",
+        "kind",
+        "account",
+        "upkeep",
+        "origin",
+        "updated_at"
+      ],
+      "title": "CredentialInfo",
+      "type": "object"
+    },
     "CredentialLocationInfo": {
       "additionalProperties": false,
       "description": "Non-secret provenance describing where one credential is stored or resolved.",
@@ -2072,7 +2105,6 @@
             "memory",
             "environment",
             "external_cli",
-            "remote_broker",
             "policy_blocked"
           ],
           "title": "Backend",
@@ -2107,6 +2139,18 @@
           "minLength": 1,
           "title": "Store Label",
           "type": "string"
+        },
+        "swarm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CredentialSwarmInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional swarm sharing behavior and toggle state for signed-in providers."
         }
       },
       "required": [
@@ -2114,6 +2158,112 @@
         "store_label"
       ],
       "title": "CredentialLocationInfo",
+      "type": "object"
+    },
+    "CredentialSwarmInfo": {
+      "additionalProperties": false,
+      "description": "Non-secret swarm behavior and toggle state for one provider credential.",
+      "properties": {
+        "can_toggle": {
+          "default": true,
+          "description": "True when the user can switch swarm sharing on or off for this provider.",
+          "title": "Can Toggle",
+          "type": "boolean"
+        },
+        "duration_seconds": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional lifetime in seconds of one copy when kept alive from home.",
+          "title": "Duration Seconds"
+        },
+        "enabled": {
+          "default": true,
+          "description": "True when this provider is enabled for swarms.",
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "provider_id": {
+          "description": "Catalog provider identifier.",
+          "minLength": 1,
+          "title": "Provider Id",
+          "type": "string"
+        },
+        "provider_title": {
+          "description": "Human-readable provider name shown in hover text.",
+          "minLength": 1,
+          "title": "Provider Title",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Optional plain-language sentence explaining why state is 'off'.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "reason_code": {
+          "anyOf": [
+            {
+              "enum": [
+                "claude_terms",
+                "host_cloud_signin",
+                "github_app_rotation",
+                "local_only",
+                "policy_disabled",
+                "user_disabled",
+                "custom"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional structured reason code when state is 'off'.",
+          "title": "Reason Code"
+        },
+        "state": {
+          "description": "Swarm behavior state determining the summary phrase and hover explanation.",
+          "enum": [
+            "copied_forever",
+            "copied_until",
+            "renews_itself",
+            "renews_until",
+            "session_per_machine",
+            "needs_home",
+            "off"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp when the copy or sign-in stops working.",
+          "title": "Until"
+        }
+      },
+      "required": [
+        "provider_id",
+        "provider_title",
+        "state"
+      ],
+      "title": "CredentialSwarmInfo",
       "type": "object"
     },
     "Custody": {
@@ -2126,6 +2276,554 @@
       ],
       "title": "Custody",
       "type": "string"
+    },
+    "DelegatedOrigin": {
+      "additionalProperties": false,
+      "description": "Credential received on a site vault from a home vault.",
+      "properties": {
+        "kind": {
+          "const": "delegated",
+          "default": "delegated",
+          "description": "Origin kind for a delegated credential received from a home vault.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "vault_id": {
+          "description": "Stable identifier of the home vault that supplied this credential.",
+          "minLength": 1,
+          "title": "Vault Id",
+          "type": "string"
+        },
+        "vault_label": {
+          "description": "Human-readable label of the home vault that supplied this credential.",
+          "minLength": 1,
+          "title": "Vault Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vault_id",
+        "vault_label"
+      ],
+      "title": "DelegatedOrigin",
+      "type": "object"
+    },
+    "Delegation": {
+      "additionalProperties": false,
+      "description": "Durable record of one home-to-site credential delegation.",
+      "properties": {
+        "attention_provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional provider ID requiring user action when state is not working.",
+          "title": "Attention Provider"
+        },
+        "created_at": {
+          "description": "ISO-8601 UTC timestamp when this delegation was created.",
+          "minLength": 1,
+          "title": "Created At",
+          "type": "string"
+        },
+        "ended_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp when this delegation ended or was recalled.",
+          "title": "Ended At"
+        },
+        "from_vault": {
+          "$ref": "#/$defs/VaultIdentity",
+          "description": "Identity of the home vault that created this delegation."
+        },
+        "id": {
+          "description": "Unique delegation identifier.",
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "last_error": {
+          "default": "",
+          "description": "Optional plain-language description of the last failure.",
+          "title": "Last Error",
+          "type": "string"
+        },
+        "last_error_code": {
+          "default": "",
+          "description": "Optional machine-readable code from the last failed upkeep or recall attempt.",
+          "title": "Last Error Code",
+          "type": "string"
+        },
+        "lease_until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp when this delegation lease expires.",
+          "title": "Lease Until"
+        },
+        "needs_home_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC deadline by which home must push a fresh copy.",
+          "title": "Needs Home By"
+        },
+        "providers": {
+          "description": "Providers included in this delegation.",
+          "items": {
+            "$ref": "#/$defs/DelegationProviderSummary"
+          },
+          "title": "Providers",
+          "type": "array"
+        },
+        "site_id": {
+          "description": "Target site identifier.",
+          "minLength": 1,
+          "title": "Site Id",
+          "type": "string"
+        },
+        "site_label": {
+          "description": "Human-readable target site name.",
+          "minLength": 1,
+          "title": "Site Label",
+          "type": "string"
+        },
+        "state": {
+          "default": "working",
+          "description": "Current operational state of this delegation.",
+          "enum": [
+            "working",
+            "needs_home",
+            "needs_site_signin",
+            "needs_provider_signin",
+            "taking_back",
+            "ended"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "until_recalled": {
+          "default": false,
+          "description": "True when this delegation remains active until explicitly recalled.",
+          "title": "Until Recalled",
+          "type": "boolean"
+        },
+        "updated_at": {
+          "description": "ISO-8601 UTC timestamp when this delegation was last updated.",
+          "minLength": 1,
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "site_id",
+        "site_label",
+        "from_vault",
+        "providers",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "Delegation",
+      "type": "object"
+    },
+    "DelegationEntryReport": {
+      "additionalProperties": false,
+      "description": "Per-entry outcome reported by a site vault after receiving a credential bundle.",
+      "properties": {
+        "detail": {
+          "default": "",
+          "description": "Optional non-secret diagnostic note.",
+          "title": "Detail",
+          "type": "string"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC expiration timestamp of the active entry on the site.",
+          "title": "Expires At"
+        },
+        "http_status": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional HTTP status code observed during the post-receive probe.",
+          "title": "Http Status"
+        },
+        "id": {
+          "description": "Vault credential entry identifier.",
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kept_existing_longer_lived": {
+          "default": false,
+          "description": "True when the site kept an existing entry that outlives the incoming one.",
+          "title": "Kept Existing Longer Lived",
+          "type": "boolean"
+        },
+        "probe": {
+          "default": "ok",
+          "description": "Result of the site's non-secret credential probe after receive.",
+          "enum": [
+            "ok",
+            "rejected",
+            "unreachable",
+            "skipped"
+          ],
+          "title": "Probe",
+          "type": "string"
+        },
+        "provider": {
+          "description": "Catalog provider identifier.",
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "stored": {
+          "description": "True when the site vault stored or updated this entry.",
+          "title": "Stored",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "provider",
+        "stored"
+      ],
+      "title": "DelegationEntryReport",
+      "type": "object"
+    },
+    "DelegationItemPlan": {
+      "additionalProperties": false,
+      "description": "One provider credential planned for delivery to a target site.",
+      "properties": {
+        "account": {
+          "description": "Account identifier being shared.",
+          "minLength": 1,
+          "title": "Account",
+          "type": "string"
+        },
+        "credential_id": {
+          "description": "Source vault credential entry identifier.",
+          "minLength": 1,
+          "title": "Credential Id",
+          "type": "string"
+        },
+        "duration_seconds": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional lifetime in seconds of one copy when kept alive from home.",
+          "title": "Duration Seconds"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp when the delivered secret expires.",
+          "title": "Expires At"
+        },
+        "kind": {
+          "description": "Credential kind being shared.",
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "mode": {
+          "default": "copy",
+          "description": "Whether the site receives a copy of the credential or a minted child token.",
+          "enum": [
+            "copy",
+            "mint"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "provider": {
+          "description": "Catalog provider identifier.",
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "provider_title": {
+          "description": "Human-readable provider name.",
+          "minLength": 1,
+          "title": "Provider Title",
+          "type": "string"
+        },
+        "renew_until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp after which renewal stops.",
+          "title": "Renew Until"
+        },
+        "reused_existing": {
+          "default": false,
+          "description": "True when the site already holds a valid credential that will be reused.",
+          "title": "Reused Existing",
+          "type": "boolean"
+        },
+        "swarm": {
+          "$ref": "#/$defs/CredentialSwarmInfo",
+          "description": "Swarm behavior summary shown to the user before approval."
+        },
+        "upkeep": {
+          "$ref": "#/$defs/Upkeep",
+          "description": "How the delivered credential stays alive on the site."
+        }
+      },
+      "required": [
+        "provider",
+        "provider_title",
+        "credential_id",
+        "account",
+        "kind",
+        "upkeep",
+        "swarm"
+      ],
+      "title": "DelegationItemPlan",
+      "type": "object"
+    },
+    "DelegationPlan": {
+      "additionalProperties": false,
+      "description": "Dry-run plan presented for user review before sharing credentials with target sites.",
+      "properties": {
+        "ask_mode": {
+          "default": "every_launch",
+          "description": "Current prompt cadence configured for this site.",
+          "enum": [
+            "every_launch",
+            "once_per_site",
+            "never"
+          ],
+          "title": "Ask Mode",
+          "type": "string"
+        },
+        "excluded": {
+          "description": "Providers excluded from this delegation and why.",
+          "items": {
+            "$ref": "#/$defs/ExcludedProviderPlan"
+          },
+          "title": "Excluded",
+          "type": "array"
+        },
+        "items": {
+          "description": "Provider credentials that will be shared with the target sites.",
+          "items": {
+            "$ref": "#/$defs/DelegationItemPlan"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "lease_shortened_by_policy": {
+          "default": false,
+          "description": "True when managed policy capped the requested lease duration.",
+          "title": "Lease Shortened By Policy",
+          "type": "boolean"
+        },
+        "lease_until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp when the planned lease ends.",
+          "title": "Lease Until"
+        },
+        "max_lease_until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC ceiling enforced by managed policy.",
+          "title": "Max Lease Until"
+        },
+        "plan_id": {
+          "description": "Unique identifier for this delegation plan.",
+          "minLength": 1,
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "requires_approval": {
+          "default": true,
+          "description": "True when user confirmation is required before pushing the bundle.",
+          "title": "Requires Approval",
+          "type": "boolean"
+        },
+        "sites": {
+          "description": "Target sites evaluated for this delegation.",
+          "items": {
+            "$ref": "#/$defs/SiteTargetStatus"
+          },
+          "title": "Sites",
+          "type": "array"
+        },
+        "suggested_ask_mode": {
+          "default": "once_per_site",
+          "description": "Recommended prompt cadence offered in the approval dialog.",
+          "enum": [
+            "every_launch",
+            "once_per_site",
+            "never"
+          ],
+          "title": "Suggested Ask Mode",
+          "type": "string"
+        },
+        "until_recalled": {
+          "default": false,
+          "description": "True when the planned lease continues until explicitly recalled.",
+          "title": "Until Recalled",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "plan_id",
+        "sites",
+        "items"
+      ],
+      "title": "DelegationPlan",
+      "type": "object"
+    },
+    "DelegationProviderSummary": {
+      "additionalProperties": false,
+      "description": "Summary of one provider credential active under a site delegation.",
+      "properties": {
+        "account": {
+          "description": "Account identifier shared under this delegation.",
+          "minLength": 1,
+          "title": "Account",
+          "type": "string"
+        },
+        "credential_id": {
+          "description": "Vault credential entry identifier.",
+          "minLength": 1,
+          "title": "Credential Id",
+          "type": "string"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC expiration timestamp of the site copy.",
+          "title": "Expires At"
+        },
+        "minted_provider_ref": {
+          "default": "",
+          "description": "Provider-side token reference when minted on demand, empty for copied secrets.",
+          "title": "Minted Provider Ref",
+          "type": "string"
+        },
+        "probe": {
+          "default": "ok",
+          "description": "Latest observed probe status for this provider on the site.",
+          "enum": [
+            "ok",
+            "rejected",
+            "unreachable",
+            "skipped"
+          ],
+          "title": "Probe",
+          "type": "string"
+        },
+        "provider": {
+          "description": "Catalog provider identifier.",
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "provider_title": {
+          "description": "Human-readable provider name.",
+          "minLength": 1,
+          "title": "Provider Title",
+          "type": "string"
+        },
+        "upkeep": {
+          "$ref": "#/$defs/Upkeep",
+          "description": "How this delegated credential stays alive."
+        }
+      },
+      "required": [
+        "provider",
+        "provider_title",
+        "credential_id",
+        "account",
+        "upkeep"
+      ],
+      "title": "DelegationProviderSummary",
+      "type": "object"
     },
     "DeleteSurfacePayload": {
       "additionalProperties": false,
@@ -2539,6 +3237,92 @@
       "title": "EvidenceClass",
       "type": "string"
     },
+    "ExcludedProviderPlan": {
+      "additionalProperties": false,
+      "description": "One provider excluded from a planned site delegation, with plain-language reason.",
+      "properties": {
+        "provider": {
+          "description": "Catalog provider identifier.",
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "provider_title": {
+          "description": "Human-readable provider name.",
+          "minLength": 1,
+          "title": "Provider Title",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Plain-language explanation shown to the user.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "reason_code": {
+          "description": "Structured reason why this provider is excluded from the delegation.",
+          "enum": [
+            "claude_terms",
+            "host_cloud_signin",
+            "github_app_rotation",
+            "local_only",
+            "policy_disabled",
+            "user_disabled",
+            "custom",
+            "not_signed_in",
+            "site_unsupported",
+            "clio_missing",
+            "clio_outdated",
+            "policy_blocked"
+          ],
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "swarm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CredentialSwarmInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional swarm state explaining the provider's sharing posture."
+        }
+      },
+      "required": [
+        "provider",
+        "provider_title",
+        "reason_code",
+        "reason"
+      ],
+      "title": "ExcludedProviderPlan",
+      "type": "object"
+    },
+    "ExternalOrigin": {
+      "additionalProperties": false,
+      "description": "Credential discovered from an external CLI or environment source.",
+      "properties": {
+        "kind": {
+          "const": "external",
+          "default": "external",
+          "description": "Origin kind for an external source.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "description": "Human-readable name of the external source (for example gh CLI or GH_TOKEN).",
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ExternalOrigin",
+      "type": "object"
+    },
     "FailureHotspotRow": {
       "additionalProperties": false,
       "description": "Grouped operational failure signature and tail-latency outlier row.",
@@ -2864,468 +3648,6 @@
         "returnType"
       ],
       "title": "FunctionDefinition",
-      "type": "object"
-    },
-    "Grant": {
-      "additionalProperties": false,
-      "description": "Signed capability chain authorizing short-lived credential acquisition.",
-      "properties": {
-        "accountable": {
-          "description": "Accountable principal (for example person:<seat_id> or org:<id>/project:<id>).",
-          "minLength": 1,
-          "title": "Accountable",
-          "type": "string"
-        },
-        "approved_by": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "Optional human approver identifier for remote or org grants.",
-          "title": "Approved By"
-        },
-        "blocks": {
-          "description": "Ordered Ed25519-chained blocks starting at block 0.",
-          "items": {
-            "$ref": "#/$defs/GrantBlock"
-          },
-          "minItems": 1,
-          "title": "Blocks",
-          "type": "array"
-        },
-        "grant_id": {
-          "description": "Unique root grant ID inherited by every attenuated sub-grant.",
-          "minLength": 1,
-          "title": "Grant Id",
-          "type": "string"
-        },
-        "issued_at": {
-          "description": "ISO-8601 UTC timestamp when block 0 was signed.",
-          "minLength": 1,
-          "title": "Issued At",
-          "type": "string"
-        },
-        "issuer_id": {
-          "description": "Identifier of the Issuer that signed block 0.",
-          "minLength": 1,
-          "title": "Issuer Id",
-          "type": "string"
-        },
-        "issuer_public_key_b64": {
-          "description": "Base64url Ed25519 raw 32-byte public key of the signing Issuer.",
-          "minLength": 1,
-          "title": "Issuer Public Key B64",
-          "type": "string"
-        },
-        "schema_version": {
-          "const": "clio.grant.v1",
-          "default": "clio.grant.v1",
-          "description": "Grant wire schema identifier.",
-          "title": "Schema Version",
-          "type": "string"
-        },
-        "target_site": {
-          "default": "local",
-          "description": "Target execution host or site identifier (local, ares, etc.).",
-          "minLength": 1,
-          "title": "Target Site",
-          "type": "string"
-        }
-      },
-      "required": [
-        "grant_id",
-        "issuer_id",
-        "issuer_public_key_b64",
-        "accountable",
-        "issued_at",
-        "blocks"
-      ],
-      "title": "Grant",
-      "type": "object"
-    },
-    "GrantBlock": {
-      "additionalProperties": false,
-      "description": "One Ed25519-signed attenuation block in a chained Grant.",
-      "properties": {
-        "block_index": {
-          "description": "Zero-based index in the chain (0 is signed by the Issuer root key).",
-          "minimum": 0,
-          "title": "Block Index",
-          "type": "integer"
-        },
-        "budget": {
-          "$ref": "#/$defs/GrantBudget",
-          "description": "Hard budget ceilings at this block (each <= previous block)."
-        },
-        "epoch": {
-          "default": 0,
-          "description": "Monotonic checkpoint/restart epoch (>= previous block).",
-          "minimum": 0,
-          "title": "Epoch",
-          "type": "integer"
-        },
-        "holder_slots": {
-          "$ref": "#/$defs/SlotRange",
-          "description": "Authorized half-open holder-slot interval [start, end) at this block."
-        },
-        "lifetime": {
-          "$ref": "#/$defs/GrantLifetime",
-          "description": "Active compute cap and wall-clock expiration at this block."
-        },
-        "max_delegation_depth": {
-          "default": 0,
-          "description": "Remaining offline attenuations permitted after this block (0 = leaf).",
-          "minimum": 0,
-          "title": "Max Delegation Depth",
-          "type": "integer"
-        },
-        "next_public_key_b64": {
-          "description": "Base64url Ed25519 raw 32-byte public key authorized to sign the next block or PoP.",
-          "minLength": 1,
-          "title": "Next Public Key B64",
-          "type": "string"
-        },
-        "permissions": {
-          "description": "Authorized resource/action set at this block (subset of previous block).",
-          "items": {
-            "$ref": "#/$defs/GrantPermission"
-          },
-          "minItems": 1,
-          "title": "Permissions",
-          "type": "array"
-        },
-        "signature_b64": {
-          "description": "Base64url Ed25519 signature over the canonical block payload.",
-          "minLength": 1,
-          "title": "Signature B64",
-          "type": "string"
-        }
-      },
-      "required": [
-        "block_index",
-        "permissions",
-        "holder_slots",
-        "lifetime",
-        "next_public_key_b64",
-        "signature_b64"
-      ],
-      "title": "GrantBlock",
-      "type": "object"
-    },
-    "GrantBudget": {
-      "additionalProperties": false,
-      "description": "Optional hard resource ceilings attenuated monotonically down a Grant chain.",
-      "properties": {
-        "max_cost_micro_usd": {
-          "anyOf": [
-            {
-              "minimum": 0,
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "Optional hard spending cap in micro-USD (1 USD = 1_000_000).",
-          "title": "Max Cost Micro Usd"
-        },
-        "max_requests": {
-          "anyOf": [
-            {
-              "minimum": 0,
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "Optional hard request count ceiling on this grant.",
-          "title": "Max Requests"
-        },
-        "max_tokens": {
-          "anyOf": [
-            {
-              "minimum": 0,
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "Optional hard model token ceiling across requests on this grant.",
-          "title": "Max Tokens"
-        }
-      },
-      "title": "GrantBudget",
-      "type": "object"
-    },
-    "GrantLifetime": {
-      "additionalProperties": false,
-      "description": "Run compute cap kept separate from wall-clock deadline for queue slack.",
-      "properties": {
-        "active_compute_cap_s": {
-          "description": "Active execution budget in seconds, independent of batch queue wait.",
-          "exclusiveMinimum": 0,
-          "title": "Active Compute Cap S",
-          "type": "integer"
-        },
-        "calendar_expires_at": {
-          "description": "ISO-8601 UTC wall-clock expiration timestamp for this grant.",
-          "minLength": 1,
-          "title": "Calendar Expires At",
-          "type": "string"
-        }
-      },
-      "required": [
-        "active_compute_cap_s",
-        "calendar_expires_at"
-      ],
-      "title": "GrantLifetime",
-      "type": "object"
-    },
-    "GrantPermission": {
-      "additionalProperties": false,
-      "description": "One typed resource pattern and allowed action set authorized by a Grant.",
-      "properties": {
-        "actions": {
-          "description": "Allowed action verbs on the resource (for example contents:read, read, complete).",
-          "items": {
-            "type": "string"
-          },
-          "minItems": 1,
-          "title": "Actions",
-          "type": "array"
-        },
-        "resource": {
-          "description": "Typed resource pattern, e.g. github:repo/org/repo, globus:collection/<uuid>/path/*, or model:reasoning.",
-          "minLength": 1,
-          "title": "Resource",
-          "type": "string"
-        }
-      },
-      "required": [
-        "resource",
-        "actions"
-      ],
-      "title": "GrantPermission",
-      "type": "object"
-    },
-    "GrantProofOfPossession": {
-      "additionalProperties": false,
-      "description": "Short-lived Ed25519 proof signed by the leaf holder key ``sk_leaf``.",
-      "properties": {
-        "nonce": {
-          "description": "Unique per-request nonce preventing replay.",
-          "minLength": 1,
-          "title": "Nonce",
-          "type": "string"
-        },
-        "signature_b64": {
-          "description": "Base64url Ed25519 signature by sk_leaf over the canonical request tuple.",
-          "minLength": 1,
-          "title": "Signature B64",
-          "type": "string"
-        },
-        "timestamp": {
-          "description": "ISO-8601 UTC timestamp when the proof was signed.",
-          "minLength": 1,
-          "title": "Timestamp",
-          "type": "string"
-        }
-      },
-      "required": [
-        "nonce",
-        "timestamp",
-        "signature_b64"
-      ],
-      "title": "GrantProofOfPossession",
-      "type": "object"
-    },
-    "GrantRevokedPush": {
-      "additionalProperties": false,
-      "description": "Asynchronous revocation notification pushed from Issuer to remote brokers.",
-      "properties": {
-        "grant_id": {
-          "minLength": 1,
-          "title": "Grant Id",
-          "type": "string"
-        },
-        "kind": {
-          "const": "grant_revoked",
-          "default": "grant_revoked",
-          "title": "Kind",
-          "type": "string"
-        },
-        "reason": {
-          "default": "user_revoked",
-          "title": "Reason",
-          "type": "string"
-        },
-        "revoked_at": {
-          "minLength": 1,
-          "title": "Revoked At",
-          "type": "string"
-        },
-        "target_site": {
-          "default": "",
-          "title": "Target Site",
-          "type": "string"
-        }
-      },
-      "required": [
-        "grant_id",
-        "revoked_at"
-      ],
-      "title": "GrantRevokedPush",
-      "type": "object"
-    },
-    "GrantSummary": {
-      "additionalProperties": false,
-      "description": "Non-secret grant metadata returned by management and UI listing endpoints.",
-      "properties": {
-        "accountable": {
-          "minLength": 1,
-          "title": "Accountable",
-          "type": "string"
-        },
-        "approved_by": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Approved By"
-        },
-        "budget": {
-          "$ref": "#/$defs/GrantBudget"
-        },
-        "epoch": {
-          "default": 0,
-          "minimum": 0,
-          "title": "Epoch",
-          "type": "integer"
-        },
-        "grant_id": {
-          "minLength": 1,
-          "title": "Grant Id",
-          "type": "string"
-        },
-        "holder_slots": {
-          "$ref": "#/$defs/SlotRange"
-        },
-        "issued_at": {
-          "minLength": 1,
-          "title": "Issued At",
-          "type": "string"
-        },
-        "issuer_location": {
-          "enum": [
-            "in_process_local",
-            "laptop_relay",
-            "org_hub"
-          ],
-          "title": "Issuer Location",
-          "type": "string"
-        },
-        "last_used_at": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Last Used At"
-        },
-        "lifetime": {
-          "$ref": "#/$defs/GrantLifetime"
-        },
-        "max_delegation_depth": {
-          "default": 0,
-          "minimum": 0,
-          "title": "Max Delegation Depth",
-          "type": "integer"
-        },
-        "permissions": {
-          "items": {
-            "$ref": "#/$defs/GrantPermission"
-          },
-          "minItems": 1,
-          "title": "Permissions",
-          "type": "array"
-        },
-        "providers": {
-          "items": {
-            "type": "string"
-          },
-          "title": "Providers",
-          "type": "array"
-        },
-        "requests_used": {
-          "default": 0,
-          "minimum": 0,
-          "title": "Requests Used",
-          "type": "integer"
-        },
-        "revocation_reason": {
-          "default": "",
-          "title": "Revocation Reason",
-          "type": "string"
-        },
-        "revoked_at": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Revoked At"
-        },
-        "status": {
-          "enum": [
-            "pending",
-            "active",
-            "revoked",
-            "expired"
-          ],
-          "title": "Status",
-          "type": "string"
-        },
-        "target_site": {
-          "minLength": 1,
-          "title": "Target Site",
-          "type": "string"
-        }
-      },
-      "required": [
-        "grant_id",
-        "status",
-        "accountable",
-        "issuer_location",
-        "target_site",
-        "permissions",
-        "holder_slots",
-        "lifetime",
-        "issued_at"
-      ],
-      "title": "GrantSummary",
       "type": "object"
     },
     "HostStorageLocations": {
@@ -3768,268 +4090,6 @@
       "title": "Instrument",
       "type": "object"
     },
-    "IssueGrantRequest": {
-      "additionalProperties": false,
-      "description": "Wire payload for Issuer ``issue`` requests.",
-      "properties": {
-        "accountable": {
-          "minLength": 1,
-          "title": "Accountable",
-          "type": "string"
-        },
-        "approved_by": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Approved By"
-        },
-        "budget": {
-          "$ref": "#/$defs/GrantBudget"
-        },
-        "epoch": {
-          "default": 0,
-          "minimum": 0,
-          "title": "Epoch",
-          "type": "integer"
-        },
-        "grant_id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "title": "Grant Id"
-        },
-        "holder_slots": {
-          "$ref": "#/$defs/SlotRange"
-        },
-        "leaf_public_key_b64": {
-          "minLength": 1,
-          "title": "Leaf Public Key B64",
-          "type": "string"
-        },
-        "lifetime": {
-          "$ref": "#/$defs/GrantLifetime"
-        },
-        "max_delegation_depth": {
-          "default": 0,
-          "minimum": 0,
-          "title": "Max Delegation Depth",
-          "type": "integer"
-        },
-        "permissions": {
-          "items": {
-            "$ref": "#/$defs/GrantPermission"
-          },
-          "minItems": 1,
-          "title": "Permissions",
-          "type": "array"
-        },
-        "target_site": {
-          "default": "local",
-          "minLength": 1,
-          "title": "Target Site",
-          "type": "string"
-        }
-      },
-      "required": [
-        "accountable",
-        "permissions",
-        "lifetime",
-        "leaf_public_key_b64"
-      ],
-      "title": "IssueGrantRequest",
-      "type": "object"
-    },
-    "IssueGrantResponse": {
-      "additionalProperties": false,
-      "description": "Wire payload for Issuer ``issue`` responses.",
-      "properties": {
-        "grant": {
-          "$ref": "#/$defs/Grant"
-        },
-        "issuer_location": {
-          "enum": [
-            "in_process_local",
-            "laptop_relay",
-            "org_hub"
-          ],
-          "title": "Issuer Location",
-          "type": "string"
-        },
-        "summary": {
-          "$ref": "#/$defs/GrantSummary"
-        }
-      },
-      "required": [
-        "grant",
-        "issuer_location",
-        "summary"
-      ],
-      "title": "IssueGrantResponse",
-      "type": "object"
-    },
-    "IssuerError": {
-      "additionalProperties": false,
-      "description": "Typed, non-secret Issuer failure payload (no silent fallback).",
-      "properties": {
-        "code": {
-          "description": "Deterministic machine-readable failure code.",
-          "enum": [
-            "grant_invalid_signature",
-            "grant_malformed",
-            "grant_attenuation_violation",
-            "grant_revoked",
-            "grant_expired",
-            "grant_budget_exhausted",
-            "grant_epoch_superseded",
-            "grant_depth_exceeded",
-            "grant_permission_denied",
-            "grant_slot_violation",
-            "grant_not_found",
-            "grant_pending_approval",
-            "issuer_placement_unavailable",
-            "issuer_policy_denied",
-            "provider_not_supported",
-            "provider_disallowed",
-            "provider_holder_limit_exceeded",
-            "provider_credential_unavailable",
-            "vault_locked",
-            "vault_policy_blocked",
-            "upstream_mint_failed",
-            "transport_unavailable"
-          ],
-          "title": "Code",
-          "type": "string"
-        },
-        "detail": {
-          "additionalProperties": {
-            "type": "string"
-          },
-          "description": "Optional non-secret structured fields (for example provider_id, grant_id).",
-          "title": "Detail",
-          "type": "object"
-        },
-        "message": {
-          "description": "Human-readable diagnostic explanation.",
-          "minLength": 1,
-          "title": "Message",
-          "type": "string"
-        },
-        "retryable": {
-          "default": false,
-          "description": "True only when retrying the same request without changing the grant may succeed.",
-          "title": "Retryable",
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "code",
-        "message"
-      ],
-      "title": "IssuerError",
-      "type": "object"
-    },
-    "IssuerWireFrame": {
-      "additionalProperties": false,
-      "description": "Transport-agnostic envelope forwarded verbatim by clio-relay and remote 0600 sockets.",
-      "properties": {
-        "correlation_id": {
-          "default": "",
-          "description": "Opaque request ID echoed verbatim in responses; empty for push frames.",
-          "title": "Correlation Id",
-          "type": "string"
-        },
-        "error": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/IssuerError"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "Populated with a typed IssuerError when frame_type is response and ok is False."
-        },
-        "frame_type": {
-          "description": "Frame direction/kind: request, response, or push.",
-          "enum": [
-            "request",
-            "response",
-            "push"
-          ],
-          "title": "Frame Type",
-          "type": "string"
-        },
-        "method": {
-          "anyOf": [
-            {
-              "enum": [
-                "issue",
-                "acquire_credential",
-                "revoke"
-              ],
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "Issuer RPC method name on request and response frames.",
-          "title": "Method"
-        },
-        "ok": {
-          "default": true,
-          "description": "True on successful responses and non-error frames; False on error responses.",
-          "title": "Ok",
-          "type": "boolean"
-        },
-        "payload": {
-          "additionalProperties": true,
-          "description": "Serialized method request/response or push payload (opaque to relay forwarders).",
-          "title": "Payload",
-          "type": "object"
-        },
-        "push_kind": {
-          "anyOf": [
-            {
-              "const": "grant_revoked",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "Asynchronous notification kind on push frames.",
-          "title": "Push Kind"
-        },
-        "schema_version": {
-          "const": "clio.issuer.v1",
-          "default": "clio.issuer.v1",
-          "description": "Issuer wire envelope version.",
-          "title": "Schema Version",
-          "type": "string"
-        }
-      },
-      "required": [
-        "frame_type"
-      ],
-      "title": "IssuerWireFrame",
-      "type": "object"
-    },
     "JsonValue": {},
     "KnowledgeGraphSnapshot": {
       "additionalProperties": false,
@@ -4419,6 +4479,36 @@
         }
       ],
       "title": "MessageBlock"
+    },
+    "MintedOrigin": {
+      "additionalProperties": false,
+      "description": "Credential minted on demand from a parent credential for a site delegation.",
+      "properties": {
+        "kind": {
+          "const": "minted",
+          "default": "minted",
+          "description": "Origin kind for a minted child credential.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "parent_id": {
+          "description": "Vault entry ID of the parent credential used to mint this secret.",
+          "minLength": 1,
+          "title": "Parent Id",
+          "type": "string"
+        },
+        "provider_ref": {
+          "default": "",
+          "description": "Provider-side identifier for the minted token, used to delete it on recall.",
+          "title": "Provider Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "parent_id"
+      ],
+      "title": "MintedOrigin",
+      "type": "object"
     },
     "ModalityTag": {
       "additionalProperties": false,
@@ -5127,6 +5217,54 @@
       "title": "ParametersValue",
       "type": "object"
     },
+    "PendingDelegationPrompt": {
+      "additionalProperties": false,
+      "description": "Pending user approval prompt requesting confirmation for a DelegationPlan.",
+      "properties": {
+        "created_at": {
+          "description": "ISO-8601 UTC timestamp when the approval prompt was created.",
+          "minLength": 1,
+          "title": "Created At",
+          "type": "string"
+        },
+        "plan": {
+          "$ref": "#/$defs/DelegationPlan",
+          "description": "Delegation plan awaiting user approval."
+        },
+        "request_id": {
+          "description": "Unique prompt request identifier used to approve or decline.",
+          "minLength": 1,
+          "title": "Request Id",
+          "type": "string"
+        },
+        "run_label": {
+          "default": "",
+          "description": "Optional human-readable label for the swarm or remote run requesting access.",
+          "title": "Run Label",
+          "type": "string"
+        },
+        "session_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional session identifier that triggered this delegation prompt.",
+          "title": "Session Id"
+        }
+      },
+      "required": [
+        "request_id",
+        "created_at",
+        "plan"
+      ],
+      "title": "PendingDelegationPrompt",
+      "type": "object"
+    },
     "PlanMessageBlock": {
       "additionalProperties": false,
       "description": "Plan content emitted in causal order.",
@@ -5614,113 +5752,6 @@
       "title": "ProvenancePolicy",
       "type": "object"
     },
-    "ProviderAuthSpec": {
-      "additionalProperties": false,
-      "description": "Declarative catalog entry governing how an Issuer serves one provider.",
-      "properties": {
-        "allowed_issuer_locations": {
-          "description": "Issuer locations permitted for this provider (empty means banned everywhere).",
-          "items": {
-            "enum": [
-              "in_process_local",
-              "laptop_relay",
-              "org_hub"
-            ],
-            "type": "string"
-          },
-          "title": "Allowed Issuer Locations",
-          "type": "array"
-        },
-        "default_ttl_s": {
-          "default": 3600,
-          "description": "Default minted credential lifetime in seconds.",
-          "minimum": 60,
-          "title": "Default Ttl S",
-          "type": "integer"
-        },
-        "disallow_reason": {
-          "default": "",
-          "description": "Plain-language explanation surfaced at plan time when this provider is disallowed.",
-          "title": "Disallow Reason",
-          "type": "string"
-        },
-        "display_name": {
-          "description": "Human-readable provider name.",
-          "minLength": 1,
-          "title": "Display Name",
-          "type": "string"
-        },
-        "max_holders": {
-          "anyOf": [
-            {
-              "minimum": 1,
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "Optional maximum concurrent holder slots permitted (None = unbounded by provider).",
-          "title": "Max Holders"
-        },
-        "max_ttl_s": {
-          "default": 3600,
-          "description": "Maximum minted credential lifetime in seconds.",
-          "minimum": 60,
-          "title": "Max Ttl S",
-          "type": "integer"
-        },
-        "mint_coalescing": {
-          "default": "none",
-          "description": "Whether upstream token mints are coalesced per (grant_id, resource, scope).",
-          "enum": [
-            "none",
-            "per_grant_scope"
-          ],
-          "title": "Mint Coalescing",
-          "type": "string"
-        },
-        "mode": {
-          "description": "Auth fulfillment mode: delegated_token, gateway_proxy, ephemeral_run_service, or personal_single_holder.",
-          "enum": [
-            "delegated_token",
-            "gateway_proxy",
-            "ephemeral_run_service",
-            "personal_single_holder"
-          ],
-          "title": "Mode",
-          "type": "string"
-        },
-        "provider_id": {
-          "description": "Canonical provider identifier in the catalog.",
-          "minLength": 1,
-          "title": "Provider Id",
-          "type": "string"
-        },
-        "resource_prefixes": {
-          "description": "Typed resource prefixes mapped to this provider (for example globus:, github:).",
-          "items": {
-            "type": "string"
-          },
-          "title": "Resource Prefixes",
-          "type": "array"
-        },
-        "secret_store_prefix": {
-          "default": "",
-          "description": "Prefix in SecretStore where root credentials for this provider reside.",
-          "title": "Secret Store Prefix",
-          "type": "string"
-        }
-      },
-      "required": [
-        "provider_id",
-        "display_name",
-        "mode"
-      ],
-      "title": "ProviderAuthSpec",
-      "type": "object"
-    },
     "ReasoningMessageBlock": {
       "additionalProperties": false,
       "description": "Provider reasoning or semantic next-thought narration.",
@@ -5882,6 +5913,118 @@
         "text"
       ],
       "title": "ReasoningMessageBlock",
+      "type": "object"
+    },
+    "RecallResult": {
+      "additionalProperties": false,
+      "description": "Truthful outcome of taking back (recalling) a site delegation.",
+      "properties": {
+        "copied_still_valid": {
+          "description": "Provider IDs whose copied credentials could not be revoked remotely and may remain valid until rotated or expired.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Copied Still Valid",
+          "type": "array"
+        },
+        "delegation_id": {
+          "description": "Identifier of the delegation being recalled.",
+          "minLength": 1,
+          "title": "Delegation Id",
+          "type": "string"
+        },
+        "detail": {
+          "default": "",
+          "description": "Optional plain-language summary of partial or offline recall outcomes.",
+          "title": "Detail",
+          "type": "string"
+        },
+        "entries_released": {
+          "default": 0,
+          "description": "Number of credential entries deleted or released on the site vault.",
+          "minimum": 0,
+          "title": "Entries Released",
+          "type": "integer"
+        },
+        "manage_urls": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Provider ID to account management URL for manual token rotation.",
+          "title": "Manage Urls",
+          "type": "object"
+        },
+        "minted_deleted": {
+          "description": "Provider IDs whose minted child tokens were deleted upstream.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Minted Deleted",
+          "type": "array"
+        },
+        "sessions_revoked": {
+          "description": "Provider IDs whose upstream sessions were revoked.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Sessions Revoked",
+          "type": "array"
+        },
+        "site_id": {
+          "description": "Identifier of the target site.",
+          "minLength": 1,
+          "title": "Site Id",
+          "type": "string"
+        },
+        "site_reached": {
+          "description": "True when the site vault was reached and instructed to drop the lease.",
+          "title": "Site Reached",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "delegation_id",
+        "site_id",
+        "site_reached"
+      ],
+      "title": "RecallResult",
+      "type": "object"
+    },
+    "ReceiveReport": {
+      "additionalProperties": false,
+      "description": "Summary returned by a site vault after applying a received bundle.",
+      "properties": {
+        "delegation_id": {
+          "description": "Delegation identifier from the received bundle.",
+          "minLength": 1,
+          "title": "Delegation Id",
+          "type": "string"
+        },
+        "entries": {
+          "description": "Per-entry storage and probe outcomes.",
+          "items": {
+            "$ref": "#/$defs/DelegationEntryReport"
+          },
+          "title": "Entries",
+          "type": "array"
+        },
+        "site_vault": {
+          "$ref": "#/$defs/VaultIdentity",
+          "description": "Identity of the site vault that received the bundle."
+        },
+        "swept_count": {
+          "default": 0,
+          "description": "Number of expired lease entries swept during receive.",
+          "minimum": 0,
+          "title": "Swept Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "delegation_id",
+        "site_vault"
+      ],
+      "title": "ReceiveReport",
       "type": "object"
     },
     "RecentFact": {
@@ -6223,70 +6366,6 @@
       "title": "RevocationOutcome",
       "type": "object"
     },
-    "RevokeGrantRequest": {
-      "additionalProperties": false,
-      "description": "Wire payload for Issuer ``revoke`` requests.",
-      "properties": {
-        "grant_id": {
-          "minLength": 1,
-          "title": "Grant Id",
-          "type": "string"
-        },
-        "reason": {
-          "default": "user_revoked",
-          "title": "Reason",
-          "type": "string"
-        },
-        "revoke_upstream": {
-          "default": true,
-          "title": "Revoke Upstream",
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "grant_id"
-      ],
-      "title": "RevokeGrantRequest",
-      "type": "object"
-    },
-    "RevokeGrantResponse": {
-      "additionalProperties": false,
-      "description": "Wire payload for Issuer ``revoke`` responses.",
-      "properties": {
-        "detail": {
-          "default": "",
-          "title": "Detail",
-          "type": "string"
-        },
-        "grant_id": {
-          "minLength": 1,
-          "title": "Grant Id",
-          "type": "string"
-        },
-        "revoked": {
-          "default": true,
-          "title": "Revoked",
-          "type": "boolean"
-        },
-        "revoked_at": {
-          "minLength": 1,
-          "title": "Revoked At",
-          "type": "string"
-        },
-        "upstream_revoked": {
-          "default": 0,
-          "minimum": 0,
-          "title": "Upstream Revoked",
-          "type": "integer"
-        }
-      },
-      "required": [
-        "grant_id",
-        "revoked_at"
-      ],
-      "title": "RevokeGrantResponse",
-      "type": "object"
-    },
     "RoleTag": {
       "additionalProperties": false,
       "description": "Whether the model holds a conversation (general) or does one task (surrogate).",
@@ -6470,22 +6549,9 @@
         },
         "allow_remote_grant_forwarding": {
           "default": true,
-          "description": "When true, credentials may be forwarded to remote agents over a Grant Issuer (such as laptop_relay over clio-relay). When false, forwarding fails closed.",
+          "description": "When true, credentials may be shared with remote sites via the token vault. When false, giving a site access fails closed.",
           "title": "Allow Remote Grant Forwarding",
           "type": "boolean"
-        },
-        "allowed_issuer_locations": {
-          "description": "Permitted Grant Issuer locations enforced at placement and issuance time.",
-          "items": {
-            "enum": [
-              "in_process_local",
-              "laptop_relay",
-              "org_hub"
-            ],
-            "type": "string"
-          },
-          "title": "Allowed Issuer Locations",
-          "type": "array"
         },
         "forbid_plaintext_file_fallback": {
           "default": false,
@@ -6504,7 +6570,7 @@
             }
           ],
           "default": null,
-          "description": "Optional hard ceiling in seconds on remote grant calendar lifetime (None leaves lifetime governed by provider and request bounds).",
+          "description": "Optional hard ceiling in seconds on the longest lease when giving a site access (None leaves lease duration governed by provider and user choices).",
           "title": "Max Remote Grant Ttl S"
         },
         "mode": {
@@ -6541,7 +6607,6 @@
             "memory",
             "environment",
             "external_cli",
-            "remote_broker",
             "policy_blocked"
           ],
           "title": "Active Backend",
@@ -6621,26 +6686,137 @@
       "title": "SecurityGovernancePolicy",
       "type": "object"
     },
-    "SlotRange": {
+    "SignOutResult": {
       "additionalProperties": false,
-      "description": "Half-open integer holder-slot interval ``[start, end)`` for offline splitting.",
+      "description": "Outcome of signing out a provider credential across home and delegated sites.",
       "properties": {
-        "end": {
-          "default": 1,
-          "description": "Exclusive upper bound of the holder-slot slice (strictly greater than start).",
-          "exclusiveMinimum": 0,
-          "title": "End",
-          "type": "integer"
+        "credential_id": {
+          "description": "Vault credential entry identifier that was signed out.",
+          "minLength": 1,
+          "title": "Credential Id",
+          "type": "string"
         },
-        "start": {
-          "default": 0,
-          "description": "Inclusive lower bound of the holder-slot slice.",
-          "minimum": 0,
-          "title": "Start",
-          "type": "integer"
+        "pending_recall_sites": {
+          "description": "Site IDs that could not be reached and remain queued for recall.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Pending Recall Sites",
+          "type": "array"
+        },
+        "provider": {
+          "description": "Catalog provider identifier.",
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "recalled_sites": {
+          "description": "Site IDs reached and cleaned up during sign-out.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Recalled Sites",
+          "type": "array"
+        },
+        "revocation": {
+          "$ref": "#/$defs/RevocationOutcome",
+          "description": "Upstream revocation and local purge outcome for this provider."
         }
       },
-      "title": "SlotRange",
+      "required": [
+        "credential_id",
+        "provider",
+        "revocation"
+      ],
+      "title": "SignOutResult",
+      "type": "object"
+    },
+    "SignedInOrigin": {
+      "additionalProperties": false,
+      "description": "Credential created by signing in directly on this machine.",
+      "properties": {
+        "kind": {
+          "const": "signed_in",
+          "default": "signed_in",
+          "description": "Origin kind for a local sign-in.",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "title": "SignedInOrigin",
+      "type": "object"
+    },
+    "SiteTargetStatus": {
+      "additionalProperties": false,
+      "description": "Readiness and vault capability status for one target site in a delegation plan.",
+      "properties": {
+        "problem": {
+          "default": "",
+          "description": "Optional plain-language explanation of the site problem.",
+          "title": "Problem",
+          "type": "string"
+        },
+        "problem_code": {
+          "anyOf": [
+            {
+              "enum": [
+                "site_unsupported",
+                "clio_missing",
+                "clio_outdated",
+                "policy_blocked",
+                "unreachable",
+                "needs_sign_in"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional structured problem code when supported is False or action is needed.",
+          "title": "Problem Code"
+        },
+        "site_id": {
+          "description": "Stable target site identifier.",
+          "minLength": 1,
+          "title": "Site Id",
+          "type": "string"
+        },
+        "site_label": {
+          "description": "Human-readable target site name.",
+          "minLength": 1,
+          "title": "Site Label",
+          "type": "string"
+        },
+        "store_kind": {
+          "default": "owner_file",
+          "description": "Vault storage backend used on the target site.",
+          "enum": [
+            "owner_file",
+            "os_keyring"
+          ],
+          "title": "Store Kind",
+          "type": "string"
+        },
+        "supported": {
+          "default": true,
+          "description": "True when this target site can receive a token-vault bundle.",
+          "title": "Supported",
+          "type": "boolean"
+        },
+        "vault_dir": {
+          "default": "",
+          "description": "Non-secret vault directory path on the target site when known.",
+          "title": "Vault Dir",
+          "type": "string"
+        }
+      },
+      "required": [
+        "site_id",
+        "site_label"
+      ],
+      "title": "SiteTargetStatus",
       "type": "object"
     },
     "SourceCapabilities": {
@@ -7958,6 +8134,139 @@
       "title": "UpdateDataModelPayload",
       "type": "object"
     },
+    "Upkeep": {
+      "description": "How a vaulted credential stays alive over time.",
+      "enum": [
+        "nothing",
+        "itself",
+        "source"
+      ],
+      "title": "Upkeep",
+      "type": "string"
+    },
+    "VaultErrorPayload": {
+      "additionalProperties": false,
+      "description": "Non-secret structured error payload returned when a vault operation cannot proceed.",
+      "properties": {
+        "account": {
+          "default": "",
+          "description": "Optional account identifier associated with the error.",
+          "title": "Account",
+          "type": "string"
+        },
+        "accounts": {
+          "description": "Available account identifiers when code is 'ambiguous_account'.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Accounts",
+          "type": "array"
+        },
+        "code": {
+          "description": "Machine-readable vault error code.",
+          "enum": [
+            "credential_missing",
+            "credential_expired",
+            "sign_in_required",
+            "consent_required",
+            "renewal_failed",
+            "ambiguous_account",
+            "swarm_off",
+            "policy_blocked",
+            "vault_locked"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "home_vaults": {
+          "description": "Home vaults that can supply or refresh this credential.",
+          "items": {
+            "$ref": "#/$defs/VaultIdentity"
+          },
+          "title": "Home Vaults",
+          "type": "array"
+        },
+        "manage_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional provider URL where the user can resolve sign-in or consent.",
+          "title": "Manage Url"
+        },
+        "message": {
+          "description": "Plain-language explanation and remediation guidance.",
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "provider": {
+          "description": "Catalog provider identifier associated with the error.",
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "resource": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional resource scope associated with the error.",
+          "title": "Resource"
+        }
+      },
+      "required": [
+        "code",
+        "provider",
+        "message"
+      ],
+      "title": "VaultErrorPayload",
+      "type": "object"
+    },
+    "VaultIdentity": {
+      "additionalProperties": false,
+      "description": "Non-secret identity of a home or site vault.",
+      "properties": {
+        "id": {
+          "description": "Stable vault identifier.",
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "description": "Human-readable vault label (for example hostname or site name).",
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "role": {
+          "default": "home",
+          "description": "Whether this vault acts as a user home vault or a remote site vault.",
+          "enum": [
+            "home",
+            "site"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "VaultIdentity",
+      "type": "object"
+    },
     "WholeSelection": {
       "additionalProperties": false,
       "description": "The whole identified block or artifact.",
@@ -8267,12 +8576,6 @@
     "AcceptedParameter": {
       "$ref": "#/$defs/AcceptedParameter"
     },
-    "AcquireCredentialRequest": {
-      "$ref": "#/$defs/AcquireCredentialRequest"
-    },
-    "AcquireCredentialResponse": {
-      "$ref": "#/$defs/AcquireCredentialResponse"
-    },
     "AgenticProvenancePolicy": {
       "$ref": "#/$defs/AgenticProvenancePolicy"
     },
@@ -8306,26 +8609,41 @@
     "ContentSelection": {
       "$ref": "#/$defs/ContentSelection"
     },
+    "CredentialInfo": {
+      "$ref": "#/$defs/CredentialInfo"
+    },
     "CredentialLocationInfo": {
       "$ref": "#/$defs/CredentialLocationInfo"
     },
+    "CredentialSwarmInfo": {
+      "$ref": "#/$defs/CredentialSwarmInfo"
+    },
+    "Delegation": {
+      "$ref": "#/$defs/Delegation"
+    },
+    "DelegationEntryReport": {
+      "$ref": "#/$defs/DelegationEntryReport"
+    },
+    "DelegationItemPlan": {
+      "$ref": "#/$defs/DelegationItemPlan"
+    },
+    "DelegationPlan": {
+      "$ref": "#/$defs/DelegationPlan"
+    },
+    "DelegationProviderSummary": {
+      "$ref": "#/$defs/DelegationProviderSummary"
+    },
     "EnvironmentRecord": {
       "$ref": "#/$defs/EnvironmentRecord"
+    },
+    "ExcludedProviderPlan": {
+      "$ref": "#/$defs/ExcludedProviderPlan"
     },
     "FailureHotspotRow": {
       "$ref": "#/$defs/FailureHotspotRow"
     },
     "FleetClientRow": {
       "$ref": "#/$defs/FleetClientRow"
-    },
-    "Grant": {
-      "$ref": "#/$defs/Grant"
-    },
-    "GrantRevokedPush": {
-      "$ref": "#/$defs/GrantRevokedPush"
-    },
-    "GrantSummary": {
-      "$ref": "#/$defs/GrantSummary"
     },
     "HostStorageLocations": {
       "$ref": "#/$defs/HostStorageLocations"
@@ -8335,18 +8653,6 @@
     },
     "Instrument": {
       "$ref": "#/$defs/Instrument"
-    },
-    "IssueGrantRequest": {
-      "$ref": "#/$defs/IssueGrantRequest"
-    },
-    "IssueGrantResponse": {
-      "$ref": "#/$defs/IssueGrantResponse"
-    },
-    "IssuerError": {
-      "$ref": "#/$defs/IssuerError"
-    },
-    "IssuerWireFrame": {
-      "$ref": "#/$defs/IssuerWireFrame"
     },
     "KnowledgeGraphSnapshot": {
       "$ref": "#/$defs/KnowledgeGraphSnapshot"
@@ -8372,6 +8678,9 @@
     "ModelUsageRow": {
       "$ref": "#/$defs/ModelUsageRow"
     },
+    "PendingDelegationPrompt": {
+      "$ref": "#/$defs/PendingDelegationPrompt"
+    },
     "PolicyEnvelope": {
       "$ref": "#/$defs/PolicyEnvelope"
     },
@@ -8381,23 +8690,26 @@
     "ProvEdge": {
       "$ref": "#/$defs/ProvEdge"
     },
-    "ProviderAuthSpec": {
-      "$ref": "#/$defs/ProviderAuthSpec"
+    "RecallResult": {
+      "$ref": "#/$defs/RecallResult"
+    },
+    "ReceiveReport": {
+      "$ref": "#/$defs/ReceiveReport"
     },
     "RevocationOutcome": {
       "$ref": "#/$defs/RevocationOutcome"
-    },
-    "RevokeGrantRequest": {
-      "$ref": "#/$defs/RevokeGrantRequest"
-    },
-    "RevokeGrantResponse": {
-      "$ref": "#/$defs/RevokeGrantResponse"
     },
     "SecretStoragePolicy": {
       "$ref": "#/$defs/SecretStoragePolicy"
     },
     "SecretStorePosture": {
       "$ref": "#/$defs/SecretStorePosture"
+    },
+    "SignOutResult": {
+      "$ref": "#/$defs/SignOutResult"
+    },
+    "SiteTargetStatus": {
+      "$ref": "#/$defs/SiteTargetStatus"
     },
     "TelemetryPolicy": {
       "$ref": "#/$defs/TelemetryPolicy"
@@ -8413,6 +8725,9 @@
     },
     "TransformRecord": {
       "$ref": "#/$defs/TransformRecord"
+    },
+    "VaultErrorPayload": {
+      "$ref": "#/$defs/VaultErrorPayload"
     },
     "WirePreviewComparison": {
       "$ref": "#/$defs/WirePreviewComparison"

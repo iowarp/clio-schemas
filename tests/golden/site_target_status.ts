@@ -6,5 +6,5 @@
  */
 
 export type {
-  AcquireCredentialResponse
+  SiteTargetStatus
 } from "./_models";

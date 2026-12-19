@@ -6,5 +6,8 @@
  */
 
 export type {
-  RevokeGrantRequest
+  Delegation,
+  DelegationProviderSummary,
+  Upkeep,
+  VaultIdentity
 } from "./_models";

@@ -6,9 +6,13 @@
  */
 
 export type {
-  GrantBudget,
-  GrantLifetime,
-  GrantPermission,
-  GrantSummary,
-  SlotRange
+  CredentialInfo,
+  CredentialLocationInfo,
+  CredentialSwarmInfo,
+  DelegatedOrigin,
+  ExternalOrigin,
+  MintedOrigin,
+  SignedInOrigin,
+  Upkeep,
+  VaultIdentity
 } from "./_models";
