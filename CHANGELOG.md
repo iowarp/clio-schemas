@@ -14,6 +14,8 @@
   `VaultErrorPayload`, and typed `VaultError` exception hierarchy).
 - `clio_schemas.secret_storage`: `CredentialSwarmState`, `SwarmOffReasonCode`,
   `CredentialSwarmInfo`, and optional `CredentialLocationInfo.swarm`.
+- The A2UI data source pattern accepts `study://<study>/checks`, the study source with one
+  row per check of a science log.
 
 ### Removed
 
