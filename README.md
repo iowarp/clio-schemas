@@ -150,6 +150,10 @@ export interface KnowledgeLink {
 | `knowledge`, `connected_resources` | Notes and links from knowledge sources such as Obsidian vaults, connected file sources, storage locations on a host, and a selection within a piece of content. |
 | `model_capabilities`, `model_facts`, `model_parameters` | What a language model takes and produces, its description, release date, pricing and size, and the request settings it accepts. Every value names the source it came from; a value no source stated is left out or `null`. |
 | `attention`, `attention_evidence` | Settings for the heat-map view of a model's attention over a transcript item, the reducer that recomputes a captured view, and the inspection record a reviewer rechecks against the session. |
+| `policy_profile` | Canonical organizational policy profiles (`clio.policy_profile.v1`), verified policy envelopes, privacy tiers, exclusive provenance store/provider selectors, and top-level operational telemetry policy. |
+| `telemetry` | Shared operational telemetry rollup rows (`TelemetrySummary`, `TelemetryTimeseriesPoint`, `ModelUsageRow`, `CapabilityUsageRow`, `FailureHotspotRow`, `FleetClientRow`), storage hygiene status, and side-by-side wire preview comparisons. |
+| `secret_storage` | Secret-storage posture (`SecretStorePosture`), non-secret credential provenance (`CredentialLocationInfo`), swarm sharing state (`CredentialSwarmInfo`), sign-out revocation outcomes (`RevocationOutcome`), and managed secret-storage policy locks (`SecretStoragePolicy`). |
+| `vault` | Token vault and site delegation contracts (`CredentialInfo`, `DelegationPlan`, `PendingDelegationPrompt`, `ReceiveReport`, `Delegation`, `RecallResult`, `SignOutResult`, `VaultErrorPayload`, plus Python-only secret-bearing `Credential`/`Bundle` models and typed `VaultError` exceptions). |
 
 `clio_schemas.export.EXPORTED_MODELS` lists every model that gets a JSON Schema
 file.

@@ -1,0 +1,185 @@
+{
+  "additionalProperties": false,
+  "description": "Headline operational KPI rollup shared by This CLIO and Organization scopes.",
+  "properties": {
+    "active_seats": {
+      "default": 0,
+      "description": "Distinct active seat identifiers in the window.",
+      "minimum": 0,
+      "title": "Active Seats",
+      "type": "integer"
+    },
+    "active_sessions": {
+      "default": 0,
+      "description": "Distinct sessions observed in the window.",
+      "minimum": 0,
+      "title": "Active Sessions",
+      "type": "integer"
+    },
+    "cache_creation_tokens": {
+      "default": 0,
+      "description": "Total prompt-cache write tokens.",
+      "minimum": 0,
+      "title": "Cache Creation Tokens",
+      "type": "integer"
+    },
+    "cache_hit_ratio": {
+      "default": 0.0,
+      "description": "Prompt-cache read tokens divided by total prompt input tokens.",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Cache Hit Ratio",
+      "type": "number"
+    },
+    "cache_read_tokens": {
+      "default": 0,
+      "description": "Total prompt-cache read tokens.",
+      "minimum": 0,
+      "title": "Cache Read Tokens",
+      "type": "integer"
+    },
+    "cancelled_turns": {
+      "default": 0,
+      "description": "Turns cancelled before completion.",
+      "minimum": 0,
+      "title": "Cancelled Turns",
+      "type": "integer"
+    },
+    "degraded_hosts": {
+      "default": 0,
+      "description": "Count of hosts currently reporting a degraded or error posture.",
+      "minimum": 0,
+      "title": "Degraded Hosts",
+      "type": "integer"
+    },
+    "estimated_cost_usd": {
+      "default": 0.0,
+      "description": "Estimated total USD spend across model calls in the window.",
+      "minimum": 0.0,
+      "title": "Estimated Cost Usd",
+      "type": "number"
+    },
+    "failed_turns": {
+      "default": 0,
+      "description": "Turns that ended in an error state.",
+      "minimum": 0,
+      "title": "Failed Turns",
+      "type": "integer"
+    },
+    "host_posture": {
+      "default": "healthy",
+      "description": "Worst observed runtime health posture across hosts in scope.",
+      "enum": [
+        "healthy",
+        "degraded",
+        "error"
+      ],
+      "title": "Host Posture",
+      "type": "string"
+    },
+    "input_tokens": {
+      "default": 0,
+      "description": "Total non-cached prompt input tokens.",
+      "minimum": 0,
+      "title": "Input Tokens",
+      "type": "integer"
+    },
+    "llm_latency_p50_ms": {
+      "default": 0.0,
+      "description": "Median model chat request duration in milliseconds.",
+      "minimum": 0.0,
+      "title": "Llm Latency P50 Ms",
+      "type": "number"
+    },
+    "llm_latency_p95_ms": {
+      "default": 0.0,
+      "description": "95th-percentile model chat request duration in milliseconds.",
+      "minimum": 0.0,
+      "title": "Llm Latency P95 Ms",
+      "type": "number"
+    },
+    "output_tokens": {
+      "default": 0,
+      "description": "Total generated output tokens.",
+      "minimum": 0,
+      "title": "Output Tokens",
+      "type": "integer"
+    },
+    "reasoning_tokens": {
+      "default": 0,
+      "description": "Total model reasoning tokens.",
+      "minimum": 0,
+      "title": "Reasoning Tokens",
+      "type": "integer"
+    },
+    "scope": {
+      "description": "Rollup scope: local (This CLIO) or organization (Hub aggregator).",
+      "enum": [
+        "local",
+        "organization"
+      ],
+      "title": "Scope",
+      "type": "string"
+    },
+    "success_rate": {
+      "default": 1.0,
+      "description": "Share of turns completing successfully (0.0 to 1.0).",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Success Rate",
+      "type": "number"
+    },
+    "successful_turns": {
+      "default": 0,
+      "description": "Turns that completed without error or cancellation.",
+      "minimum": 0,
+      "title": "Successful Turns",
+      "type": "integer"
+    },
+    "total_tokens": {
+      "default": 0,
+      "description": "Total tokens across input, output, cache, and reasoning categories.",
+      "minimum": 0,
+      "title": "Total Tokens",
+      "type": "integer"
+    },
+    "total_turns": {
+      "default": 0,
+      "description": "Total agent turns observed in the window.",
+      "minimum": 0,
+      "title": "Total Turns",
+      "type": "integer"
+    },
+    "turn_latency_p50_ms": {
+      "default": 0.0,
+      "description": "Median end-to-end turn duration in milliseconds.",
+      "minimum": 0.0,
+      "title": "Turn Latency P50 Ms",
+      "type": "number"
+    },
+    "turn_latency_p95_ms": {
+      "default": 0.0,
+      "description": "95th-percentile end-to-end turn duration in milliseconds.",
+      "minimum": 0.0,
+      "title": "Turn Latency P95 Ms",
+      "type": "number"
+    },
+    "window_end": {
+      "description": "ISO-8601 UTC end timestamp of the queried aggregation window.",
+      "title": "Window End",
+      "type": "string"
+    },
+    "window_start": {
+      "description": "ISO-8601 UTC start timestamp of the queried aggregation window.",
+      "title": "Window Start",
+      "type": "string"
+    }
+  },
+  "required": [
+    "scope",
+    "window_start",
+    "window_end"
+  ],
+  "title": "TelemetrySummary",
+  "type": "object"
+}

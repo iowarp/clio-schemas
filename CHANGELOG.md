@@ -2,6 +2,104 @@
 
 ## Unreleased
 
+## [0.9.14] - 2026-12-19
+
+### Added
+
+- `clio_schemas.vault`: canonical token vault and swarm delegation contracts
+  (`Upkeep`, `Secret`, `Renewal`, `Origin`, `Credential`, `Bundle`, `VaultIdentity`,
+  `CredentialInfo`, `DelegationItemPlan`, `ExcludedProviderPlan`, `SiteTargetStatus`,
+  `DelegationPlan`, `PendingDelegationPrompt`, `DelegationEntryReport`, `ReceiveReport`,
+  `DelegationProviderSummary`, `Delegation`, `RecallResult`, `SignOutResult`,
+  `VaultErrorPayload`, and typed `VaultError` exception hierarchy).
+- `clio_schemas.secret_storage`: `CredentialSwarmState`, `SwarmOffReasonCode`,
+  `CredentialSwarmInfo`, and optional `CredentialLocationInfo.swarm`.
+- The A2UI data source pattern accepts `study://<study>/checks`, the study source with one
+  row per check of a science log.
+
+### Removed
+
+- Removed the superseded grant/issuer protocol module and its exported schemas, along
+  with `IssuerLocation`, `SecretStoragePolicy.allowed_issuer_locations`, and
+  `"remote_broker"` from `SecretBackendKind`.
+
+## [0.9.13] - 2026-12-18
+
+Additive: every 0.9.12 surface still validates. A reader on 0.9.12 or older refuses a
+surface that uses this, so ship a writer only behind readers that pin 0.9.13. (Written as
+0.9.5 on its branch; renumbered after `develop` moved on to 0.9.12.)
+
+### Added
+
+- `clio.raster-viewport.v1`: optional `overlay` (`RasterOverlay` with `variable` and
+  optional `opacity` from 0 to 1, default 0.5): a second, integer variable of the same
+  NetCDF or zipped Zarr store drawn over the grid with a categorical palette. 0 and
+  missing cells are clear; the overlay follows the base's frame, extent and sampling.
+
+## [0.9.12] - 2026-12-18
+
+### Added
+
+- `clio-workspace/v1` kernel components (`catalog.json`, `catalog.clio.json`, `instructions.md`,
+  and pydantic models in `clio_schemas.a2ui.v0_9_1.content_components`):
+  - `clio.step-list.v1` (live numbered check/connection steps with Stop control and inline prompts).
+  - `clio.markdown.v1` (read-only Markdown document, inline `markdown` or artifact `dataUri`).
+  - `clio.fact-groups.v1` (grouped plain-language facts with secondary technical terms and provenance).
+- Promoted extended kernel props across `clio-workspace/v1` matching `gact-tui`'s renderer bounds:
+  - `Tabs`: `tabs[].id`, `tabs[].icon`, `tabs[].tooltip`, `onTabChange`.
+  - `TextField`: `help`, `placeholder`.
+  - `ChoicePicker`: `help`.
+  - `Button`: `tooltip`, `tone` (`default` | `destructive`).
+  - `clio.picker.v1`: `help`, `hiddenNote`, `rowActionLabel`.
+  - `clio.choice-table.v1`: `rowActionsStyle` (`menu` | `icons`), `ChoiceMenuItem.icon`, `ChoiceMenuItem.tooltip`.
+  - `clio.dialog.v1`: `tabs` `maxItems` raised to `8`, `DialogTab.tooltip`, `onTabChange`, `back`,
+    `footerNote`, `alert`, and `status.action.{icon, tooltip}`.
+
+## [0.9.11] - 2026-12-14
+
+### Added
+
+- Former grants module (superseded by `clio_schemas.vault` in 0.9.14): canonical grant
+  and issuer wire contracts exported to JSON Schema and generated TypeScript.
+- `clio_schemas.secret_storage`: additive forwarding gate fields on
+  `SecretStoragePolicy` (`allow_remote_grant_forwarding`, `max_remote_grant_ttl_s`).
+
+## [0.9.10] - 2026-12-14
+
+### Changed
+
+- Simplified `PolicyProfile` (`clio_schemas.policy_profile`) by removing `org_id_patterns` /
+  `PrivacyRedactionPolicy` and the institution-specific profile ID example. Existing policy
+  files carrying `privacy.org_id_patterns` or top-level `org_id_patterns` continue to load
+  cleanly by ignoring the removed field.
+
+## [0.9.9] - 2026-12-14
+
+### Added
+
+- `clio_schemas.secret_storage`: canonical `SecretBackendKind`, `SecretStorageMode`,
+  `SecretStorePosture`, `CredentialLocationInfo`, `RevocationStatus`,
+  `RevocationOutcome`, and `SecretStoragePolicy` contracts exported to JSON Schema and
+  generated TypeScript.
+- `SecurityGovernancePolicy.secret_storage` in `clio_schemas.policy_profile` (defaults
+  to `SecretStoragePolicy()` so existing managed-policy payloads without `secret_storage`
+  validate unchanged).
+- Optional `ConnectedSource.credential_location` in `clio_schemas.connected_resources`
+  and `"secret_store"` in `RuntimeSubsystem` in `clio_schemas.telemetry`.
+
+## [0.9.8] - 2026-12-14
+
+### Added
+
+- `clio_schemas.policy_profile`: canonical `PolicyProfile` (`clio.policy_profile.v1`),
+  `PolicyEnvelope`, privacy tiers (`off | metadata | redacted | full`), exclusive
+  `provenance.agentic.store` (`native | flowcept`) and `provenance.artifacts.provider`
+  (`native | cmf`) policies, and top-level `TelemetryPolicy` capped at `metadata`.
+- `clio_schemas.telemetry`: shared operational telemetry rollup contracts
+  (`TelemetrySummary`, `TelemetryTimeseriesPoint`, `ModelUsageRow`, `CapabilityUsageRow`,
+  `FailureHotspotRow`, `FleetClientRow`, `TelemetryStorageStatus`,
+  `WirePreviewComparison`) exported to JSON Schema and generated TypeScript.
+
 ## [0.9.7] - 2026-12-14
 
 The schema shape is unchanged. Writers stop emitting `null` for absent optional A2UI

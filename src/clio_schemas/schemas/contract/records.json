@@ -4420,6 +4420,1092 @@
         "sandbox_mechanism": "landlock",
         "sandbox_reason": "fence_active"
       }
+    },
+    {
+      "model": "SecretStoragePolicy",
+      "id": "SecretStoragePolicy/encrypted-or-os",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "mode": "encrypted_or_os",
+        "forbid_plaintext_file_fallback": true,
+        "allow_env_credential_seeding": false,
+        "require_revoke_on_signout": true,
+        "allow_remote_grant_forwarding": true,
+        "max_remote_grant_ttl_s": 14400
+      }
+    },
+    {
+      "model": "SecretStorePosture",
+      "id": "SecretStorePosture/os-keyring-healthy",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "active_backend": "os_keyring",
+        "store_label": "Windows Credential Manager",
+        "locked": false,
+        "policy_mode": "os_preferred",
+        "policy_locked": false,
+        "host_reason": "",
+        "home_scope": "home-a1b2c3d4e5f6"
+      }
+    },
+    {
+      "model": "CredentialLocationInfo",
+      "id": "CredentialLocationInfo/os-keyring",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "backend": "os_keyring",
+        "store_label": "Windows Credential Manager",
+        "scope": "storage-oauth/github/clio_1",
+        "locked": false,
+        "policy_locked": false,
+        "detail": ""
+      }
+    },
+    {
+      "model": "CredentialLocationInfo",
+      "id": "CredentialLocationInfo/os-keyring-with-swarm",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "backend": "os_keyring",
+        "store_label": "Windows Credential Manager",
+        "scope": "vault/github/octocat",
+        "locked": false,
+        "policy_locked": false,
+        "detail": "",
+        "swarm": {
+          "provider_id": "github",
+          "provider_title": "GitHub",
+          "state": "renews_itself",
+          "enabled": true,
+          "can_toggle": true,
+          "until": null,
+          "duration_seconds": null,
+          "reason_code": null,
+          "reason": ""
+        }
+      }
+    },
+    {
+      "model": "RevocationOutcome",
+      "id": "RevocationOutcome/globus-revoked",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "provider": "globus",
+        "status": "revoked",
+        "local_purged": true,
+        "tokens_revoked": 2,
+        "manage_url": null,
+        "detail": ""
+      }
+    },
+    {
+      "model": "AgenticProvenancePolicy",
+      "id": "AgenticProvenancePolicy/native-default",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "store": "native",
+        "max_remote_tier": "metadata",
+        "allow_dev_factory": false,
+        "native": {
+          "path": "",
+          "max_segment_mb": 50,
+          "max_total_mb": 1024,
+          "retention_days": 30
+        },
+        "flowcept": {
+          "privacy_tier": "metadata",
+          "settings_path": "",
+          "spool_max_mb": 256
+        }
+      }
+    },
+    {
+      "model": "ArtifactProvenancePolicy",
+      "id": "ArtifactProvenancePolicy/native-default",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "provider": "native",
+        "max_remote_tier": "redacted",
+        "cmf": {
+          "privacy_tier": "redacted",
+          "server_url": "",
+          "pipeline_name": "clio-agent"
+        }
+      }
+    },
+    {
+      "model": "TelemetryPolicy",
+      "id": "TelemetryPolicy/metadata-enabled",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "enabled": true,
+        "signals": [
+          "metrics",
+          "traces",
+          "logs"
+        ],
+        "collector_url": "https://hub.example.edu/v1/otel",
+        "allow_external_collectors": false,
+        "max_tier": "metadata",
+        "product_metrics": true,
+        "domain_metrics": true,
+        "identity_mode": "pseudonymous_cohort",
+        "org_unit": "hpc-pilot",
+        "spool": {
+          "max_mb": 128,
+          "max_age_days": 7
+        }
+      }
+    },
+    {
+      "model": "PolicyProfile",
+      "id": "PolicyProfile/org-default",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "schema_id": "clio.policy_profile.v1",
+        "profile_id": "org-default",
+        "name": "Organization Default",
+        "version": "1.0.0",
+        "description": "Institutional governance baseline.",
+        "organization": "IOWarp Lab",
+        "contact_email": "security@example.edu",
+        "reason": "Managed by institutional policy.",
+        "provenance": {
+          "agentic": {
+            "store": "native",
+            "max_remote_tier": "metadata",
+            "allow_dev_factory": false,
+            "native": {
+              "path": "",
+              "max_segment_mb": 50,
+              "max_total_mb": 1024,
+              "retention_days": 30
+            },
+            "flowcept": {
+              "privacy_tier": "metadata",
+              "settings_path": "",
+              "spool_max_mb": 256
+            }
+          },
+          "artifacts": {
+            "provider": "native",
+            "max_remote_tier": "redacted",
+            "cmf": {
+              "privacy_tier": "redacted",
+              "server_url": "",
+              "pipeline_name": "clio-agent"
+            }
+          }
+        },
+        "telemetry": {
+          "enabled": true,
+          "signals": [
+            "metrics",
+            "traces",
+            "logs"
+          ],
+          "collector_url": "https://hub.example.edu/v1/otel",
+          "allow_external_collectors": false,
+          "max_tier": "metadata",
+          "product_metrics": true,
+          "domain_metrics": true,
+          "identity_mode": "pseudonymous_cohort",
+          "org_unit": "hpc-pilot",
+          "spool": {
+            "max_mb": 128,
+            "max_age_days": 7
+          }
+        },
+        "models": {
+          "require_approved_providers": false,
+          "allowed_providers": [],
+          "by_classification": {}
+        },
+        "workspace": {
+          "require_data_classification": false,
+          "default_classification": "public",
+          "allowed_classifications": [
+            "public",
+            "restricted_research",
+            "confidential"
+          ]
+        },
+        "security": {
+          "sandbox_required": true,
+          "hooks_managed_only": false,
+          "secret_storage": {
+            "mode": "encrypted_or_os",
+            "forbid_plaintext_file_fallback": true,
+            "allow_env_credential_seeding": false,
+            "require_revoke_on_signout": true,
+            "allow_remote_grant_forwarding": true,
+            "max_remote_grant_ttl_s": 14400
+          }
+        },
+        "rollout": {
+          "ring_required": "pilot",
+          "canary_percent": 5,
+          "pilot_percent": 25,
+          "cohort_overrides": {}
+        },
+        "academic": {
+          "disclosure_footer": true
+        }
+      }
+    },
+    {
+      "model": "PolicyEnvelope",
+      "id": "PolicyEnvelope/system-file",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "schema_id": "clio.policy_profile.v1",
+        "profile": {
+          "schema_id": "clio.policy_profile.v1",
+          "profile_id": "org-default",
+          "name": "Organization Default",
+          "version": "1.0.0",
+          "description": "Institutional governance baseline.",
+          "organization": "IOWarp Lab",
+          "contact_email": "security@example.edu",
+          "reason": "Managed by institutional policy.",
+          "provenance": {
+            "agentic": {
+              "store": "native",
+              "max_remote_tier": "metadata",
+              "allow_dev_factory": false,
+              "native": {
+                "path": "",
+                "max_segment_mb": 50,
+                "max_total_mb": 1024,
+                "retention_days": 30
+              },
+              "flowcept": {
+                "privacy_tier": "metadata",
+                "settings_path": "",
+                "spool_max_mb": 256
+              }
+            },
+            "artifacts": {
+              "provider": "native",
+              "max_remote_tier": "redacted",
+              "cmf": {
+                "privacy_tier": "redacted",
+                "server_url": "",
+                "pipeline_name": "clio-agent"
+              }
+            }
+          },
+          "telemetry": {
+            "enabled": true,
+            "signals": [
+              "metrics",
+              "traces",
+              "logs"
+            ],
+            "collector_url": "https://hub.example.edu/v1/otel",
+            "allow_external_collectors": false,
+            "max_tier": "metadata",
+            "product_metrics": true,
+            "domain_metrics": true,
+            "identity_mode": "pseudonymous_cohort",
+            "org_unit": "hpc-pilot",
+            "spool": {
+              "max_mb": 128,
+              "max_age_days": 7
+            }
+          },
+          "models": {
+            "require_approved_providers": false,
+            "allowed_providers": [],
+            "by_classification": {}
+          },
+          "workspace": {
+            "require_data_classification": false,
+            "default_classification": "public",
+            "allowed_classifications": [
+              "public",
+              "restricted_research",
+              "confidential"
+            ]
+          },
+          "security": {
+            "sandbox_required": true,
+            "hooks_managed_only": false,
+            "secret_storage": {
+              "mode": "encrypted_or_os",
+              "forbid_plaintext_file_fallback": true,
+              "allow_env_credential_seeding": false,
+              "require_revoke_on_signout": true,
+              "allow_remote_grant_forwarding": true,
+              "max_remote_grant_ttl_s": 14400
+            }
+          },
+          "rollout": {
+            "ring_required": "pilot",
+            "canary_percent": 5,
+            "pilot_percent": 25,
+            "cohort_overrides": {}
+          },
+          "academic": {
+            "disclosure_footer": true
+          }
+        },
+        "source": "system_file",
+        "issued_at": "2026-12-15T00:00:00Z",
+        "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+      }
+    },
+    {
+      "model": "TelemetrySummary",
+      "id": "TelemetrySummary/local-window",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "scope": "local",
+        "window_start": "2026-12-08T00:00:00Z",
+        "window_end": "2026-12-15T00:00:00Z",
+        "total_turns": 12,
+        "successful_turns": 11,
+        "failed_turns": 1,
+        "cancelled_turns": 0,
+        "active_seats": 1,
+        "active_sessions": 3,
+        "input_tokens": 24000,
+        "output_tokens": 4500,
+        "cache_read_tokens": 12000,
+        "cache_creation_tokens": 1500,
+        "reasoning_tokens": 800,
+        "total_tokens": 42800,
+        "estimated_cost_usd": 0.42,
+        "cache_hit_ratio": 0.33,
+        "turn_latency_p50_ms": 1850.0,
+        "turn_latency_p95_ms": 4200.0,
+        "llm_latency_p50_ms": 1200.0,
+        "llm_latency_p95_ms": 2900.0,
+        "success_rate": 0.9167,
+        "host_posture": "healthy",
+        "degraded_hosts": 0
+      }
+    },
+    {
+      "model": "TelemetryTimeseriesPoint",
+      "id": "TelemetryTimeseriesPoint/hourly-bucket",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "bucket_start": "2026-12-15T00:00:00Z",
+        "bucket_end": "2026-12-15T01:00:00Z",
+        "turns": 4,
+        "failed_turns": 0,
+        "active_seats": 1,
+        "input_tokens": 8000,
+        "output_tokens": 1500,
+        "cache_read_tokens": 4000,
+        "reasoning_tokens": 200,
+        "estimated_cost_usd": 0.14,
+        "turn_latency_p50_ms": 1700.0,
+        "turn_latency_p95_ms": 3100.0,
+        "error_count": 0,
+        "rate_limit_errors": 0
+      }
+    },
+    {
+      "model": "ModelUsageRow",
+      "id": "ModelUsageRow/copilot-row",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "provider_id": "copilot",
+        "model_id": "gpt-6.2-sol",
+        "org_unit": "hpc-pilot",
+        "request_count": 10,
+        "error_count": 0,
+        "input_tokens": 20000,
+        "output_tokens": 4000,
+        "cache_read_tokens": 10000,
+        "cache_creation_tokens": 1000,
+        "reasoning_tokens": 500,
+        "estimated_cost_usd": 0.35,
+        "cache_hit_ratio": 0.33,
+        "latency_p50_ms": 1100.0,
+        "latency_p95_ms": 2500.0
+      }
+    },
+    {
+      "model": "CapabilityUsageRow",
+      "id": "CapabilityUsageRow/tool-shell",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "capability_kind": "tool",
+        "capability_name": "shell_bash",
+        "tool_family": "compute",
+        "org_unit": "hpc-pilot",
+        "invocations": 8,
+        "success_count": 7,
+        "failure_count": 1,
+        "success_rate": 0.875,
+        "duration_p50_ms": 420.0,
+        "duration_p95_ms": 1400.0,
+        "active_seats": 1
+      }
+    },
+    {
+      "model": "FailureHotspotRow",
+      "id": "FailureHotspotRow/rate-limit",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "error_code": "rate_limit_exceeded",
+        "operation_name": "llm.chat",
+        "provider_id": "copilot",
+        "model_id": "gpt-6.2-sol",
+        "capability_name": "",
+        "org_unit": "hpc-pilot",
+        "occurrences": 2,
+        "affected_seats": 1,
+        "latency_p99_ms": 3800.0,
+        "first_seen_at": "2026-12-15T00:10:00Z",
+        "last_seen_at": "2026-12-15T00:20:00Z",
+        "sample_session_id": null
+      }
+    },
+    {
+      "model": "FleetClientRow",
+      "id": "FleetClientRow/linux-pilot",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "seat_id": "seat_a1b2c3d4",
+        "org_unit": "hpc-pilot",
+        "client_version": "0.9.5.1",
+        "os_type": "linux",
+        "host_arch": "x86_64",
+        "rollout_ring": "pilot",
+        "policy_profile_id": "org-default",
+        "policy_version": "1.0.0",
+        "policy_drift": false,
+        "sandbox_posture": "healthy",
+        "clio_core_posture": "healthy",
+        "provenance_queue_posture": "healthy",
+        "spool_queued_bytes": 0,
+        "turns_in_window": 12,
+        "last_seen_at": "2026-12-15T01:00:00Z"
+      }
+    },
+    {
+      "model": "TelemetryStorageStatus",
+      "id": "TelemetryStorageStatus/native-healthy",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "agentic_store": "native",
+        "artifacts_provider": "native",
+        "native_active_bytes": 16384,
+        "native_rotated_bytes": 65536,
+        "native_rotated_segments": 2,
+        "native_max_total_mb": 1024,
+        "native_retention_days": 30,
+        "flowcept_spool_bytes": 0,
+        "flowcept_spool_segments": 0,
+        "flowcept_spool_max_mb": 256,
+        "flowcept_confirmation_status": "disabled",
+        "otel_enabled": true,
+        "otel_spool_queued_bytes": 0,
+        "otel_spool_failed_batches": 0,
+        "otel_spool_max_mb": 128,
+        "otel_spool_max_age_days": 7,
+        "free_disk_mb": 51200
+      }
+    },
+    {
+      "model": "WirePreviewComparison",
+      "id": "WirePreviewComparison/llm-response",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "event_type": "llm.response.completed",
+        "effective_telemetry_tier": "metadata",
+        "effective_provenance_tier": "full",
+        "provenance_record": {
+          "event_type": "llm.response.completed",
+          "tokens": 120
+        },
+        "metadata_payload": {
+          "event_type": "llm.response.completed",
+          "tokens": 120
+        },
+        "redacted_payload": {
+          "event_type": "llm.response.completed",
+          "tokens": 120
+        },
+        "redaction_rule_counts": {
+          "bearer_token": 0
+        },
+        "dropped_fields": [
+          "prompt",
+          "completion"
+        ]
+      }
+    },
+    {
+      "model": "CredentialSwarmInfo",
+      "id": "CredentialSwarmInfo/renews-itself",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "provider_id": "globus",
+        "provider_title": "Globus",
+        "state": "renews_itself",
+        "enabled": true,
+        "can_toggle": true,
+        "until": null,
+        "duration_seconds": null,
+        "reason_code": null,
+        "reason": ""
+      }
+    },
+    {
+      "model": "CredentialSwarmInfo",
+      "id": "CredentialSwarmInfo/off-claude-terms",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "provider_id": "claude_code",
+        "provider_title": "Claude",
+        "state": "off",
+        "enabled": false,
+        "can_toggle": false,
+        "until": null,
+        "duration_seconds": null,
+        "reason_code": "claude_terms",
+        "reason": "Claude sign-ins stay on this computer."
+      }
+    },
+    {
+      "model": "CredentialSwarmInfo",
+      "id": "CredentialSwarmInfo/bad-state",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "provider_id": "github",
+        "provider_title": "GitHub",
+        "state": "forever",
+        "enabled": true,
+        "can_toggle": true
+      }
+    },
+    {
+      "model": "CredentialInfo",
+      "id": "CredentialInfo/github-signed-in",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "github/octocat",
+        "provider": "github",
+        "provider_title": "GitHub",
+        "kind": "oauth_token",
+        "account": "octocat",
+        "resource": null,
+        "upkeep": "itself",
+        "expires_at": "2026-12-19T00:00:00Z",
+        "renew_until": "2027-06-18T00:00:00Z",
+        "origin": {
+          "kind": "signed_in"
+        },
+        "rejected_at": null,
+        "updated_at": "2026-12-18T12:00:00Z",
+        "lease_until": null,
+        "leased_from": [],
+        "location": {
+          "backend": "os_keyring",
+          "store_label": "Windows Credential Manager",
+          "scope": "vault/github/octocat",
+          "locked": false,
+          "policy_locked": false,
+          "detail": "",
+          "swarm": {
+            "provider_id": "github",
+            "provider_title": "GitHub",
+            "state": "renews_until",
+            "enabled": true,
+            "can_toggle": true,
+            "until": "2027-06-18T00:00:00Z",
+            "duration_seconds": null,
+            "reason_code": null,
+            "reason": ""
+          }
+        }
+      }
+    },
+    {
+      "model": "CredentialInfo",
+      "id": "CredentialInfo/globus-delegated",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "globus/researcher@example.edu/transfer.api.globus.org",
+        "provider": "globus",
+        "provider_title": "Globus",
+        "kind": "oauth_token",
+        "account": "researcher@example.edu",
+        "resource": "transfer.api.globus.org",
+        "upkeep": "source",
+        "expires_at": "2026-12-18T16:00:00Z",
+        "renew_until": null,
+        "origin": {
+          "kind": "delegated",
+          "vault_id": "vault_laptop_01",
+          "vault_label": "Laptop"
+        },
+        "rejected_at": null,
+        "updated_at": "2026-12-18T12:00:00Z",
+        "lease_until": "2026-12-19T12:00:00Z",
+        "leased_from": [
+          {
+            "id": "vault_laptop_01",
+            "label": "Laptop",
+            "role": "home"
+          }
+        ],
+        "location": null
+      }
+    },
+    {
+      "model": "CredentialInfo",
+      "id": "CredentialInfo/invalid-upkeep",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "github/octocat",
+        "provider": "github",
+        "provider_title": "GitHub",
+        "kind": "oauth_token",
+        "account": "octocat",
+        "upkeep": "magic",
+        "origin": {
+          "kind": "signed_in"
+        },
+        "updated_at": "2026-12-18T12:00:00Z"
+      }
+    },
+    {
+      "model": "DelegationItemPlan",
+      "id": "DelegationItemPlan/github-copy",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "provider": "github",
+        "provider_title": "GitHub",
+        "credential_id": "github/octocat",
+        "account": "octocat",
+        "kind": "oauth_token",
+        "upkeep": "itself",
+        "mode": "copy",
+        "reused_existing": false,
+        "expires_at": "2026-12-19T00:00:00Z",
+        "renew_until": "2027-06-18T00:00:00Z",
+        "duration_seconds": null,
+        "swarm": {
+          "provider_id": "github",
+          "provider_title": "GitHub",
+          "state": "renews_until",
+          "enabled": true,
+          "can_toggle": true,
+          "until": "2027-06-18T00:00:00Z",
+          "duration_seconds": null,
+          "reason_code": null,
+          "reason": ""
+        }
+      }
+    },
+    {
+      "model": "ExcludedProviderPlan",
+      "id": "ExcludedProviderPlan/claude-terms",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "provider": "claude_code",
+        "provider_title": "Claude",
+        "reason_code": "claude_terms",
+        "reason": "Claude sign-ins stay on this computer.",
+        "swarm": {
+          "provider_id": "claude_code",
+          "provider_title": "Claude",
+          "state": "off",
+          "enabled": false,
+          "can_toggle": false,
+          "until": null,
+          "duration_seconds": null,
+          "reason_code": "claude_terms",
+          "reason": "Claude sign-ins stay on this computer."
+        }
+      }
+    },
+    {
+      "model": "SiteTargetStatus",
+      "id": "SiteTargetStatus/ares-supported",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "site_id": "ares",
+        "site_label": "Ares Cluster",
+        "supported": true,
+        "vault_dir": "/home/user/.config/clio-agent/vault",
+        "store_kind": "owner_file",
+        "problem_code": null,
+        "problem": ""
+      }
+    },
+    {
+      "model": "DelegationPlan",
+      "id": "DelegationPlan/ares-launch",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "plan_id": "plan_01j9k8m2n3p4",
+        "sites": [
+          {
+            "site_id": "ares",
+            "site_label": "Ares Cluster",
+            "supported": true,
+            "vault_dir": "/home/user/.config/clio-agent/vault",
+            "store_kind": "owner_file",
+            "problem_code": null,
+            "problem": ""
+          }
+        ],
+        "items": [
+          {
+            "provider": "github",
+            "provider_title": "GitHub",
+            "credential_id": "github/octocat",
+            "account": "octocat",
+            "kind": "oauth_token",
+            "upkeep": "itself",
+            "mode": "copy",
+            "reused_existing": false,
+            "expires_at": "2026-12-19T00:00:00Z",
+            "renew_until": "2027-06-18T00:00:00Z",
+            "duration_seconds": null,
+            "swarm": {
+              "provider_id": "github",
+              "provider_title": "GitHub",
+              "state": "renews_until",
+              "enabled": true,
+              "can_toggle": true,
+              "until": "2027-06-18T00:00:00Z",
+              "duration_seconds": null,
+              "reason_code": null,
+              "reason": ""
+            }
+          }
+        ],
+        "excluded": [
+          {
+            "provider": "claude_code",
+            "provider_title": "Claude",
+            "reason_code": "claude_terms",
+            "reason": "Claude sign-ins stay on this computer.",
+            "swarm": {
+              "provider_id": "claude_code",
+              "provider_title": "Claude",
+              "state": "off",
+              "enabled": false,
+              "can_toggle": false,
+              "until": null,
+              "duration_seconds": null,
+              "reason_code": "claude_terms",
+              "reason": "Claude sign-ins stay on this computer."
+            }
+          }
+        ],
+        "lease_until": "2026-12-19T12:00:00Z",
+        "until_recalled": false,
+        "lease_shortened_by_policy": false,
+        "max_lease_until": "2026-12-25T12:00:00Z",
+        "requires_approval": true,
+        "ask_mode": "every_launch",
+        "suggested_ask_mode": "once_per_site"
+      }
+    },
+    {
+      "model": "DelegationPlan",
+      "id": "DelegationPlan/unknown-ask-mode",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "plan_id": "plan_01j9k8m2n3p4",
+        "sites": [],
+        "items": [],
+        "ask_mode": "sometimes"
+      }
+    },
+    {
+      "model": "PendingDelegationPrompt",
+      "id": "PendingDelegationPrompt/ares-approval",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "request_id": "dlgreq_01j9k8m2n3p4",
+        "created_at": "2026-12-18T12:00:00Z",
+        "plan": {
+          "plan_id": "plan_01j9k8m2n3p4",
+          "sites": [
+            {
+              "site_id": "ares",
+              "site_label": "Ares Cluster",
+              "supported": true,
+              "vault_dir": "/home/user/.config/clio-agent/vault",
+              "store_kind": "owner_file",
+              "problem_code": null,
+              "problem": ""
+            }
+          ],
+          "items": [
+            {
+              "provider": "github",
+              "provider_title": "GitHub",
+              "credential_id": "github/octocat",
+              "account": "octocat",
+              "kind": "oauth_token",
+              "upkeep": "itself",
+              "mode": "copy",
+              "reused_existing": false,
+              "expires_at": "2026-12-19T00:00:00Z",
+              "renew_until": "2027-06-18T00:00:00Z",
+              "duration_seconds": null,
+              "swarm": {
+                "provider_id": "github",
+                "provider_title": "GitHub",
+                "state": "renews_until",
+                "enabled": true,
+                "can_toggle": true,
+                "until": "2027-06-18T00:00:00Z",
+                "duration_seconds": null,
+                "reason_code": null,
+                "reason": ""
+              }
+            }
+          ],
+          "excluded": [],
+          "lease_until": "2026-12-19T12:00:00Z",
+          "until_recalled": false,
+          "lease_shortened_by_policy": false,
+          "max_lease_until": null,
+          "requires_approval": true,
+          "ask_mode": "every_launch",
+          "suggested_ask_mode": "once_per_site"
+        },
+        "session_id": "sess_01",
+        "run_label": "Ares benchmark sweep"
+      }
+    },
+    {
+      "model": "DelegationEntryReport",
+      "id": "DelegationEntryReport/github-ok",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "github/octocat",
+        "provider": "github",
+        "stored": true,
+        "kept_existing_longer_lived": false,
+        "probe": "ok",
+        "http_status": 200,
+        "expires_at": "2026-12-19T00:00:00Z",
+        "detail": ""
+      }
+    },
+    {
+      "model": "ReceiveReport",
+      "id": "ReceiveReport/ares-received",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "delegation_id": "dlg_01j9k8m2n3p4",
+        "site_vault": {
+          "id": "vault_ares_01",
+          "label": "Ares Cluster",
+          "role": "site"
+        },
+        "swept_count": 1,
+        "entries": [
+          {
+            "id": "github/octocat",
+            "provider": "github",
+            "stored": true,
+            "kept_existing_longer_lived": false,
+            "probe": "ok",
+            "http_status": 200,
+            "expires_at": "2026-12-19T00:00:00Z",
+            "detail": ""
+          }
+        ]
+      }
+    },
+    {
+      "model": "DelegationProviderSummary",
+      "id": "DelegationProviderSummary/github-active",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "provider": "github",
+        "provider_title": "GitHub",
+        "credential_id": "github/octocat",
+        "account": "octocat",
+        "upkeep": "itself",
+        "minted_provider_ref": "",
+        "expires_at": "2026-12-19T00:00:00Z",
+        "probe": "ok"
+      }
+    },
+    {
+      "model": "Delegation",
+      "id": "Delegation/ares-working",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "dlg_01j9k8m2n3p4",
+        "site_id": "ares",
+        "site_label": "Ares Cluster",
+        "from_vault": {
+          "id": "vault_laptop_01",
+          "label": "Laptop",
+          "role": "home"
+        },
+        "providers": [
+          {
+            "provider": "github",
+            "provider_title": "GitHub",
+            "credential_id": "github/octocat",
+            "account": "octocat",
+            "upkeep": "itself",
+            "minted_provider_ref": "",
+            "expires_at": "2026-12-19T00:00:00Z",
+            "probe": "ok"
+          }
+        ],
+        "lease_until": "2026-12-19T12:00:00Z",
+        "until_recalled": false,
+        "state": "working",
+        "needs_home_by": null,
+        "attention_provider": null,
+        "last_error_code": "",
+        "last_error": "",
+        "created_at": "2026-12-18T12:00:00Z",
+        "updated_at": "2026-12-18T12:05:00Z",
+        "ended_at": null
+      }
+    },
+    {
+      "model": "Delegation",
+      "id": "Delegation/invalid-state",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "dlg_01j9k8m2n3p4",
+        "site_id": "ares",
+        "site_label": "Ares Cluster",
+        "from_vault": {
+          "id": "vault_laptop_01",
+          "label": "Laptop",
+          "role": "home"
+        },
+        "providers": [],
+        "state": "paused",
+        "created_at": "2026-12-18T12:00:00Z",
+        "updated_at": "2026-12-18T12:05:00Z"
+      }
+    },
+    {
+      "model": "RecallResult",
+      "id": "RecallResult/ares-recalled",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "delegation_id": "dlg_01j9k8m2n3p4",
+        "site_id": "ares",
+        "site_reached": true,
+        "entries_released": 1,
+        "minted_deleted": [],
+        "sessions_revoked": [],
+        "copied_still_valid": [
+          "github"
+        ],
+        "manage_urls": {
+          "github": "https://github.com/settings/applications"
+        },
+        "detail": ""
+      }
+    },
+    {
+      "model": "SignOutResult",
+      "id": "SignOutResult/globus-signed-out",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "credential_id": "globus/researcher@example.edu",
+        "provider": "globus",
+        "recalled_sites": [
+          "ares"
+        ],
+        "pending_recall_sites": [],
+        "revocation": {
+          "provider": "globus",
+          "status": "revoked",
+          "local_purged": true,
+          "tokens_revoked": 2,
+          "manage_url": null,
+          "detail": ""
+        }
+      }
+    },
+    {
+      "model": "VaultErrorPayload",
+      "id": "VaultErrorPayload/ambiguous-account",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "code": "ambiguous_account",
+        "provider": "github",
+        "account": "",
+        "resource": null,
+        "message": "Multiple GitHub accounts are signed in; specify which account to use.",
+        "home_vaults": [
+          {
+            "id": "vault_laptop_01",
+            "label": "Laptop",
+            "role": "home"
+          }
+        ],
+        "accounts": [
+          "octocat",
+          "work-octocat"
+        ],
+        "manage_url": null
+      }
+    },
+    {
+      "model": "VaultErrorPayload",
+      "id": "VaultErrorPayload/unknown-code",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "code": "unknown_error",
+        "provider": "github",
+        "message": "Something went wrong."
+      }
     }
   ]
 }

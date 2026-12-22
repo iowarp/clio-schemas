@@ -334,6 +334,20 @@
       "title": "A2UIValidationError",
       "type": "object"
     },
+    "AcademicDisclosurePolicy": {
+      "additionalProperties": false,
+      "description": "Academic attribution and provenance disclosure settings.",
+      "properties": {
+        "disclosure_footer": {
+          "default": false,
+          "description": "When true, session and artifact exports offer an AI and provenance disclosure block.",
+          "title": "Disclosure Footer",
+          "type": "boolean"
+        }
+      },
+      "title": "AcademicDisclosurePolicy",
+      "type": "object"
+    },
     "AcceptedParameter": {
       "additionalProperties": false,
       "description": "One request setting the model accepts, how to enter it, and who says so.",
@@ -666,6 +680,50 @@
       "title": "AgentRole",
       "type": "string"
     },
+    "AgenticProvenancePolicy": {
+      "additionalProperties": false,
+      "description": "Exclusive execution provenance store selection and remote privacy cap.",
+      "properties": {
+        "allow_dev_factory": {
+          "default": false,
+          "description": "Whether the SDK/test-only Python trace callback hook is allowed; always false when a managed policy is active.",
+          "title": "Allow Dev Factory",
+          "type": "boolean"
+        },
+        "flowcept": {
+          "$ref": "#/$defs/FlowceptStoreSettings",
+          "description": "Settings active when store is flowcept."
+        },
+        "max_remote_tier": {
+          "default": "metadata",
+          "description": "Upper privacy-tier cap enforced on remote execution provenance sinks.",
+          "enum": [
+            "off",
+            "metadata",
+            "redacted",
+            "full"
+          ],
+          "title": "Max Remote Tier",
+          "type": "string"
+        },
+        "native": {
+          "$ref": "#/$defs/NativeStoreSettings",
+          "description": "Settings active when store is native."
+        },
+        "store": {
+          "default": "native",
+          "description": "Exclusive execution provenance store: native or flowcept, never both.",
+          "enum": [
+            "native",
+            "flowcept"
+          ],
+          "title": "Store",
+          "type": "string"
+        }
+      },
+      "title": "AgenticProvenancePolicy",
+      "type": "object"
+    },
     "ArtifactKind": {
       "description": "The curated kinds an artifact version may take.",
       "enum": [
@@ -756,6 +814,40 @@
         "artifact_id"
       ],
       "title": "ArtifactMessageBlock",
+      "type": "object"
+    },
+    "ArtifactProvenancePolicy": {
+      "additionalProperties": false,
+      "description": "Exclusive artifact custody and derivation-lineage provider selection.",
+      "properties": {
+        "cmf": {
+          "$ref": "#/$defs/CmfProviderSettings",
+          "description": "Settings active when provider is cmf."
+        },
+        "max_remote_tier": {
+          "default": "redacted",
+          "description": "Upper privacy-tier cap enforced on remote artifact lineage exports.",
+          "enum": [
+            "off",
+            "metadata",
+            "redacted",
+            "full"
+          ],
+          "title": "Max Remote Tier",
+          "type": "string"
+        },
+        "provider": {
+          "default": "native",
+          "description": "Exclusive artifact lineage provider: native or cmf, never both.",
+          "enum": [
+            "native",
+            "cmf"
+          ],
+          "title": "Provider",
+          "type": "string"
+        }
+      },
+      "title": "ArtifactProvenancePolicy",
       "type": "object"
     },
     "ArtifactRecord": {
@@ -1089,6 +1181,97 @@
       "title": "CapabilityTag",
       "type": "object"
     },
+    "CapabilityUsageRow": {
+      "additionalProperties": false,
+      "description": "Domain capability adoption and reliability row (tools, skills, viewers, compute).",
+      "properties": {
+        "active_seats": {
+          "default": 0,
+          "description": "Distinct seats that invoked this capability in the window.",
+          "minimum": 0,
+          "title": "Active Seats",
+          "type": "integer"
+        },
+        "capability_kind": {
+          "description": "Capability category: tool, skill, viewer, or compute_adapter.",
+          "enum": [
+            "tool",
+            "skill",
+            "viewer",
+            "compute_adapter"
+          ],
+          "title": "Capability Kind",
+          "type": "string"
+        },
+        "capability_name": {
+          "description": "Catalog-verified capability identifier or custom_mcp:<8-hex> bucket.",
+          "minLength": 1,
+          "title": "Capability Name",
+          "type": "string"
+        },
+        "duration_p50_ms": {
+          "default": 0.0,
+          "description": "Median invocation duration in milliseconds.",
+          "minimum": 0.0,
+          "title": "Duration P50 Ms",
+          "type": "number"
+        },
+        "duration_p95_ms": {
+          "default": 0.0,
+          "description": "95th-percentile invocation duration in milliseconds.",
+          "minimum": 0.0,
+          "title": "Duration P95 Ms",
+          "type": "number"
+        },
+        "failure_count": {
+          "default": 0,
+          "description": "Failed invocations in the window.",
+          "minimum": 0,
+          "title": "Failure Count",
+          "type": "integer"
+        },
+        "invocations": {
+          "default": 0,
+          "description": "Total capability invocations in the window.",
+          "minimum": 0,
+          "title": "Invocations",
+          "type": "integer"
+        },
+        "org_unit": {
+          "default": "",
+          "description": "Optional organizational unit or cohort label.",
+          "title": "Org Unit",
+          "type": "string"
+        },
+        "success_count": {
+          "default": 0,
+          "description": "Successful invocations in the window.",
+          "minimum": 0,
+          "title": "Success Count",
+          "type": "integer"
+        },
+        "success_rate": {
+          "default": 1.0,
+          "description": "Share of invocations that succeeded (0.0 to 1.0).",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Success Rate",
+          "type": "number"
+        },
+        "tool_family": {
+          "default": "",
+          "description": "Optional coarse capability family (for example filesystem, compute, hdf5).",
+          "title": "Tool Family",
+          "type": "string"
+        }
+      },
+      "required": [
+        "capability_kind",
+        "capability_name"
+      ],
+      "title": "CapabilityUsageRow",
+      "type": "object"
+    },
     "CatalogFile": {
       "additionalProperties": false,
       "description": "One official-shape A2UI catalog document (a ``catalog.json`` file).",
@@ -1273,6 +1456,39 @@
       "title": "CitationMessageBlock",
       "type": "object"
     },
+    "CmfProviderSettings": {
+      "additionalProperties": false,
+      "description": "Connection and privacy tier settings for the CMF artifact lineage provider.",
+      "properties": {
+        "pipeline_name": {
+          "default": "clio-agent",
+          "description": "Pipeline name registered with CMF.",
+          "minLength": 1,
+          "title": "Pipeline Name",
+          "type": "string"
+        },
+        "privacy_tier": {
+          "default": "redacted",
+          "description": "Privacy tier applied to string metadata exported to CMF; sha256 hashes stay intact.",
+          "enum": [
+            "off",
+            "metadata",
+            "redacted",
+            "full"
+          ],
+          "title": "Privacy Tier",
+          "type": "string"
+        },
+        "server_url": {
+          "default": "",
+          "description": "CMF server URL when using remote CMF artifact lineage.",
+          "title": "Server Url",
+          "type": "string"
+        }
+      },
+      "title": "CmfProviderSettings",
+      "type": "object"
+    },
     "ConnectedSource": {
       "additionalProperties": false,
       "description": "Approved source identity without credentials or authorization codes.",
@@ -1289,6 +1505,18 @@
           ],
           "title": "Connection",
           "type": "string"
+        },
+        "credential_location": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CredentialLocationInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Non-secret provenance describing where this source's credential is stored."
         },
         "id": {
           "minLength": 1,
@@ -1695,6 +1923,349 @@
       "title": "CreateSurfacePayload",
       "type": "object"
     },
+    "CredentialInfo": {
+      "additionalProperties": false,
+      "description": "Non-secret metadata view of one credential stored in a vault.",
+      "properties": {
+        "account": {
+          "description": "Account identifier within the provider.",
+          "minLength": 1,
+          "title": "Account",
+          "type": "string"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp when the current secret expires.",
+          "title": "Expires At"
+        },
+        "id": {
+          "description": "Canonical vault entry identifier.",
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Credential kind (for example oauth_token, api_key, pat).",
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "lease_until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp when the active site lease expires.",
+          "title": "Lease Until"
+        },
+        "leased_from": {
+          "description": "Home vaults currently leasing this credential to a site vault.",
+          "items": {
+            "$ref": "#/$defs/VaultIdentity"
+          },
+          "title": "Leased From",
+          "type": "array"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CredentialLocationInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional storage posture and swarm sharing metadata for this credential."
+        },
+        "origin": {
+          "description": "Provenance describing where this credential came from.",
+          "discriminator": {
+            "mapping": {
+              "delegated": "#/$defs/DelegatedOrigin",
+              "external": "#/$defs/ExternalOrigin",
+              "minted": "#/$defs/MintedOrigin",
+              "signed_in": "#/$defs/SignedInOrigin"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/SignedInOrigin"
+            },
+            {
+              "$ref": "#/$defs/ExternalOrigin"
+            },
+            {
+              "$ref": "#/$defs/DelegatedOrigin"
+            },
+            {
+              "$ref": "#/$defs/MintedOrigin"
+            }
+          ],
+          "title": "Origin"
+        },
+        "provider": {
+          "description": "Catalog provider identifier.",
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "provider_title": {
+          "default": "",
+          "description": "Human-readable provider name.",
+          "title": "Provider Title",
+          "type": "string"
+        },
+        "rejected_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp when upstream rejected this credential.",
+          "title": "Rejected At"
+        },
+        "renew_until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp after which renewal stops.",
+          "title": "Renew Until"
+        },
+        "resource": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional resource scope for this credential.",
+          "title": "Resource"
+        },
+        "updated_at": {
+          "description": "ISO-8601 UTC timestamp when this entry was last updated.",
+          "minLength": 1,
+          "title": "Updated At",
+          "type": "string"
+        },
+        "upkeep": {
+          "$ref": "#/$defs/Upkeep",
+          "description": "How this credential stays alive: nothing, itself, or source."
+        }
+      },
+      "required": [
+        "id",
+        "provider",
+        "kind",
+        "account",
+        "upkeep",
+        "origin",
+        "updated_at"
+      ],
+      "title": "CredentialInfo",
+      "type": "object"
+    },
+    "CredentialLocationInfo": {
+      "additionalProperties": false,
+      "description": "Non-secret provenance describing where one credential is stored or resolved.",
+      "properties": {
+        "backend": {
+          "description": "Backend or external source holding this credential.",
+          "enum": [
+            "os_keyring",
+            "encrypted_file",
+            "owner_file",
+            "memory",
+            "environment",
+            "external_cli",
+            "policy_blocked"
+          ],
+          "title": "Backend",
+          "type": "string"
+        },
+        "detail": {
+          "default": "",
+          "description": "Optional plain-language detail or remediation note (never a secret value).",
+          "title": "Detail",
+          "type": "string"
+        },
+        "locked": {
+          "default": false,
+          "description": "True when the underlying encrypted vault is currently locked.",
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "policy_locked": {
+          "default": false,
+          "description": "True when a managed policy governs or blocks this credential's backend.",
+          "title": "Policy Locked",
+          "type": "boolean"
+        },
+        "scope": {
+          "default": "",
+          "description": "Non-secret scope key, environment variable name, or external CLI path identifying provenance.",
+          "title": "Scope",
+          "type": "string"
+        },
+        "store_label": {
+          "description": "Human-readable store label shown in UI and diagnostics.",
+          "minLength": 1,
+          "title": "Store Label",
+          "type": "string"
+        },
+        "swarm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CredentialSwarmInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional swarm sharing behavior and toggle state for signed-in providers."
+        }
+      },
+      "required": [
+        "backend",
+        "store_label"
+      ],
+      "title": "CredentialLocationInfo",
+      "type": "object"
+    },
+    "CredentialSwarmInfo": {
+      "additionalProperties": false,
+      "description": "Non-secret swarm behavior and toggle state for one provider credential.",
+      "properties": {
+        "can_toggle": {
+          "default": true,
+          "description": "True when the user can switch swarm sharing on or off for this provider.",
+          "title": "Can Toggle",
+          "type": "boolean"
+        },
+        "duration_seconds": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional lifetime in seconds of one copy when kept alive from home.",
+          "title": "Duration Seconds"
+        },
+        "enabled": {
+          "default": true,
+          "description": "True when this provider is enabled for swarms.",
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "provider_id": {
+          "description": "Catalog provider identifier.",
+          "minLength": 1,
+          "title": "Provider Id",
+          "type": "string"
+        },
+        "provider_title": {
+          "description": "Human-readable provider name shown in hover text.",
+          "minLength": 1,
+          "title": "Provider Title",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Optional plain-language sentence explaining why state is 'off'.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "reason_code": {
+          "anyOf": [
+            {
+              "enum": [
+                "claude_terms",
+                "host_cloud_signin",
+                "github_app_rotation",
+                "local_only",
+                "policy_disabled",
+                "user_disabled",
+                "custom"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional structured reason code when state is 'off'.",
+          "title": "Reason Code"
+        },
+        "state": {
+          "description": "Swarm behavior state determining the summary phrase and hover explanation.",
+          "enum": [
+            "copied_forever",
+            "copied_until",
+            "renews_itself",
+            "renews_until",
+            "session_per_machine",
+            "needs_home",
+            "off"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp when the copy or sign-in stops working.",
+          "title": "Until"
+        }
+      },
+      "required": [
+        "provider_id",
+        "provider_title",
+        "state"
+      ],
+      "title": "CredentialSwarmInfo",
+      "type": "object"
+    },
     "Custody": {
       "description": "Where artifact bytes live and what custody guarantee applies.",
       "enum": [
@@ -1705,6 +2276,554 @@
       ],
       "title": "Custody",
       "type": "string"
+    },
+    "DelegatedOrigin": {
+      "additionalProperties": false,
+      "description": "Credential received on a site vault from a home vault.",
+      "properties": {
+        "kind": {
+          "const": "delegated",
+          "default": "delegated",
+          "description": "Origin kind for a delegated credential received from a home vault.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "vault_id": {
+          "description": "Stable identifier of the home vault that supplied this credential.",
+          "minLength": 1,
+          "title": "Vault Id",
+          "type": "string"
+        },
+        "vault_label": {
+          "description": "Human-readable label of the home vault that supplied this credential.",
+          "minLength": 1,
+          "title": "Vault Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vault_id",
+        "vault_label"
+      ],
+      "title": "DelegatedOrigin",
+      "type": "object"
+    },
+    "Delegation": {
+      "additionalProperties": false,
+      "description": "Durable record of one home-to-site credential delegation.",
+      "properties": {
+        "attention_provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional provider ID requiring user action when state is not working.",
+          "title": "Attention Provider"
+        },
+        "created_at": {
+          "description": "ISO-8601 UTC timestamp when this delegation was created.",
+          "minLength": 1,
+          "title": "Created At",
+          "type": "string"
+        },
+        "ended_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp when this delegation ended or was recalled.",
+          "title": "Ended At"
+        },
+        "from_vault": {
+          "$ref": "#/$defs/VaultIdentity",
+          "description": "Identity of the home vault that created this delegation."
+        },
+        "id": {
+          "description": "Unique delegation identifier.",
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "last_error": {
+          "default": "",
+          "description": "Optional plain-language description of the last failure.",
+          "title": "Last Error",
+          "type": "string"
+        },
+        "last_error_code": {
+          "default": "",
+          "description": "Optional machine-readable code from the last failed upkeep or recall attempt.",
+          "title": "Last Error Code",
+          "type": "string"
+        },
+        "lease_until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp when this delegation lease expires.",
+          "title": "Lease Until"
+        },
+        "needs_home_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC deadline by which home must push a fresh copy.",
+          "title": "Needs Home By"
+        },
+        "providers": {
+          "description": "Providers included in this delegation.",
+          "items": {
+            "$ref": "#/$defs/DelegationProviderSummary"
+          },
+          "title": "Providers",
+          "type": "array"
+        },
+        "site_id": {
+          "description": "Target site identifier.",
+          "minLength": 1,
+          "title": "Site Id",
+          "type": "string"
+        },
+        "site_label": {
+          "description": "Human-readable target site name.",
+          "minLength": 1,
+          "title": "Site Label",
+          "type": "string"
+        },
+        "state": {
+          "default": "working",
+          "description": "Current operational state of this delegation.",
+          "enum": [
+            "working",
+            "needs_home",
+            "needs_site_signin",
+            "needs_provider_signin",
+            "taking_back",
+            "ended"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "until_recalled": {
+          "default": false,
+          "description": "True when this delegation remains active until explicitly recalled.",
+          "title": "Until Recalled",
+          "type": "boolean"
+        },
+        "updated_at": {
+          "description": "ISO-8601 UTC timestamp when this delegation was last updated.",
+          "minLength": 1,
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "site_id",
+        "site_label",
+        "from_vault",
+        "providers",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "Delegation",
+      "type": "object"
+    },
+    "DelegationEntryReport": {
+      "additionalProperties": false,
+      "description": "Per-entry outcome reported by a site vault after receiving a credential bundle.",
+      "properties": {
+        "detail": {
+          "default": "",
+          "description": "Optional non-secret diagnostic note.",
+          "title": "Detail",
+          "type": "string"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC expiration timestamp of the active entry on the site.",
+          "title": "Expires At"
+        },
+        "http_status": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional HTTP status code observed during the post-receive probe.",
+          "title": "Http Status"
+        },
+        "id": {
+          "description": "Vault credential entry identifier.",
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kept_existing_longer_lived": {
+          "default": false,
+          "description": "True when the site kept an existing entry that outlives the incoming one.",
+          "title": "Kept Existing Longer Lived",
+          "type": "boolean"
+        },
+        "probe": {
+          "default": "ok",
+          "description": "Result of the site's non-secret credential probe after receive.",
+          "enum": [
+            "ok",
+            "rejected",
+            "unreachable",
+            "skipped"
+          ],
+          "title": "Probe",
+          "type": "string"
+        },
+        "provider": {
+          "description": "Catalog provider identifier.",
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "stored": {
+          "description": "True when the site vault stored or updated this entry.",
+          "title": "Stored",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "provider",
+        "stored"
+      ],
+      "title": "DelegationEntryReport",
+      "type": "object"
+    },
+    "DelegationItemPlan": {
+      "additionalProperties": false,
+      "description": "One provider credential planned for delivery to a target site.",
+      "properties": {
+        "account": {
+          "description": "Account identifier being shared.",
+          "minLength": 1,
+          "title": "Account",
+          "type": "string"
+        },
+        "credential_id": {
+          "description": "Source vault credential entry identifier.",
+          "minLength": 1,
+          "title": "Credential Id",
+          "type": "string"
+        },
+        "duration_seconds": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional lifetime in seconds of one copy when kept alive from home.",
+          "title": "Duration Seconds"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp when the delivered secret expires.",
+          "title": "Expires At"
+        },
+        "kind": {
+          "description": "Credential kind being shared.",
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "mode": {
+          "default": "copy",
+          "description": "Whether the site receives a copy of the credential or a minted child token.",
+          "enum": [
+            "copy",
+            "mint"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "provider": {
+          "description": "Catalog provider identifier.",
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "provider_title": {
+          "description": "Human-readable provider name.",
+          "minLength": 1,
+          "title": "Provider Title",
+          "type": "string"
+        },
+        "renew_until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp after which renewal stops.",
+          "title": "Renew Until"
+        },
+        "reused_existing": {
+          "default": false,
+          "description": "True when the site already holds a valid credential that will be reused.",
+          "title": "Reused Existing",
+          "type": "boolean"
+        },
+        "swarm": {
+          "$ref": "#/$defs/CredentialSwarmInfo",
+          "description": "Swarm behavior summary shown to the user before approval."
+        },
+        "upkeep": {
+          "$ref": "#/$defs/Upkeep",
+          "description": "How the delivered credential stays alive on the site."
+        }
+      },
+      "required": [
+        "provider",
+        "provider_title",
+        "credential_id",
+        "account",
+        "kind",
+        "upkeep",
+        "swarm"
+      ],
+      "title": "DelegationItemPlan",
+      "type": "object"
+    },
+    "DelegationPlan": {
+      "additionalProperties": false,
+      "description": "Dry-run plan presented for user review before sharing credentials with target sites.",
+      "properties": {
+        "ask_mode": {
+          "default": "every_launch",
+          "description": "Current prompt cadence configured for this site.",
+          "enum": [
+            "every_launch",
+            "once_per_site",
+            "never"
+          ],
+          "title": "Ask Mode",
+          "type": "string"
+        },
+        "excluded": {
+          "description": "Providers excluded from this delegation and why.",
+          "items": {
+            "$ref": "#/$defs/ExcludedProviderPlan"
+          },
+          "title": "Excluded",
+          "type": "array"
+        },
+        "items": {
+          "description": "Provider credentials that will be shared with the target sites.",
+          "items": {
+            "$ref": "#/$defs/DelegationItemPlan"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "lease_shortened_by_policy": {
+          "default": false,
+          "description": "True when managed policy capped the requested lease duration.",
+          "title": "Lease Shortened By Policy",
+          "type": "boolean"
+        },
+        "lease_until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp when the planned lease ends.",
+          "title": "Lease Until"
+        },
+        "max_lease_until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC ceiling enforced by managed policy.",
+          "title": "Max Lease Until"
+        },
+        "plan_id": {
+          "description": "Unique identifier for this delegation plan.",
+          "minLength": 1,
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "requires_approval": {
+          "default": true,
+          "description": "True when user confirmation is required before pushing the bundle.",
+          "title": "Requires Approval",
+          "type": "boolean"
+        },
+        "sites": {
+          "description": "Target sites evaluated for this delegation.",
+          "items": {
+            "$ref": "#/$defs/SiteTargetStatus"
+          },
+          "title": "Sites",
+          "type": "array"
+        },
+        "suggested_ask_mode": {
+          "default": "once_per_site",
+          "description": "Recommended prompt cadence offered in the approval dialog.",
+          "enum": [
+            "every_launch",
+            "once_per_site",
+            "never"
+          ],
+          "title": "Suggested Ask Mode",
+          "type": "string"
+        },
+        "until_recalled": {
+          "default": false,
+          "description": "True when the planned lease continues until explicitly recalled.",
+          "title": "Until Recalled",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "plan_id",
+        "sites",
+        "items"
+      ],
+      "title": "DelegationPlan",
+      "type": "object"
+    },
+    "DelegationProviderSummary": {
+      "additionalProperties": false,
+      "description": "Summary of one provider credential active under a site delegation.",
+      "properties": {
+        "account": {
+          "description": "Account identifier shared under this delegation.",
+          "minLength": 1,
+          "title": "Account",
+          "type": "string"
+        },
+        "credential_id": {
+          "description": "Vault credential entry identifier.",
+          "minLength": 1,
+          "title": "Credential Id",
+          "type": "string"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC expiration timestamp of the site copy.",
+          "title": "Expires At"
+        },
+        "minted_provider_ref": {
+          "default": "",
+          "description": "Provider-side token reference when minted on demand, empty for copied secrets.",
+          "title": "Minted Provider Ref",
+          "type": "string"
+        },
+        "probe": {
+          "default": "ok",
+          "description": "Latest observed probe status for this provider on the site.",
+          "enum": [
+            "ok",
+            "rejected",
+            "unreachable",
+            "skipped"
+          ],
+          "title": "Probe",
+          "type": "string"
+        },
+        "provider": {
+          "description": "Catalog provider identifier.",
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "provider_title": {
+          "description": "Human-readable provider name.",
+          "minLength": 1,
+          "title": "Provider Title",
+          "type": "string"
+        },
+        "upkeep": {
+          "$ref": "#/$defs/Upkeep",
+          "description": "How this delegated credential stays alive."
+        }
+      },
+      "required": [
+        "provider",
+        "provider_title",
+        "credential_id",
+        "account",
+        "upkeep"
+      ],
+      "title": "DelegationProviderSummary",
+      "type": "object"
     },
     "DeleteSurfacePayload": {
       "additionalProperties": false,
@@ -2118,6 +3237,185 @@
       "title": "EvidenceClass",
       "type": "string"
     },
+    "ExcludedProviderPlan": {
+      "additionalProperties": false,
+      "description": "One provider excluded from a planned site delegation, with plain-language reason.",
+      "properties": {
+        "provider": {
+          "description": "Catalog provider identifier.",
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "provider_title": {
+          "description": "Human-readable provider name.",
+          "minLength": 1,
+          "title": "Provider Title",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Plain-language explanation shown to the user.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "reason_code": {
+          "description": "Structured reason why this provider is excluded from the delegation.",
+          "enum": [
+            "claude_terms",
+            "host_cloud_signin",
+            "github_app_rotation",
+            "local_only",
+            "policy_disabled",
+            "user_disabled",
+            "custom",
+            "not_signed_in",
+            "site_unsupported",
+            "clio_missing",
+            "clio_outdated",
+            "policy_blocked"
+          ],
+          "title": "Reason Code",
+          "type": "string"
+        },
+        "swarm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CredentialSwarmInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional swarm state explaining the provider's sharing posture."
+        }
+      },
+      "required": [
+        "provider",
+        "provider_title",
+        "reason_code",
+        "reason"
+      ],
+      "title": "ExcludedProviderPlan",
+      "type": "object"
+    },
+    "ExternalOrigin": {
+      "additionalProperties": false,
+      "description": "Credential discovered from an external CLI or environment source.",
+      "properties": {
+        "kind": {
+          "const": "external",
+          "default": "external",
+          "description": "Origin kind for an external source.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "description": "Human-readable name of the external source (for example gh CLI or GH_TOKEN).",
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ExternalOrigin",
+      "type": "object"
+    },
+    "FailureHotspotRow": {
+      "additionalProperties": false,
+      "description": "Grouped operational failure signature and tail-latency outlier row.",
+      "properties": {
+        "affected_seats": {
+          "default": 0,
+          "description": "Distinct seats affected by this failure signature.",
+          "minimum": 0,
+          "title": "Affected Seats",
+          "type": "integer"
+        },
+        "capability_name": {
+          "default": "",
+          "description": "Optional capability identifier associated with the failure.",
+          "title": "Capability Name",
+          "type": "string"
+        },
+        "error_code": {
+          "description": "Typed operational error code (never a raw exception string).",
+          "minLength": 1,
+          "title": "Error Code",
+          "type": "string"
+        },
+        "first_seen_at": {
+          "default": "",
+          "description": "ISO-8601 UTC timestamp of the first occurrence in the window.",
+          "title": "First Seen At",
+          "type": "string"
+        },
+        "last_seen_at": {
+          "default": "",
+          "description": "ISO-8601 UTC timestamp of the latest occurrence in the window.",
+          "title": "Last Seen At",
+          "type": "string"
+        },
+        "latency_p99_ms": {
+          "default": 0.0,
+          "description": "99th-percentile duration in milliseconds for affected operations.",
+          "minimum": 0.0,
+          "title": "Latency P99 Ms",
+          "type": "number"
+        },
+        "model_id": {
+          "default": "",
+          "description": "Optional model identifier associated with the failure.",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "occurrences": {
+          "default": 0,
+          "description": "Total occurrences of this failure signature in the window.",
+          "minimum": 0,
+          "title": "Occurrences",
+          "type": "integer"
+        },
+        "operation_name": {
+          "default": "",
+          "description": "Operation or lifecycle event name where the failure occurred.",
+          "title": "Operation Name",
+          "type": "string"
+        },
+        "org_unit": {
+          "default": "",
+          "description": "Optional organizational unit or cohort label.",
+          "title": "Org Unit",
+          "type": "string"
+        },
+        "provider_id": {
+          "default": "",
+          "description": "Optional model provider identifier associated with the failure.",
+          "title": "Provider Id",
+          "type": "string"
+        },
+        "sample_session_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Local session ID for one-click jump in This CLIO scope; always null in Organization scope.",
+          "title": "Sample Session Id"
+        }
+      },
+      "required": [
+        "error_code"
+      ],
+      "title": "FailureHotspotRow",
+      "type": "object"
+    },
     "FlagTag": {
       "additionalProperties": false,
       "description": "A yes/no fact about how the model is offered (free of charge, a router).",
@@ -2141,6 +3439,168 @@
         "evidence"
       ],
       "title": "FlagTag",
+      "type": "object"
+    },
+    "FleetClientRow": {
+      "additionalProperties": false,
+      "description": "Per-seat fleet version, rollout ring, policy alignment, and host health row.",
+      "properties": {
+        "client_version": {
+          "description": "Reported CLIO client version string.",
+          "minLength": 1,
+          "title": "Client Version",
+          "type": "string"
+        },
+        "clio_core_posture": {
+          "default": "healthy",
+          "description": "Current embedded clio-core storage posture on the client.",
+          "enum": [
+            "healthy",
+            "degraded",
+            "error"
+          ],
+          "title": "Clio Core Posture",
+          "type": "string"
+        },
+        "host_arch": {
+          "default": "",
+          "description": "Client CPU architecture (for example x86_64 or arm64).",
+          "title": "Host Arch",
+          "type": "string"
+        },
+        "last_seen_at": {
+          "default": "",
+          "description": "ISO-8601 UTC timestamp when the Hub last received telemetry from this seat.",
+          "title": "Last Seen At",
+          "type": "string"
+        },
+        "org_unit": {
+          "default": "",
+          "description": "Optional organizational unit or cohort label.",
+          "title": "Org Unit",
+          "type": "string"
+        },
+        "os_type": {
+          "description": "Client operating system family.",
+          "enum": [
+            "windows",
+            "darwin",
+            "linux"
+          ],
+          "title": "Os Type",
+          "type": "string"
+        },
+        "policy_drift": {
+          "default": false,
+          "description": "True when the client's applied policy differs from the Hub target.",
+          "title": "Policy Drift",
+          "type": "boolean"
+        },
+        "policy_profile_id": {
+          "default": "",
+          "description": "Policy profile ID currently applied on the client.",
+          "title": "Policy Profile Id",
+          "type": "string"
+        },
+        "policy_version": {
+          "default": "",
+          "description": "Policy profile version currently applied on the client.",
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "provenance_queue_posture": {
+          "default": "healthy",
+          "description": "Current provenance dispatcher queue posture on the client.",
+          "enum": [
+            "healthy",
+            "degraded",
+            "error"
+          ],
+          "title": "Provenance Queue Posture",
+          "type": "string"
+        },
+        "rollout_ring": {
+          "default": "general",
+          "description": "Active gradual rollout ring for this seat.",
+          "enum": [
+            "canary",
+            "pilot",
+            "general"
+          ],
+          "title": "Rollout Ring",
+          "type": "string"
+        },
+        "sandbox_posture": {
+          "default": "healthy",
+          "description": "Current OS sandbox enforcement posture on the client.",
+          "enum": [
+            "healthy",
+            "degraded",
+            "error"
+          ],
+          "title": "Sandbox Posture",
+          "type": "string"
+        },
+        "seat_id": {
+          "description": "Seat identifier per identity_mode (daily HMAC, salted cohort HMAC, or OIDC sub); never a hostname or OS username.",
+          "minLength": 1,
+          "title": "Seat Id",
+          "type": "string"
+        },
+        "spool_queued_bytes": {
+          "default": 0,
+          "description": "Unsent OTLP spool bytes currently queued on the client.",
+          "minimum": 0,
+          "title": "Spool Queued Bytes",
+          "type": "integer"
+        },
+        "turns_in_window": {
+          "default": 0,
+          "description": "Turns reported by this seat in the active time window.",
+          "minimum": 0,
+          "title": "Turns In Window",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "seat_id",
+        "client_version",
+        "os_type"
+      ],
+      "title": "FleetClientRow",
+      "type": "object"
+    },
+    "FlowceptStoreSettings": {
+      "additionalProperties": false,
+      "description": "Privacy tier and write-ahead spool settings for the Flowcept execution provenance store.",
+      "properties": {
+        "privacy_tier": {
+          "default": "metadata",
+          "description": "Configured privacy tier for Flowcept execution provenance exports.",
+          "enum": [
+            "off",
+            "metadata",
+            "redacted",
+            "full"
+          ],
+          "title": "Privacy Tier",
+          "type": "string"
+        },
+        "settings_path": {
+          "default": "",
+          "description": "Path to Flowcept settings YAML; empty uses the default Flowcept config.",
+          "title": "Settings Path",
+          "type": "string"
+        },
+        "spool_max_mb": {
+          "default": 256,
+          "description": "Maximum size in MiB for the bounded non-queryable Flowcept write-ahead spool.",
+          "minimum": 1,
+          "title": "Spool Max Mb",
+          "type": "integer"
+        }
+      },
+      "title": "FlowceptStoreSettings",
       "type": "object"
     },
     "FunctionDefinition": {
@@ -3020,6 +4480,36 @@
       ],
       "title": "MessageBlock"
     },
+    "MintedOrigin": {
+      "additionalProperties": false,
+      "description": "Credential minted on demand from a parent credential for a site delegation.",
+      "properties": {
+        "kind": {
+          "const": "minted",
+          "default": "minted",
+          "description": "Origin kind for a minted child credential.",
+          "title": "Kind",
+          "type": "string"
+        },
+        "parent_id": {
+          "description": "Vault entry ID of the parent credential used to mint this secret.",
+          "minLength": 1,
+          "title": "Parent Id",
+          "type": "string"
+        },
+        "provider_ref": {
+          "default": "",
+          "description": "Provider-side identifier for the minted token, used to delete it on recall.",
+          "title": "Provider Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "parent_id"
+      ],
+      "title": "MintedOrigin",
+      "type": "object"
+    },
     "ModalityTag": {
       "additionalProperties": false,
       "description": "A modality the model reads or produces.",
@@ -3238,6 +4728,46 @@
       "title": "ModelFacts",
       "type": "object"
     },
+    "ModelGovernancePolicy": {
+      "additionalProperties": false,
+      "description": "Approved model provider and per-classification model rules.",
+      "properties": {
+        "allowed_providers": {
+          "description": "Explicit list of approved CLIO model provider IDs; required at compile time when require_approved_providers is true.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Providers",
+          "type": "array"
+        },
+        "by_classification": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": "Optional per-data-classification subset of approved model provider IDs.",
+          "propertyNames": {
+            "enum": [
+              "public",
+              "restricted_research",
+              "confidential"
+            ]
+          },
+          "title": "By Classification",
+          "type": "object"
+        },
+        "require_approved_providers": {
+          "default": false,
+          "description": "When true, only institution-vetted model providers in allowed_providers may be used.",
+          "title": "Require Approved Providers",
+          "type": "boolean"
+        }
+      },
+      "title": "ModelGovernancePolicy",
+      "type": "object"
+    },
     "ModelTypeTag": {
       "additionalProperties": false,
       "description": "What kind of model it is.",
@@ -3278,6 +4808,149 @@
         "evidence"
       ],
       "title": "ModelTypeTag",
+      "type": "object"
+    },
+    "ModelUsageRow": {
+      "additionalProperties": false,
+      "description": "Per-provider, per-model, and optional per-cohort token, spend, and latency row.",
+      "properties": {
+        "cache_creation_tokens": {
+          "default": 0,
+          "description": "Total prompt-cache creation tokens for this row.",
+          "minimum": 0,
+          "title": "Cache Creation Tokens",
+          "type": "integer"
+        },
+        "cache_hit_ratio": {
+          "default": 0.0,
+          "description": "Prompt-cache hit ratio (0.0 to 1.0).",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Cache Hit Ratio",
+          "type": "number"
+        },
+        "cache_read_tokens": {
+          "default": 0,
+          "description": "Total prompt-cache read tokens for this row.",
+          "minimum": 0,
+          "title": "Cache Read Tokens",
+          "type": "integer"
+        },
+        "error_count": {
+          "default": 0,
+          "description": "Number of failed model chat requests.",
+          "minimum": 0,
+          "title": "Error Count",
+          "type": "integer"
+        },
+        "estimated_cost_usd": {
+          "default": 0.0,
+          "description": "Estimated USD spend for this provider/model/cohort.",
+          "minimum": 0.0,
+          "title": "Estimated Cost Usd",
+          "type": "number"
+        },
+        "input_tokens": {
+          "default": 0,
+          "description": "Total non-cached input tokens for this row.",
+          "minimum": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "latency_p50_ms": {
+          "default": 0.0,
+          "description": "Median request latency in milliseconds.",
+          "minimum": 0.0,
+          "title": "Latency P50 Ms",
+          "type": "number"
+        },
+        "latency_p95_ms": {
+          "default": 0.0,
+          "description": "95th-percentile request latency in milliseconds.",
+          "minimum": 0.0,
+          "title": "Latency P95 Ms",
+          "type": "number"
+        },
+        "model_id": {
+          "description": "Allow-listed model identifier.",
+          "minLength": 1,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "org_unit": {
+          "default": "",
+          "description": "Optional organizational unit or cohort label.",
+          "title": "Org Unit",
+          "type": "string"
+        },
+        "output_tokens": {
+          "default": 0,
+          "description": "Total output tokens for this row.",
+          "minimum": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "provider_id": {
+          "description": "Allow-listed model provider identifier.",
+          "minLength": 1,
+          "title": "Provider Id",
+          "type": "string"
+        },
+        "reasoning_tokens": {
+          "default": 0,
+          "description": "Total reasoning tokens for this row.",
+          "minimum": 0,
+          "title": "Reasoning Tokens",
+          "type": "integer"
+        },
+        "request_count": {
+          "default": 0,
+          "description": "Number of model chat requests.",
+          "minimum": 0,
+          "title": "Request Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "provider_id",
+        "model_id"
+      ],
+      "title": "ModelUsageRow",
+      "type": "object"
+    },
+    "NativeStoreSettings": {
+      "additionalProperties": false,
+      "description": "Rotation and retention limits for the local native execution provenance store.",
+      "properties": {
+        "max_segment_mb": {
+          "default": 50,
+          "description": "Rotate the active trace file into a compressed segment at this size in MiB.",
+          "minimum": 1,
+          "title": "Max Segment Mb",
+          "type": "integer"
+        },
+        "max_total_mb": {
+          "default": 1024,
+          "description": "Maximum total size in MiB retained across rotated trace segments.",
+          "minimum": 1,
+          "title": "Max Total Mb",
+          "type": "integer"
+        },
+        "path": {
+          "default": "",
+          "description": "Directory for native semantic trace files; empty uses the default state traces folder.",
+          "title": "Path",
+          "type": "string"
+        },
+        "retention_days": {
+          "default": 30,
+          "description": "Maximum age in days before rotated trace segments are pruned.",
+          "minimum": 1,
+          "title": "Retention Days",
+          "type": "integer"
+        }
+      },
+      "title": "NativeStoreSettings",
       "type": "object"
     },
     "NoticeMessageBlock": {
@@ -3544,6 +5217,54 @@
       "title": "ParametersValue",
       "type": "object"
     },
+    "PendingDelegationPrompt": {
+      "additionalProperties": false,
+      "description": "Pending user approval prompt requesting confirmation for a DelegationPlan.",
+      "properties": {
+        "created_at": {
+          "description": "ISO-8601 UTC timestamp when the approval prompt was created.",
+          "minLength": 1,
+          "title": "Created At",
+          "type": "string"
+        },
+        "plan": {
+          "$ref": "#/$defs/DelegationPlan",
+          "description": "Delegation plan awaiting user approval."
+        },
+        "request_id": {
+          "description": "Unique prompt request identifier used to approve or decline.",
+          "minLength": 1,
+          "title": "Request Id",
+          "type": "string"
+        },
+        "run_label": {
+          "default": "",
+          "description": "Optional human-readable label for the swarm or remote run requesting access.",
+          "title": "Run Label",
+          "type": "string"
+        },
+        "session_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional session identifier that triggered this delegation prompt.",
+          "title": "Session Id"
+        }
+      },
+      "required": [
+        "request_id",
+        "created_at",
+        "plan"
+      ],
+      "title": "PendingDelegationPrompt",
+      "type": "object"
+    },
     "PlanMessageBlock": {
       "additionalProperties": false,
       "description": "Plan content emitted in causal order.",
@@ -3629,6 +5350,171 @@
         "title"
       ],
       "title": "PlanMessageBlock",
+      "type": "object"
+    },
+    "PolicyEnvelope": {
+      "additionalProperties": false,
+      "description": "Verified policy envelope normalized from OS MDM, system file, Hub enrollment, or export.",
+      "properties": {
+        "defaults": {
+          "additionalProperties": true,
+          "description": "Compiled dot-path config keys set as org-recommended defaults.",
+          "title": "Defaults",
+          "type": "object"
+        },
+        "enrollment_url": {
+          "default": "",
+          "description": "Optional Hub enrollment URL from which policy updates are polled.",
+          "title": "Enrollment Url",
+          "type": "string"
+        },
+        "issued_at": {
+          "default": "",
+          "description": "ISO-8601 UTC timestamp when this policy envelope was compiled or issued.",
+          "title": "Issued At",
+          "type": "string"
+        },
+        "lock_reasons": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Optional per-key human-readable reasons shown when a setting is locked.",
+          "title": "Lock Reasons",
+          "type": "object"
+        },
+        "locked": {
+          "additionalProperties": true,
+          "description": "Compiled dot-path config keys unconditionally locked by this policy.",
+          "title": "Locked",
+          "type": "object"
+        },
+        "profile": {
+          "$ref": "#/$defs/PolicyProfile",
+          "description": "Declarative organizational policy profile."
+        },
+        "schema_id": {
+          "const": "clio.policy_profile.v1",
+          "default": "clio.policy_profile.v1",
+          "description": "Canonical schema identifier for the wrapped policy envelope.",
+          "title": "Schema Id",
+          "type": "string"
+        },
+        "sha256": {
+          "default": "",
+          "description": "SHA-256 hex digest of the canonical policy payload for integrity checks.",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "signature": {
+          "default": "",
+          "description": "Optional Ed25519 signature over the canonical policy payload.",
+          "title": "Signature",
+          "type": "string"
+        },
+        "source": {
+          "default": "system_file",
+          "description": "Delivery path that supplied this policy envelope.",
+          "enum": [
+            "os_mdm",
+            "system_file",
+            "hub_enrollment",
+            "bundle"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "profile"
+      ],
+      "title": "PolicyEnvelope",
+      "type": "object"
+    },
+    "PolicyProfile": {
+      "additionalProperties": false,
+      "description": "Declarative organizational policy profile (clio.policy_profile.v1).",
+      "properties": {
+        "academic": {
+          "$ref": "#/$defs/AcademicDisclosurePolicy"
+        },
+        "contact_email": {
+          "default": "",
+          "description": "Institutional support or security contact displayed on locked settings.",
+          "title": "Contact Email",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "description": "Plain-language summary of what this policy governs.",
+          "title": "Description",
+          "type": "string"
+        },
+        "models": {
+          "$ref": "#/$defs/ModelGovernancePolicy",
+          "description": "Approved model provider and data-classification rules."
+        },
+        "name": {
+          "description": "Human-readable policy profile name.",
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "organization": {
+          "default": "",
+          "description": "Owning organization or institution name.",
+          "title": "Organization",
+          "type": "string"
+        },
+        "profile_id": {
+          "description": "Stable profile identifier (for example org-policy).",
+          "minLength": 1,
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/ProvenancePolicy"
+        },
+        "reason": {
+          "default": "",
+          "description": "Human-readable reason shown in the UI when a setting is locked by this policy.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "rollout": {
+          "$ref": "#/$defs/RolloutPolicy",
+          "description": "Gradual rollout ring configuration."
+        },
+        "schema_id": {
+          "const": "clio.policy_profile.v1",
+          "default": "clio.policy_profile.v1",
+          "description": "Canonical schema identifier for CLIO policy profiles.",
+          "title": "Schema Id",
+          "type": "string"
+        },
+        "security": {
+          "$ref": "#/$defs/SecurityGovernancePolicy",
+          "description": "OS sandbox and hook enforcement rules."
+        },
+        "telemetry": {
+          "$ref": "#/$defs/TelemetryPolicy",
+          "description": "Plane B operational and capability telemetry policy."
+        },
+        "version": {
+          "description": "Policy profile revision string.",
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "workspace": {
+          "$ref": "#/$defs/WorkspaceGovernancePolicy"
+        }
+      },
+      "required": [
+        "profile_id",
+        "name",
+        "version"
+      ],
+      "title": "PolicyProfile",
       "type": "object"
     },
     "Price": {
@@ -3850,6 +5736,22 @@
       "title": "ProvEdge",
       "type": "object"
     },
+    "ProvenancePolicy": {
+      "additionalProperties": false,
+      "description": "Plane A scientific and execution provenance policy.",
+      "properties": {
+        "agentic": {
+          "$ref": "#/$defs/AgenticProvenancePolicy",
+          "description": "Exclusive execution provenance store policy."
+        },
+        "artifacts": {
+          "$ref": "#/$defs/ArtifactProvenancePolicy",
+          "description": "Exclusive artifact custody and lineage provider policy."
+        }
+      },
+      "title": "ProvenancePolicy",
+      "type": "object"
+    },
     "ReasoningMessageBlock": {
       "additionalProperties": false,
       "description": "Provider reasoning or semantic next-thought narration.",
@@ -4011,6 +5913,118 @@
         "text"
       ],
       "title": "ReasoningMessageBlock",
+      "type": "object"
+    },
+    "RecallResult": {
+      "additionalProperties": false,
+      "description": "Truthful outcome of taking back (recalling) a site delegation.",
+      "properties": {
+        "copied_still_valid": {
+          "description": "Provider IDs whose copied credentials could not be revoked remotely and may remain valid until rotated or expired.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Copied Still Valid",
+          "type": "array"
+        },
+        "delegation_id": {
+          "description": "Identifier of the delegation being recalled.",
+          "minLength": 1,
+          "title": "Delegation Id",
+          "type": "string"
+        },
+        "detail": {
+          "default": "",
+          "description": "Optional plain-language summary of partial or offline recall outcomes.",
+          "title": "Detail",
+          "type": "string"
+        },
+        "entries_released": {
+          "default": 0,
+          "description": "Number of credential entries deleted or released on the site vault.",
+          "minimum": 0,
+          "title": "Entries Released",
+          "type": "integer"
+        },
+        "manage_urls": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Provider ID to account management URL for manual token rotation.",
+          "title": "Manage Urls",
+          "type": "object"
+        },
+        "minted_deleted": {
+          "description": "Provider IDs whose minted child tokens were deleted upstream.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Minted Deleted",
+          "type": "array"
+        },
+        "sessions_revoked": {
+          "description": "Provider IDs whose upstream sessions were revoked.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Sessions Revoked",
+          "type": "array"
+        },
+        "site_id": {
+          "description": "Identifier of the target site.",
+          "minLength": 1,
+          "title": "Site Id",
+          "type": "string"
+        },
+        "site_reached": {
+          "description": "True when the site vault was reached and instructed to drop the lease.",
+          "title": "Site Reached",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "delegation_id",
+        "site_id",
+        "site_reached"
+      ],
+      "title": "RecallResult",
+      "type": "object"
+    },
+    "ReceiveReport": {
+      "additionalProperties": false,
+      "description": "Summary returned by a site vault after applying a received bundle.",
+      "properties": {
+        "delegation_id": {
+          "description": "Delegation identifier from the received bundle.",
+          "minLength": 1,
+          "title": "Delegation Id",
+          "type": "string"
+        },
+        "entries": {
+          "description": "Per-entry storage and probe outcomes.",
+          "items": {
+            "$ref": "#/$defs/DelegationEntryReport"
+          },
+          "title": "Entries",
+          "type": "array"
+        },
+        "site_vault": {
+          "$ref": "#/$defs/VaultIdentity",
+          "description": "Identity of the site vault that received the bundle."
+        },
+        "swept_count": {
+          "default": 0,
+          "description": "Number of expired lease entries swept during receive.",
+          "minimum": 0,
+          "title": "Swept Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "delegation_id",
+        "site_vault"
+      ],
+      "title": "ReceiveReport",
       "type": "object"
     },
     "RecentFact": {
@@ -4292,6 +6306,66 @@
       "title": "ResourceOwner",
       "type": "object"
     },
+    "RevocationOutcome": {
+      "additionalProperties": false,
+      "description": "Result of a sign-out attempt covering upstream revocation and local purge.",
+      "properties": {
+        "detail": {
+          "default": "",
+          "description": "Optional non-secret diagnostic note explaining a partial or offline outcome.",
+          "title": "Detail",
+          "type": "string"
+        },
+        "local_purged": {
+          "default": true,
+          "description": "True once local secret chunks, metadata, and materialized grant files are removed.",
+          "title": "Local Purged",
+          "type": "boolean"
+        },
+        "manage_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional provider account URL where the user can revoke a public-client grant manually.",
+          "title": "Manage Url"
+        },
+        "provider": {
+          "description": "Provider identifier that was signed out (for example github, globus, ndp).",
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "status": {
+          "description": "Upstream revocation outcome: revoked, local_purged_public_client, or network_failed_local_purged.",
+          "enum": [
+            "revoked",
+            "local_purged_public_client",
+            "network_failed_local_purged"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "tokens_revoked": {
+          "default": 0,
+          "description": "Count of upstream tokens revoked (including Globus child collection tokens).",
+          "minimum": 0,
+          "title": "Tokens Revoked",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "provider",
+        "status"
+      ],
+      "title": "RevocationOutcome",
+      "type": "object"
+    },
     "RoleTag": {
       "additionalProperties": false,
       "description": "Whether the model holds a conversation (general) or does one task (surrogate).",
@@ -4319,6 +6393,61 @@
         "evidence"
       ],
       "title": "RoleTag",
+      "type": "object"
+    },
+    "RolloutPolicy": {
+      "additionalProperties": false,
+      "description": "Gradual rollout ring configuration for institutional deployments.",
+      "properties": {
+        "canary_percent": {
+          "default": 5,
+          "description": "Deterministic percentage of seats assigned to the canary ring.",
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Canary Percent",
+          "type": "integer"
+        },
+        "cohort_overrides": {
+          "additionalProperties": {
+            "enum": [
+              "canary",
+              "pilot",
+              "general"
+            ],
+            "type": "string"
+          },
+          "description": "Explicit cohort-to-ring assignments overriding hash bucketing.",
+          "title": "Cohort Overrides",
+          "type": "object"
+        },
+        "pilot_percent": {
+          "default": 25,
+          "description": "Deterministic percentage of seats assigned to the pilot ring.",
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Pilot Percent",
+          "type": "integer"
+        },
+        "ring_required": {
+          "anyOf": [
+            {
+              "enum": [
+                "canary",
+                "pilot",
+                "general"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional rollout ring required for seats enrolled under this profile.",
+          "title": "Ring Required"
+        }
+      },
+      "title": "RolloutPolicy",
       "type": "object"
     },
     "RoutingMessageBlock": {
@@ -4406,6 +6535,288 @@
         "label"
       ],
       "title": "RoutingMessageBlock",
+      "type": "object"
+    },
+    "SecretStoragePolicy": {
+      "additionalProperties": false,
+      "description": "Managed policy constraints governing how CLIO stores user secrets.",
+      "properties": {
+        "allow_env_credential_seeding": {
+          "default": true,
+          "description": "When true, credentials may be seeded from environment variables (for example GH_TOKEN in isolated test homes).",
+          "title": "Allow Env Credential Seeding",
+          "type": "boolean"
+        },
+        "allow_remote_grant_forwarding": {
+          "default": true,
+          "description": "When true, credentials may be shared with remote sites via the token vault. When false, giving a site access fails closed.",
+          "title": "Allow Remote Grant Forwarding",
+          "type": "boolean"
+        },
+        "forbid_plaintext_file_fallback": {
+          "default": false,
+          "description": "When true, unencrypted owner-only file fallback is forbidden (compiles to at least encrypted_or_os).",
+          "title": "Forbid Plaintext File Fallback",
+          "type": "boolean"
+        },
+        "max_remote_grant_ttl_s": {
+          "anyOf": [
+            {
+              "minimum": 60,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional hard ceiling in seconds on the longest lease when giving a site access (None leaves lease duration governed by provider and user choices).",
+          "title": "Max Remote Grant Ttl S"
+        },
+        "mode": {
+          "default": "os_preferred",
+          "description": "Allowed secret storage mode: os_preferred (OS store with headless file fallback), encrypted_or_os (OS store or passphrase-encrypted vault only), or os_required (verified OS store required; fails closed otherwise).",
+          "enum": [
+            "os_preferred",
+            "encrypted_or_os",
+            "os_required"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "require_revoke_on_signout": {
+          "default": true,
+          "description": "When true, sign-out attempts upstream token revocation before purging local state.",
+          "title": "Require Revoke On Signout",
+          "type": "boolean"
+        }
+      },
+      "title": "SecretStoragePolicy",
+      "type": "object"
+    },
+    "SecretStorePosture": {
+      "additionalProperties": false,
+      "description": "Current runtime posture of the host secret store.",
+      "properties": {
+        "active_backend": {
+          "description": "Active secret storage backend, or policy_blocked when fail-closed.",
+          "enum": [
+            "os_keyring",
+            "encrypted_file",
+            "owner_file",
+            "memory",
+            "environment",
+            "external_cli",
+            "policy_blocked"
+          ],
+          "title": "Active Backend",
+          "type": "string"
+        },
+        "home_scope": {
+          "default": "default",
+          "description": "Deterministic CLIO home isolation scope (default or home-<12hex>).",
+          "minLength": 1,
+          "title": "Home Scope",
+          "type": "string"
+        },
+        "host_reason": {
+          "default": "",
+          "description": "Structured or plain-language reason explaining fallback or policy block on this host.",
+          "title": "Host Reason",
+          "type": "string"
+        },
+        "locked": {
+          "default": false,
+          "description": "True when an encrypted file vault is locked and requires passphrase unlock.",
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "policy_locked": {
+          "default": false,
+          "description": "True when the secret storage policy is locked by a managed policy.",
+          "title": "Policy Locked",
+          "type": "boolean"
+        },
+        "policy_mode": {
+          "default": "os_preferred",
+          "description": "Effective secret storage policy mode governing this host.",
+          "enum": [
+            "os_preferred",
+            "encrypted_or_os",
+            "os_required"
+          ],
+          "title": "Policy Mode",
+          "type": "string"
+        },
+        "store_label": {
+          "description": "Human-readable label for the active store (for example Windows Credential Manager or Owner-Only File).",
+          "minLength": 1,
+          "title": "Store Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "active_backend",
+        "store_label"
+      ],
+      "title": "SecretStorePosture",
+      "type": "object"
+    },
+    "SecurityGovernancePolicy": {
+      "additionalProperties": false,
+      "description": "OS sandbox, hook, and secret-storage enforcement rules.",
+      "properties": {
+        "hooks_managed_only": {
+          "default": false,
+          "description": "When true, only admin-managed hooks may run.",
+          "title": "Hooks Managed Only",
+          "type": "boolean"
+        },
+        "sandbox_required": {
+          "default": false,
+          "description": "When true, OS sandbox enforcement cannot be disabled by users or workspaces.",
+          "title": "Sandbox Required",
+          "type": "boolean"
+        },
+        "secret_storage": {
+          "$ref": "#/$defs/SecretStoragePolicy",
+          "description": "Managed constraints on how CLIO stores and revokes user credentials."
+        }
+      },
+      "title": "SecurityGovernancePolicy",
+      "type": "object"
+    },
+    "SignOutResult": {
+      "additionalProperties": false,
+      "description": "Outcome of signing out a provider credential across home and delegated sites.",
+      "properties": {
+        "credential_id": {
+          "description": "Vault credential entry identifier that was signed out.",
+          "minLength": 1,
+          "title": "Credential Id",
+          "type": "string"
+        },
+        "pending_recall_sites": {
+          "description": "Site IDs that could not be reached and remain queued for recall.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Pending Recall Sites",
+          "type": "array"
+        },
+        "provider": {
+          "description": "Catalog provider identifier.",
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "recalled_sites": {
+          "description": "Site IDs reached and cleaned up during sign-out.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Recalled Sites",
+          "type": "array"
+        },
+        "revocation": {
+          "$ref": "#/$defs/RevocationOutcome",
+          "description": "Upstream revocation and local purge outcome for this provider."
+        }
+      },
+      "required": [
+        "credential_id",
+        "provider",
+        "revocation"
+      ],
+      "title": "SignOutResult",
+      "type": "object"
+    },
+    "SignedInOrigin": {
+      "additionalProperties": false,
+      "description": "Credential created by signing in directly on this machine.",
+      "properties": {
+        "kind": {
+          "const": "signed_in",
+          "default": "signed_in",
+          "description": "Origin kind for a local sign-in.",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "title": "SignedInOrigin",
+      "type": "object"
+    },
+    "SiteTargetStatus": {
+      "additionalProperties": false,
+      "description": "Readiness and vault capability status for one target site in a delegation plan.",
+      "properties": {
+        "problem": {
+          "default": "",
+          "description": "Optional plain-language explanation of the site problem.",
+          "title": "Problem",
+          "type": "string"
+        },
+        "problem_code": {
+          "anyOf": [
+            {
+              "enum": [
+                "site_unsupported",
+                "clio_missing",
+                "clio_outdated",
+                "policy_blocked",
+                "unreachable",
+                "needs_sign_in"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional structured problem code when supported is False or action is needed.",
+          "title": "Problem Code"
+        },
+        "site_id": {
+          "description": "Stable target site identifier.",
+          "minLength": 1,
+          "title": "Site Id",
+          "type": "string"
+        },
+        "site_label": {
+          "description": "Human-readable target site name.",
+          "minLength": 1,
+          "title": "Site Label",
+          "type": "string"
+        },
+        "store_kind": {
+          "default": "owner_file",
+          "description": "Vault storage backend used on the target site.",
+          "enum": [
+            "owner_file",
+            "os_keyring"
+          ],
+          "title": "Store Kind",
+          "type": "string"
+        },
+        "supported": {
+          "default": true,
+          "description": "True when this target site can receive a token-vault bundle.",
+          "title": "Supported",
+          "type": "boolean"
+        },
+        "vault_dir": {
+          "default": "",
+          "description": "Non-secret vault directory path on the target site when known.",
+          "title": "Vault Dir",
+          "type": "string"
+        }
+      },
+      "required": [
+        "site_id",
+        "site_label"
+      ],
+      "title": "SiteTargetStatus",
       "type": "object"
     },
     "SourceCapabilities": {
@@ -4803,6 +7214,538 @@
       "title": "TaskTag",
       "type": "object"
     },
+    "TelemetryPolicy": {
+      "additionalProperties": false,
+      "description": "Plane B operational and capability telemetry policy (top-level telemetry.*).\n\nContent (prompts, results, paths, arguments, files) can never enter telemetry:\n``max_tier`` is restricted by schema construction to ``off`` or ``metadata``.",
+      "properties": {
+        "allow_external_collectors": {
+          "default": false,
+          "description": "Whether telemetry may be sent outside the institution-configured collector endpoint.",
+          "title": "Allow External Collectors",
+          "type": "boolean"
+        },
+        "collector_url": {
+          "default": "",
+          "description": "Institution-owned OTLP/HTTP collector base URL.",
+          "title": "Collector Url",
+          "type": "string"
+        },
+        "domain_metrics": {
+          "default": true,
+          "description": "Whether to emit domain capability telemetry (tools, viewers, skills, compute adapters).",
+          "title": "Domain Metrics",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": false,
+          "description": "Whether network OTLP telemetry export is enabled; public default is false.",
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "identity_mode": {
+          "default": "anonymous",
+          "description": "How seat identity is represented in continuous telemetry.",
+          "enum": [
+            "anonymous",
+            "pseudonymous_cohort",
+            "attributed"
+          ],
+          "title": "Identity Mode",
+          "type": "string"
+        },
+        "max_tier": {
+          "default": "metadata",
+          "description": "Hard privacy ceiling for operational telemetry; content is never allowed.",
+          "enum": [
+            "off",
+            "metadata"
+          ],
+          "title": "Max Tier",
+          "type": "string"
+        },
+        "org_unit": {
+          "default": "",
+          "description": "Optional organizational unit or pilot cohort label attached to telemetry.",
+          "title": "Org Unit",
+          "type": "string"
+        },
+        "product_metrics": {
+          "default": true,
+          "description": "Whether to emit product telemetry (cost, tokens, latency, reliability, host health).",
+          "title": "Product Metrics",
+          "type": "boolean"
+        },
+        "signals": {
+          "description": "OTLP signal types to export; sites running Flowcept may omit traces to avoid duplicate step spans.",
+          "items": {
+            "enum": [
+              "metrics",
+              "traces",
+              "logs"
+            ],
+            "type": "string"
+          },
+          "title": "Signals",
+          "type": "array"
+        },
+        "spool": {
+          "$ref": "#/$defs/TelemetrySpoolPolicy",
+          "description": "Bounded local write-ahead disk spool limits for OTLP batches."
+        }
+      },
+      "title": "TelemetryPolicy",
+      "type": "object"
+    },
+    "TelemetrySpoolPolicy": {
+      "additionalProperties": false,
+      "description": "Bounded local write-ahead disk spool limits for unsent OTLP batches.",
+      "properties": {
+        "max_age_days": {
+          "default": 7,
+          "description": "Maximum age in days for unsent OTLP batches in the local spool.",
+          "minimum": 1,
+          "title": "Max Age Days",
+          "type": "integer"
+        },
+        "max_mb": {
+          "default": 128,
+          "description": "Maximum local disk space in MiB for unsent OTLP batches.",
+          "minimum": 1,
+          "title": "Max Mb",
+          "type": "integer"
+        }
+      },
+      "title": "TelemetrySpoolPolicy",
+      "type": "object"
+    },
+    "TelemetryStorageStatus": {
+      "additionalProperties": false,
+      "description": "Local provenance store rotation, Flowcept WAL spool, and OTLP spool status.",
+      "properties": {
+        "agentic_store": {
+          "default": "native",
+          "description": "Active exclusive execution provenance store.",
+          "enum": [
+            "native",
+            "flowcept"
+          ],
+          "title": "Agentic Store",
+          "type": "string"
+        },
+        "artifacts_provider": {
+          "default": "native",
+          "description": "Active exclusive artifact lineage provider.",
+          "enum": [
+            "native",
+            "cmf"
+          ],
+          "title": "Artifacts Provider",
+          "type": "string"
+        },
+        "flowcept_confirmation_status": {
+          "default": "disabled",
+          "description": "Storage confirmation state for Flowcept database read-back.",
+          "enum": [
+            "confirmed",
+            "pending",
+            "flowcept_confirmation_unavailable",
+            "disabled"
+          ],
+          "title": "Flowcept Confirmation Status",
+          "type": "string"
+        },
+        "flowcept_spool_bytes": {
+          "default": 0,
+          "description": "Bytes queued in the non-queryable Flowcept write-ahead spool.",
+          "minimum": 0,
+          "title": "Flowcept Spool Bytes",
+          "type": "integer"
+        },
+        "flowcept_spool_max_mb": {
+          "default": 256,
+          "description": "Configured Flowcept write-ahead spool cap in MiB.",
+          "minimum": 1,
+          "title": "Flowcept Spool Max Mb",
+          "type": "integer"
+        },
+        "flowcept_spool_segments": {
+          "default": 0,
+          "description": "Number of pending Flowcept write-ahead spool segment files.",
+          "minimum": 0,
+          "title": "Flowcept Spool Segments",
+          "type": "integer"
+        },
+        "free_disk_mb": {
+          "default": 0,
+          "description": "Observed free disk space in MiB on the state filesystem.",
+          "minimum": 0,
+          "title": "Free Disk Mb",
+          "type": "integer"
+        },
+        "native_active_bytes": {
+          "default": 0,
+          "description": "Bytes currently occupied by active native .semantic.jsonl files.",
+          "minimum": 0,
+          "title": "Native Active Bytes",
+          "type": "integer"
+        },
+        "native_max_total_mb": {
+          "default": 1024,
+          "description": "Configured native trace retention cap in MiB.",
+          "minimum": 1,
+          "title": "Native Max Total Mb",
+          "type": "integer"
+        },
+        "native_retention_days": {
+          "default": 30,
+          "description": "Configured native trace retention window in days.",
+          "minimum": 1,
+          "title": "Native Retention Days",
+          "type": "integer"
+        },
+        "native_rotated_bytes": {
+          "default": 0,
+          "description": "Bytes currently occupied by compressed .semantic.jsonl.zst segments.",
+          "minimum": 0,
+          "title": "Native Rotated Bytes",
+          "type": "integer"
+        },
+        "native_rotated_segments": {
+          "default": 0,
+          "description": "Number of rotated compressed native trace segments on disk.",
+          "minimum": 0,
+          "title": "Native Rotated Segments",
+          "type": "integer"
+        },
+        "otel_enabled": {
+          "default": false,
+          "description": "Whether remote OTLP telemetry export is currently enabled.",
+          "title": "Otel Enabled",
+          "type": "boolean"
+        },
+        "otel_spool_failed_batches": {
+          "default": 0,
+          "description": "Count of OTLP spool batches currently awaiting retry after failure.",
+          "minimum": 0,
+          "title": "Otel Spool Failed Batches",
+          "type": "integer"
+        },
+        "otel_spool_max_age_days": {
+          "default": 7,
+          "description": "Configured OTLP local spool maximum age in days.",
+          "minimum": 1,
+          "title": "Otel Spool Max Age Days",
+          "type": "integer"
+        },
+        "otel_spool_max_mb": {
+          "default": 128,
+          "description": "Configured OTLP local spool cap in MiB.",
+          "minimum": 1,
+          "title": "Otel Spool Max Mb",
+          "type": "integer"
+        },
+        "otel_spool_queued_bytes": {
+          "default": 0,
+          "description": "Bytes of unsent OTLP batches queued on local disk.",
+          "minimum": 0,
+          "title": "Otel Spool Queued Bytes",
+          "type": "integer"
+        }
+      },
+      "title": "TelemetryStorageStatus",
+      "type": "object"
+    },
+    "TelemetrySummary": {
+      "additionalProperties": false,
+      "description": "Headline operational KPI rollup shared by This CLIO and Organization scopes.",
+      "properties": {
+        "active_seats": {
+          "default": 0,
+          "description": "Distinct active seat identifiers in the window.",
+          "minimum": 0,
+          "title": "Active Seats",
+          "type": "integer"
+        },
+        "active_sessions": {
+          "default": 0,
+          "description": "Distinct sessions observed in the window.",
+          "minimum": 0,
+          "title": "Active Sessions",
+          "type": "integer"
+        },
+        "cache_creation_tokens": {
+          "default": 0,
+          "description": "Total prompt-cache write tokens.",
+          "minimum": 0,
+          "title": "Cache Creation Tokens",
+          "type": "integer"
+        },
+        "cache_hit_ratio": {
+          "default": 0.0,
+          "description": "Prompt-cache read tokens divided by total prompt input tokens.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Cache Hit Ratio",
+          "type": "number"
+        },
+        "cache_read_tokens": {
+          "default": 0,
+          "description": "Total prompt-cache read tokens.",
+          "minimum": 0,
+          "title": "Cache Read Tokens",
+          "type": "integer"
+        },
+        "cancelled_turns": {
+          "default": 0,
+          "description": "Turns cancelled before completion.",
+          "minimum": 0,
+          "title": "Cancelled Turns",
+          "type": "integer"
+        },
+        "degraded_hosts": {
+          "default": 0,
+          "description": "Count of hosts currently reporting a degraded or error posture.",
+          "minimum": 0,
+          "title": "Degraded Hosts",
+          "type": "integer"
+        },
+        "estimated_cost_usd": {
+          "default": 0.0,
+          "description": "Estimated total USD spend across model calls in the window.",
+          "minimum": 0.0,
+          "title": "Estimated Cost Usd",
+          "type": "number"
+        },
+        "failed_turns": {
+          "default": 0,
+          "description": "Turns that ended in an error state.",
+          "minimum": 0,
+          "title": "Failed Turns",
+          "type": "integer"
+        },
+        "host_posture": {
+          "default": "healthy",
+          "description": "Worst observed runtime health posture across hosts in scope.",
+          "enum": [
+            "healthy",
+            "degraded",
+            "error"
+          ],
+          "title": "Host Posture",
+          "type": "string"
+        },
+        "input_tokens": {
+          "default": 0,
+          "description": "Total non-cached prompt input tokens.",
+          "minimum": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "llm_latency_p50_ms": {
+          "default": 0.0,
+          "description": "Median model chat request duration in milliseconds.",
+          "minimum": 0.0,
+          "title": "Llm Latency P50 Ms",
+          "type": "number"
+        },
+        "llm_latency_p95_ms": {
+          "default": 0.0,
+          "description": "95th-percentile model chat request duration in milliseconds.",
+          "minimum": 0.0,
+          "title": "Llm Latency P95 Ms",
+          "type": "number"
+        },
+        "output_tokens": {
+          "default": 0,
+          "description": "Total generated output tokens.",
+          "minimum": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "reasoning_tokens": {
+          "default": 0,
+          "description": "Total model reasoning tokens.",
+          "minimum": 0,
+          "title": "Reasoning Tokens",
+          "type": "integer"
+        },
+        "scope": {
+          "description": "Rollup scope: local (This CLIO) or organization (Hub aggregator).",
+          "enum": [
+            "local",
+            "organization"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "success_rate": {
+          "default": 1.0,
+          "description": "Share of turns completing successfully (0.0 to 1.0).",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Success Rate",
+          "type": "number"
+        },
+        "successful_turns": {
+          "default": 0,
+          "description": "Turns that completed without error or cancellation.",
+          "minimum": 0,
+          "title": "Successful Turns",
+          "type": "integer"
+        },
+        "total_tokens": {
+          "default": 0,
+          "description": "Total tokens across input, output, cache, and reasoning categories.",
+          "minimum": 0,
+          "title": "Total Tokens",
+          "type": "integer"
+        },
+        "total_turns": {
+          "default": 0,
+          "description": "Total agent turns observed in the window.",
+          "minimum": 0,
+          "title": "Total Turns",
+          "type": "integer"
+        },
+        "turn_latency_p50_ms": {
+          "default": 0.0,
+          "description": "Median end-to-end turn duration in milliseconds.",
+          "minimum": 0.0,
+          "title": "Turn Latency P50 Ms",
+          "type": "number"
+        },
+        "turn_latency_p95_ms": {
+          "default": 0.0,
+          "description": "95th-percentile end-to-end turn duration in milliseconds.",
+          "minimum": 0.0,
+          "title": "Turn Latency P95 Ms",
+          "type": "number"
+        },
+        "window_end": {
+          "description": "ISO-8601 UTC end timestamp of the queried aggregation window.",
+          "title": "Window End",
+          "type": "string"
+        },
+        "window_start": {
+          "description": "ISO-8601 UTC start timestamp of the queried aggregation window.",
+          "title": "Window Start",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scope",
+        "window_start",
+        "window_end"
+      ],
+      "title": "TelemetrySummary",
+      "type": "object"
+    },
+    "TelemetryTimeseriesPoint": {
+      "additionalProperties": false,
+      "description": "One time-bucketed operational metrics point for trend charts.",
+      "properties": {
+        "active_seats": {
+          "default": 0,
+          "description": "Distinct active seats in this bucket.",
+          "minimum": 0,
+          "title": "Active Seats",
+          "type": "integer"
+        },
+        "bucket_end": {
+          "description": "ISO-8601 UTC end timestamp of this time bucket.",
+          "title": "Bucket End",
+          "type": "string"
+        },
+        "bucket_start": {
+          "description": "ISO-8601 UTC start timestamp of this time bucket.",
+          "title": "Bucket Start",
+          "type": "string"
+        },
+        "cache_read_tokens": {
+          "default": 0,
+          "description": "Prompt-cache read tokens in this bucket.",
+          "minimum": 0,
+          "title": "Cache Read Tokens",
+          "type": "integer"
+        },
+        "error_count": {
+          "default": 0,
+          "description": "Total typed operational errors in this bucket.",
+          "minimum": 0,
+          "title": "Error Count",
+          "type": "integer"
+        },
+        "estimated_cost_usd": {
+          "default": 0.0,
+          "description": "Estimated USD spend in this bucket.",
+          "minimum": 0.0,
+          "title": "Estimated Cost Usd",
+          "type": "number"
+        },
+        "failed_turns": {
+          "default": 0,
+          "description": "Failed turns in this bucket.",
+          "minimum": 0,
+          "title": "Failed Turns",
+          "type": "integer"
+        },
+        "input_tokens": {
+          "default": 0,
+          "description": "Prompt input tokens in this bucket.",
+          "minimum": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "default": 0,
+          "description": "Output tokens in this bucket.",
+          "minimum": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "rate_limit_errors": {
+          "default": 0,
+          "description": "Count of 429 / rate-limit errors in this bucket.",
+          "minimum": 0,
+          "title": "Rate Limit Errors",
+          "type": "integer"
+        },
+        "reasoning_tokens": {
+          "default": 0,
+          "description": "Reasoning tokens in this bucket.",
+          "minimum": 0,
+          "title": "Reasoning Tokens",
+          "type": "integer"
+        },
+        "turn_latency_p50_ms": {
+          "default": 0.0,
+          "description": "Median turn duration in milliseconds for this bucket.",
+          "minimum": 0.0,
+          "title": "Turn Latency P50 Ms",
+          "type": "number"
+        },
+        "turn_latency_p95_ms": {
+          "default": 0.0,
+          "description": "95th-percentile turn duration in milliseconds for this bucket.",
+          "minimum": 0.0,
+          "title": "Turn Latency P95 Ms",
+          "type": "number"
+        },
+        "turns": {
+          "default": 0,
+          "description": "Turns started or completed in this bucket.",
+          "minimum": 0,
+          "title": "Turns",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "bucket_start",
+        "bucket_end"
+      ],
+      "title": "TelemetryTimeseriesPoint",
+      "type": "object"
+    },
     "TextMessageBlock": {
       "additionalProperties": false,
       "description": "Assistant or user prose.",
@@ -5191,6 +8134,139 @@
       "title": "UpdateDataModelPayload",
       "type": "object"
     },
+    "Upkeep": {
+      "description": "How a vaulted credential stays alive over time.",
+      "enum": [
+        "nothing",
+        "itself",
+        "source"
+      ],
+      "title": "Upkeep",
+      "type": "string"
+    },
+    "VaultErrorPayload": {
+      "additionalProperties": false,
+      "description": "Non-secret structured error payload returned when a vault operation cannot proceed.",
+      "properties": {
+        "account": {
+          "default": "",
+          "description": "Optional account identifier associated with the error.",
+          "title": "Account",
+          "type": "string"
+        },
+        "accounts": {
+          "description": "Available account identifiers when code is 'ambiguous_account'.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Accounts",
+          "type": "array"
+        },
+        "code": {
+          "description": "Machine-readable vault error code.",
+          "enum": [
+            "credential_missing",
+            "credential_expired",
+            "sign_in_required",
+            "consent_required",
+            "renewal_failed",
+            "ambiguous_account",
+            "swarm_off",
+            "policy_blocked",
+            "vault_locked"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "home_vaults": {
+          "description": "Home vaults that can supply or refresh this credential.",
+          "items": {
+            "$ref": "#/$defs/VaultIdentity"
+          },
+          "title": "Home Vaults",
+          "type": "array"
+        },
+        "manage_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional provider URL where the user can resolve sign-in or consent.",
+          "title": "Manage Url"
+        },
+        "message": {
+          "description": "Plain-language explanation and remediation guidance.",
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "provider": {
+          "description": "Catalog provider identifier associated with the error.",
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "resource": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional resource scope associated with the error.",
+          "title": "Resource"
+        }
+      },
+      "required": [
+        "code",
+        "provider",
+        "message"
+      ],
+      "title": "VaultErrorPayload",
+      "type": "object"
+    },
+    "VaultIdentity": {
+      "additionalProperties": false,
+      "description": "Non-secret identity of a home or site vault.",
+      "properties": {
+        "id": {
+          "description": "Stable vault identifier.",
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "description": "Human-readable vault label (for example hostname or site name).",
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "role": {
+          "default": "home",
+          "description": "Whether this vault acts as a user home vault or a remote site vault.",
+          "enum": [
+            "home",
+            "site"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "title": "VaultIdentity",
+      "type": "object"
+    },
     "WholeSelection": {
       "additionalProperties": false,
       "description": "The whole identified block or artifact.",
@@ -5203,6 +8279,117 @@
         }
       },
       "title": "WholeSelection",
+      "type": "object"
+    },
+    "WirePreviewComparison": {
+      "additionalProperties": false,
+      "description": "Side-by-side comparison of Plane A provenance vs Plane B telemetry wire payloads.",
+      "properties": {
+        "dropped_fields": {
+          "description": "Field names omitted by construction from metadata_payload.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Dropped Fields",
+          "type": "array"
+        },
+        "effective_provenance_tier": {
+          "default": "full",
+          "description": "Effective privacy tier enforced for the active Plane A provenance store.",
+          "enum": [
+            "off",
+            "metadata",
+            "redacted",
+            "full"
+          ],
+          "title": "Effective Provenance Tier",
+          "type": "string"
+        },
+        "effective_telemetry_tier": {
+          "default": "metadata",
+          "description": "Effective privacy tier enforced for Plane B OTLP export.",
+          "enum": [
+            "off",
+            "metadata"
+          ],
+          "title": "Effective Telemetry Tier",
+          "type": "string"
+        },
+        "event_type": {
+          "description": "SemanticEvent type inspected (for example llm.response.completed).",
+          "minLength": 1,
+          "title": "Event Type",
+          "type": "string"
+        },
+        "metadata_payload": {
+          "additionalProperties": true,
+          "description": "Constructive metadata-tier OTLP payload containing only allow-listed operational scalars and zero free-text content.",
+          "title": "Metadata Payload",
+          "type": "object"
+        },
+        "provenance_record": {
+          "additionalProperties": true,
+          "description": "Plane A provenance representation of the event.",
+          "title": "Provenance Record",
+          "type": "object"
+        },
+        "redacted_payload": {
+          "additionalProperties": true,
+          "description": "Redactor v2 sanitized payload for redacted provenance or opt-in case bundles.",
+          "title": "Redacted Payload",
+          "type": "object"
+        },
+        "redaction_rule_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Per-rule replacement counts emitted by Redactor v2.",
+          "title": "Redaction Rule Counts",
+          "type": "object"
+        }
+      },
+      "required": [
+        "event_type"
+      ],
+      "title": "WirePreviewComparison",
+      "type": "object"
+    },
+    "WorkspaceGovernancePolicy": {
+      "additionalProperties": false,
+      "description": "Workspace data classification requirements.",
+      "properties": {
+        "allowed_classifications": {
+          "description": "Workspace data classifications permitted under this policy.",
+          "items": {
+            "enum": [
+              "public",
+              "restricted_research",
+              "confidential"
+            ],
+            "type": "string"
+          },
+          "title": "Allowed Classifications",
+          "type": "array"
+        },
+        "default_classification": {
+          "default": "public",
+          "description": "Default workspace data classification when none is set.",
+          "enum": [
+            "public",
+            "restricted_research",
+            "confidential"
+          ],
+          "title": "Default Classification",
+          "type": "string"
+        },
+        "require_data_classification": {
+          "default": false,
+          "description": "When true, workspaces must declare a data classification before model use.",
+          "title": "Require Data Classification",
+          "type": "boolean"
+        }
+      },
+      "title": "WorkspaceGovernancePolicy",
       "type": "object"
     },
     "_AgentCapabilitiesV09": {
@@ -5389,6 +8576,12 @@
     "AcceptedParameter": {
       "$ref": "#/$defs/AcceptedParameter"
     },
+    "AgenticProvenancePolicy": {
+      "$ref": "#/$defs/AgenticProvenancePolicy"
+    },
+    "ArtifactProvenancePolicy": {
+      "$ref": "#/$defs/ArtifactProvenancePolicy"
+    },
     "ArtifactRecord": {
       "$ref": "#/$defs/ArtifactRecord"
     },
@@ -5400,6 +8593,9 @@
     },
     "AttentionProfile": {
       "$ref": "#/$defs/AttentionProfile"
+    },
+    "CapabilityUsageRow": {
+      "$ref": "#/$defs/CapabilityUsageRow"
     },
     "CatalogFile": {
       "$ref": "#/$defs/CatalogFile"
@@ -5413,8 +8609,41 @@
     "ContentSelection": {
       "$ref": "#/$defs/ContentSelection"
     },
+    "CredentialInfo": {
+      "$ref": "#/$defs/CredentialInfo"
+    },
+    "CredentialLocationInfo": {
+      "$ref": "#/$defs/CredentialLocationInfo"
+    },
+    "CredentialSwarmInfo": {
+      "$ref": "#/$defs/CredentialSwarmInfo"
+    },
+    "Delegation": {
+      "$ref": "#/$defs/Delegation"
+    },
+    "DelegationEntryReport": {
+      "$ref": "#/$defs/DelegationEntryReport"
+    },
+    "DelegationItemPlan": {
+      "$ref": "#/$defs/DelegationItemPlan"
+    },
+    "DelegationPlan": {
+      "$ref": "#/$defs/DelegationPlan"
+    },
+    "DelegationProviderSummary": {
+      "$ref": "#/$defs/DelegationProviderSummary"
+    },
     "EnvironmentRecord": {
       "$ref": "#/$defs/EnvironmentRecord"
+    },
+    "ExcludedProviderPlan": {
+      "$ref": "#/$defs/ExcludedProviderPlan"
+    },
+    "FailureHotspotRow": {
+      "$ref": "#/$defs/FailureHotspotRow"
+    },
+    "FleetClientRow": {
+      "$ref": "#/$defs/FleetClientRow"
     },
     "HostStorageLocations": {
       "$ref": "#/$defs/HostStorageLocations"
@@ -5446,11 +8675,62 @@
     "ModelFacts": {
       "$ref": "#/$defs/ModelFacts"
     },
+    "ModelUsageRow": {
+      "$ref": "#/$defs/ModelUsageRow"
+    },
+    "PendingDelegationPrompt": {
+      "$ref": "#/$defs/PendingDelegationPrompt"
+    },
+    "PolicyEnvelope": {
+      "$ref": "#/$defs/PolicyEnvelope"
+    },
+    "PolicyProfile": {
+      "$ref": "#/$defs/PolicyProfile"
+    },
     "ProvEdge": {
       "$ref": "#/$defs/ProvEdge"
     },
+    "RecallResult": {
+      "$ref": "#/$defs/RecallResult"
+    },
+    "ReceiveReport": {
+      "$ref": "#/$defs/ReceiveReport"
+    },
+    "RevocationOutcome": {
+      "$ref": "#/$defs/RevocationOutcome"
+    },
+    "SecretStoragePolicy": {
+      "$ref": "#/$defs/SecretStoragePolicy"
+    },
+    "SecretStorePosture": {
+      "$ref": "#/$defs/SecretStorePosture"
+    },
+    "SignOutResult": {
+      "$ref": "#/$defs/SignOutResult"
+    },
+    "SiteTargetStatus": {
+      "$ref": "#/$defs/SiteTargetStatus"
+    },
+    "TelemetryPolicy": {
+      "$ref": "#/$defs/TelemetryPolicy"
+    },
+    "TelemetryStorageStatus": {
+      "$ref": "#/$defs/TelemetryStorageStatus"
+    },
+    "TelemetrySummary": {
+      "$ref": "#/$defs/TelemetrySummary"
+    },
+    "TelemetryTimeseriesPoint": {
+      "$ref": "#/$defs/TelemetryTimeseriesPoint"
+    },
     "TransformRecord": {
       "$ref": "#/$defs/TransformRecord"
+    },
+    "VaultErrorPayload": {
+      "$ref": "#/$defs/VaultErrorPayload"
+    },
+    "WirePreviewComparison": {
+      "$ref": "#/$defs/WirePreviewComparison"
     }
   },
   "title": "ClioSchemaRegistry",

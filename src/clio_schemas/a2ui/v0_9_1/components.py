@@ -59,11 +59,11 @@ ARTIFACT_URI_PATTERN = r"^artifact://artifact_[A-Za-z0-9_-]+$"
 LATEST_ARTIFACT_URI_PATTERN = r"artifact://[A-Za-z0-9_-]+/[^@\s?#]+@latest"
 #: A table's data source: a registered artifact (one fixed version), a named artifact at
 #: its latest version, or a live study source a view reads
-#: (``study://<study>/measurements|entries|records/<view>``).
+#: (``study://<study>/measurements|entries|checks|records/<view>``).
 TABLE_DATA_URI_PATTERN = (
     r"^(artifact://artifact_[A-Za-z0-9_-]+"
     rf"|{LATEST_ARTIFACT_URI_PATTERN}"
-    r"|study://[A-Za-z0-9_-]+/(measurements|entries|records/[A-Za-z0-9_.-]+))$"
+    r"|study://[A-Za-z0-9_-]+/(measurements|entries|checks|records/[A-Za-z0-9_.-]+))$"
 )
 #: Name shared by components that coordinate client-side (camera, color range).
 SYNC_GROUP_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
@@ -285,7 +285,10 @@ Checks = list[_CheckRule]
 
 
 class _TabDefinition(_ClosedModel):
+    id: Annotated[str, Field(min_length=1)] | None = None
     title: DynamicString
+    icon: str | None = None
+    tooltip: str | None = None
     child: ComponentId
 
 
@@ -538,13 +541,21 @@ TabsComponent = _component_model(
             DynamicString,
             Field(
                 description=(
-                    "Exactly a tabs[].child id, optionally bound to a data-model path. "
+                    "A tabs[].id or tabs[].child id, optionally bound to a data-model path. "
                     "For tabs=[{title:'Lifecycle',child:'lifecycleFrame'}], use "
-                    "'lifecycleFrame', not a nested diagram id or the title. "
+                    "'lifecycleFrame' (or its id), not a nested diagram id or the title. "
                     "Bind it for agent-driven tab review and shared dashboard navigation."
                 )
             ),
-        ]
+        ],
+        "onTabChange": Annotated[
+            Action,
+            Field(
+                description=(
+                    "Fired when the person switches tabs, with {tab, value} merged into context."
+                )
+            ),
+        ],
     },
 )
 ModalComponent = _component_model(
@@ -562,10 +573,13 @@ DividerComponent = _component_model(
 ButtonComponent = _component_model(
     "ButtonComponent",
     "Button",
-    "A clickable control wrapping one child, firing an action.",
+    "A clickable control wrapping one child (use Icon with accessibility.label or tooltip for an "
+    "icon-only square button), firing an action.",
     required={"child": ComponentId, "action": Action},
     optional={
         "variant": Literal["default", "primary", "borderless"],
+        "tone": Literal["default", "destructive"],
+        "tooltip": DynamicString,
         "checks": Checks,
     },
 )
@@ -582,6 +596,11 @@ TextFieldComponent = _component_model(
     "A single- or multi-line text input.",
     required={"label": DynamicString},
     optional={
+        "help": Annotated[
+            DynamicString,
+            Field(description="One line of explanation under the label."),
+        ],
+        "placeholder": DynamicString,
         "value": DynamicString,
         "variant": Literal["longText", "number", "shortText", "obscured"],
         "validationRegexp": str,
@@ -604,6 +623,10 @@ ChoicePickerComponent = _component_model(
     required={"options": list[_ChoiceOption], "value": DynamicStringList},
     optional={
         "label": DynamicString,
+        "help": Annotated[
+            DynamicString,
+            Field(description="One line of explanation under the label."),
+        ],
         "variant": Literal["multipleSelection", "mutuallyExclusive"],
         "displayStyle": Literal["checkbox", "chips"],
         "filterable": bool,
@@ -764,6 +787,23 @@ MeshViewportComponent = _component_model(
     },
 )
 
+
+class RasterOverlay(_ClosedModel):
+    """A second, integer variable of the same store drawn over the grid by category."""
+
+    variable: str = Field(
+        min_length=1,
+        max_length=256,
+        description=(
+            "An integer variable of the same NetCDF or zipped Zarr store, on the same grid; "
+            "0 and missing cells stay clear, each other value gets a category colour."
+        ),
+    )
+    opacity: float | None = Field(
+        default=None, ge=0, le=1, description="Overlay opacity from 0 to 1; default 0.5."
+    )
+
+
 RasterViewportComponent = _component_model(
     "RasterViewportComponent",
     "clio.raster-viewport.v1",
@@ -776,6 +816,7 @@ RasterViewportComponent = _component_model(
         "title": DynamicString,
         "variable": str,
         "band": Annotated[int, Field(ge=1)],
+        "overlay": RasterOverlay,
         "selection": DynamicValue,
         "selectionField": str,
         "colormap": Literal["viridis", "magma", "plasma", "cividis", "turbo", "grayscale"],

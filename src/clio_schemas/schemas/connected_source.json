@@ -1,5 +1,179 @@
 {
   "$defs": {
+    "CredentialLocationInfo": {
+      "additionalProperties": false,
+      "description": "Non-secret provenance describing where one credential is stored or resolved.",
+      "properties": {
+        "backend": {
+          "description": "Backend or external source holding this credential.",
+          "enum": [
+            "os_keyring",
+            "encrypted_file",
+            "owner_file",
+            "memory",
+            "environment",
+            "external_cli",
+            "policy_blocked"
+          ],
+          "title": "Backend",
+          "type": "string"
+        },
+        "detail": {
+          "default": "",
+          "description": "Optional plain-language detail or remediation note (never a secret value).",
+          "title": "Detail",
+          "type": "string"
+        },
+        "locked": {
+          "default": false,
+          "description": "True when the underlying encrypted vault is currently locked.",
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "policy_locked": {
+          "default": false,
+          "description": "True when a managed policy governs or blocks this credential's backend.",
+          "title": "Policy Locked",
+          "type": "boolean"
+        },
+        "scope": {
+          "default": "",
+          "description": "Non-secret scope key, environment variable name, or external CLI path identifying provenance.",
+          "title": "Scope",
+          "type": "string"
+        },
+        "store_label": {
+          "description": "Human-readable store label shown in UI and diagnostics.",
+          "minLength": 1,
+          "title": "Store Label",
+          "type": "string"
+        },
+        "swarm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CredentialSwarmInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional swarm sharing behavior and toggle state for signed-in providers."
+        }
+      },
+      "required": [
+        "backend",
+        "store_label"
+      ],
+      "title": "CredentialLocationInfo",
+      "type": "object"
+    },
+    "CredentialSwarmInfo": {
+      "additionalProperties": false,
+      "description": "Non-secret swarm behavior and toggle state for one provider credential.",
+      "properties": {
+        "can_toggle": {
+          "default": true,
+          "description": "True when the user can switch swarm sharing on or off for this provider.",
+          "title": "Can Toggle",
+          "type": "boolean"
+        },
+        "duration_seconds": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional lifetime in seconds of one copy when kept alive from home.",
+          "title": "Duration Seconds"
+        },
+        "enabled": {
+          "default": true,
+          "description": "True when this provider is enabled for swarms.",
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "provider_id": {
+          "description": "Catalog provider identifier.",
+          "minLength": 1,
+          "title": "Provider Id",
+          "type": "string"
+        },
+        "provider_title": {
+          "description": "Human-readable provider name shown in hover text.",
+          "minLength": 1,
+          "title": "Provider Title",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "Optional plain-language sentence explaining why state is 'off'.",
+          "title": "Reason",
+          "type": "string"
+        },
+        "reason_code": {
+          "anyOf": [
+            {
+              "enum": [
+                "claude_terms",
+                "host_cloud_signin",
+                "github_app_rotation",
+                "local_only",
+                "policy_disabled",
+                "user_disabled",
+                "custom"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional structured reason code when state is 'off'.",
+          "title": "Reason Code"
+        },
+        "state": {
+          "description": "Swarm behavior state determining the summary phrase and hover explanation.",
+          "enum": [
+            "copied_forever",
+            "copied_until",
+            "renews_itself",
+            "renews_until",
+            "session_per_machine",
+            "needs_home",
+            "off"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional ISO-8601 UTC timestamp when the copy or sign-in stops working.",
+          "title": "Until"
+        }
+      },
+      "required": [
+        "provider_id",
+        "provider_title",
+        "state"
+      ],
+      "title": "CredentialSwarmInfo",
+      "type": "object"
+    },
     "ResourceOwner": {
       "additionalProperties": false,
       "description": "The connected CLIO and execution host that own a resource or operation.",
@@ -137,6 +311,18 @@
       ],
       "title": "Connection",
       "type": "string"
+    },
+    "credential_location": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CredentialLocationInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Non-secret provenance describing where this source's credential is stored."
     },
     "id": {
       "minLength": 1,
