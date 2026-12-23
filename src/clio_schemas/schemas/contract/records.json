@@ -549,6 +549,189 @@
     },
     {
       "model": "MessageBlock",
+      "id": "MessageBlock/notice-stall-exhausted",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "part_stall_1",
+        "type": "notice",
+        "source": "model_stream_stall",
+        "text": "GPT-6.2 Sol sent nothing for 12 s on 3 tries, so the reply stopped.",
+        "code": "",
+        "metadata": {
+          "provider": "copilot",
+          "stall": "silent",
+          "action": "fail",
+          "max_tries": 3,
+          "model_label": "GPT-6.2 Sol",
+          "provider_label": "GitHub Copilot",
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "max",
+          "silent_s": 12.0,
+          "limit_s": 12.0,
+          "tries": 3,
+          "settled": "closed"
+        },
+        "agent_id": "main"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "MessageBlock/notice-stall-answered",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "part_stall_2",
+        "type": "notice",
+        "source": "model_stream_stall",
+        "text": "GPT-6.2 Sol sent nothing for 12 s; the 2nd try answered.",
+        "code": "",
+        "metadata": {
+          "provider": "copilot",
+          "stall": "silent",
+          "action": "fail",
+          "max_tries": 3,
+          "model_label": "GPT-6.2 Sol",
+          "provider_label": "GitHub Copilot",
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "max",
+          "silent_s": 12.0,
+          "limit_s": 12.0,
+          "tries": 1,
+          "settled": "answered",
+          "answered_try": 2
+        },
+        "agent_id": "main"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "MessageBlock/notice-stall-runtime-lost",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "part_stall_3",
+        "type": "notice",
+        "source": "model_stream_stall",
+        "text": "GitHub Copilot stopped responding after 2 min. Trying again (2 of 3)\u2026",
+        "code": "",
+        "metadata": {
+          "provider": "copilot",
+          "stall": "runtime_lost",
+          "action": "fail",
+          "max_tries": 3,
+          "model_label": "GPT-6.2 Sol",
+          "provider_label": "GitHub Copilot",
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "",
+          "silent_s": 120.0,
+          "ping_failed": true,
+          "ping_error": "no answer within 20s",
+          "tries": 1
+        },
+        "agent_id": "main"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "MessageBlock/notice-stall-resend",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "id": "part_stall_4",
+        "type": "notice",
+        "source": "model_stream_stall",
+        "text": "Claude Code has sent nothing for 5 min. Trying again (try 2)\u2026",
+        "code": "",
+        "metadata": {
+          "provider": "claude_code",
+          "stall": "resend",
+          "action": "resend",
+          "provider_label": "Claude Code",
+          "silent_s": 300.0,
+          "next_wait_s": 600.0,
+          "retry_attempt": 2,
+          "tries": 1
+        },
+        "agent_id": "main"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "MessageBlock/notice-stall-unknown-kind",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "part_stall_5",
+        "type": "notice",
+        "source": "model_stream_stall",
+        "text": "GPT-6.2 Sol sent nothing for 12 s.",
+        "code": "",
+        "metadata": {
+          "provider": "copilot",
+          "stall": "slow",
+          "action": "fail",
+          "max_tries": 3,
+          "model_label": "GPT-6.2 Sol",
+          "provider_label": "GitHub Copilot",
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "max",
+          "silent_s": 12.0,
+          "limit_s": 12.0
+        },
+        "agent_id": "main"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "MessageBlock/notice-stall-ping-failed-is-boolean",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "part_stall_6",
+        "type": "notice",
+        "source": "model_stream_stall",
+        "text": "GitHub Copilot stopped responding after 2 min.",
+        "code": "",
+        "metadata": {
+          "provider": "copilot",
+          "stall": "runtime_lost",
+          "ping_failed": "no answer within 20s"
+        },
+        "agent_id": "main"
+      }
+    },
+    {
+      "model": "MessageBlock",
+      "id": "MessageBlock/notice-stall-run-internals-stay-server-side",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "id": "part_stall_7",
+        "type": "notice",
+        "source": "model_stream_stall",
+        "text": "GPT-6.2 Sol sent nothing for 12 s.",
+        "code": "",
+        "metadata": {
+          "provider": "copilot",
+          "stall": "silent",
+          "action": "fail",
+          "max_tries": 3,
+          "model_label": "GPT-6.2 Sol",
+          "provider_label": "GitHub Copilot",
+          "model": "gpt-6.2-sol",
+          "reasoning_effort": "max",
+          "silent_s": 12.0,
+          "limit_s": 12.0,
+          "actor": "algorithm",
+          "variants_id": "var_1",
+          "try_index": 0
+        },
+        "agent_id": "main"
+      }
+    },
+    {
+      "model": "MessageBlock",
       "id": "MessageBlock/context-unknown-kind",
       "source": "reconstructed",
       "valid": false,

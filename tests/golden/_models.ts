@@ -1188,13 +1188,85 @@ export type Code3 = string | null;
 export type CompactionId1 = string | null;
 export type Id20 = string;
 /**
+ * What was done: the call was ended (fail) or sent again.
+ */
+export type Action = ("fail" | "resend") | null;
+/**
+ * The try that answered, when settled is answered.
+ */
+export type AnsweredTry = number | null;
+/**
  * The answer hook that added the notice.
  */
 export type Hook = string | null;
 /**
+ * The silence limit, in seconds, that ended the call.
+ */
+export type LimitS = number | null;
+/**
+ * Tries the call gets before the reply stops.
+ */
+export type MaxTries = number | null;
+/**
+ * The model id of the call.
+ */
+export type Model = string | null;
+/**
+ * The model's display name.
+ */
+export type ModelLabel = string | null;
+/**
+ * Seconds the resent call waits before its next check.
+ */
+export type NextWaitS = number | null;
+/**
+ * The provider phase that made no progress (stall phase).
+ */
+export type Phase = string | null;
+/**
+ * Why the liveness ping failed, when it did.
+ */
+export type PingError = string | null;
+/**
+ * Whether the provider runtime failed a liveness ping.
+ */
+export type PingFailed = boolean | null;
+/**
+ * The provider id of the stalled model call.
+ */
+export type Provider7 = string | null;
+/**
+ * The provider's display name.
+ */
+export type ProviderLabel = string | null;
+/**
+ * The reasoning effort the call asked for, if any.
+ */
+export type ReasoningEffort = string | null;
+/**
+ * The try a resend started.
+ */
+export type RetryAttempt = number | null;
+/**
  * The answer part a hook's revision replaces.
  */
 export type Revises = string | null;
+/**
+ * How the episode ended: a later try answered, or the turn closed.
+ */
+export type Settled = ("answered" | "closed") | null;
+/**
+ * Seconds the call went without output.
+ */
+export type SilentS = number | null;
+/**
+ * What stalled: the model sent no output (silent), its runtime stopped answering (runtime_lost), a setup or send phase made no progress (phase), or the provider's idle limit made the call be sent again (resend).
+ */
+export type Stall = ("silent" | "runtime_lost" | "phase" | "resend") | null;
+/**
+ * Tries in a row that stalled the same way.
+ */
+export type Tries = number | null;
 export type Sequence14 = number | null;
 export type Source6 = string;
 export type StreamSource14 = string | null;
@@ -1787,7 +1859,7 @@ export type ManageUrl = string | null;
 /**
  * Provider identifier that was signed out (for example github, globus, ndp).
  */
-export type Provider7 = string;
+export type Provider8 = string;
 /**
  * Upstream revocation outcome: revoked, local_purged_public_client, or network_failed_local_purged.
  */
@@ -1842,7 +1914,7 @@ export type PendingRecallSites = string[];
 /**
  * Catalog provider identifier.
  */
-export type Provider8 = string;
+export type Provider9 = string;
 /**
  * Site IDs reached and cleaned up during sign-out.
  */
@@ -2136,7 +2208,7 @@ export type Message3 = string;
 /**
  * Catalog provider identifier associated with the error.
  */
-export type Provider9 = string;
+export type Provider10 = string;
 /**
  * Optional resource scope associated with the error.
  */
@@ -3300,7 +3372,8 @@ export interface InjectionMetadata {
 }
 /**
  * A service notice recorded in the transcript, e.g. a failed compaction
- * (``source: "compaction_failed"``). It is never shown to the model. ``code`` is the
+ * (``source: "compaction_failed"``) or a model call that stalled
+ * (``source: "model_stream_stall"``). It is never shown to the model. ``code`` is the
  * typed reason; ``trigger`` / ``compaction_id`` tie a compaction notice to its run.
  */
 export interface NoticeMessageBlock {
@@ -3318,11 +3391,35 @@ export interface NoticeMessageBlock {
   type: Type14;
 }
 /**
- * Who produced a notice: an answer hook, and the answer part its revision replaces.
+ * Who produced a notice and what it records.
+ *
+ * An answer hook's notice names the hook and the answer part its revision replaces.
+ * A model call that stalled (``source: "model_stream_stall"``) carries its typed stall
+ * record: what went quiet, how the call was ended or resent, how many tries it took,
+ * and how the episode settled. Clients write that row in the person's language from
+ * these fields and show them under technical details.
  */
 export interface NoticeMetadata {
+  action?: Action;
+  answered_try?: AnsweredTry;
   hook?: Hook;
+  limit_s?: LimitS;
+  max_tries?: MaxTries;
+  model?: Model;
+  model_label?: ModelLabel;
+  next_wait_s?: NextWaitS;
+  phase?: Phase;
+  ping_error?: PingError;
+  ping_failed?: PingFailed;
+  provider?: Provider7;
+  provider_label?: ProviderLabel;
+  reasoning_effort?: ReasoningEffort;
+  retry_attempt?: RetryAttempt;
   revises?: Revises;
+  settled?: Settled;
+  silent_s?: SilentS;
+  stall?: Stall;
+  tries?: Tries;
 }
 /**
  * Reference to one workspace resource attached to the message (a composer upload).
@@ -3805,7 +3902,7 @@ export interface RevocationOutcome {
   detail?: Detail7;
   local_purged?: LocalPurged;
   manage_url?: ManageUrl;
-  provider: Provider7;
+  provider: Provider8;
   status: Status2;
   tokens_revoked?: TokensRevoked;
 }
@@ -3827,7 +3924,7 @@ export interface SecretStorePosture {
 export interface SignOutResult {
   credential_id: CredentialId2;
   pending_recall_sites?: PendingRecallSites;
-  provider: Provider8;
+  provider: Provider9;
   recalled_sites?: RecalledSites;
   revocation: RevocationOutcome;
 }
@@ -3936,7 +4033,7 @@ export interface VaultErrorPayload {
   home_vaults?: HomeVaults;
   manage_url?: ManageUrl1;
   message: Message3;
-  provider: Provider9;
+  provider: Provider10;
   resource?: Resource1;
 }
 /**

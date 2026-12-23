@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## [0.9.15] - Unreleased
+
+Additive: every 0.9.14 surface still validates. A reader on 0.9.14 or older refuses a
+stall notice that carries these fields, so ship a writer only behind readers that pin 0.9.15.
+
+### Added
+
+- `NoticeMetadata` declares the stall record of a `model_stream_stall` notice:
+  `provider`, `stall` (silent / runtime_lost / phase / resend), `action` (fail /
+  resend), `phase`, `tries`, `max_tries`, `retry_attempt`, `settled` (answered /
+  closed), `answered_try`, `model`, `model_label`, `provider_label`,
+  `reasoning_effort`, `silent_s`, `limit_s`, `next_wait_s`, `ping_failed` (bool)
+  and `ping_error`. Run internals (actor, variant try) stay server-side.
+
 ## [0.9.14] - 2026-12-19
 
 ### Added

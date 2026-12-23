@@ -248,8 +248,20 @@ class InjectionMessageBlock(_ClosedBlock):
     metadata: InjectionMetadata | None = None
 
 
+StallKind = Literal["silent", "runtime_lost", "phase", "resend"]
+StallAction = Literal["fail", "resend"]
+StallOutcome = Literal["answered", "closed"]
+
+
 class NoticeMetadata(BaseModel):
-    """Who produced a notice: an answer hook, and the answer part its revision replaces."""
+    """Who produced a notice and what it records.
+
+    An answer hook's notice names the hook and the answer part its revision replaces.
+    A model call that stalled (``source: "model_stream_stall"``) carries its typed stall
+    record: what went quiet, how the call was ended or resent, how many tries it took,
+    and how the episode settled. Clients write that row in the person's language from
+    these fields and show them under technical details.
+    """
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
 
@@ -257,11 +269,64 @@ class NoticeMetadata(BaseModel):
     revises: str | None = Field(
         default=None, description="The answer part a hook's revision replaces."
     )
+    provider: str | None = Field(
+        default=None, description="The provider id of the stalled model call."
+    )
+    stall: StallKind | None = Field(
+        default=None,
+        description=(
+            "What stalled: the model sent no output (silent), its runtime stopped "
+            "answering (runtime_lost), a setup or send phase made no progress (phase), "
+            "or the provider's idle limit made the call be sent again (resend)."
+        ),
+    )
+    action: StallAction | None = Field(
+        default=None, description="What was done: the call was ended (fail) or sent again."
+    )
+    phase: str | None = Field(
+        default=None, description="The provider phase that made no progress (stall phase)."
+    )
+    tries: int | None = Field(
+        default=None, ge=1, description="Tries in a row that stalled the same way."
+    )
+    max_tries: int | None = Field(
+        default=None, ge=1, description="Tries the call gets before the reply stops."
+    )
+    retry_attempt: int | None = Field(default=None, ge=1, description="The try a resend started.")
+    settled: StallOutcome | None = Field(
+        default=None,
+        description="How the episode ended: a later try answered, or the turn closed.",
+    )
+    answered_try: int | None = Field(
+        default=None, ge=1, description="The try that answered, when settled is answered."
+    )
+    model: str | None = Field(default=None, description="The model id of the call.")
+    model_label: str | None = Field(default=None, description="The model's display name.")
+    provider_label: str | None = Field(default=None, description="The provider's display name.")
+    reasoning_effort: str | None = Field(
+        default=None, description="The reasoning effort the call asked for, if any."
+    )
+    silent_s: float | None = Field(
+        default=None, ge=0, description="Seconds the call went without output."
+    )
+    limit_s: float | None = Field(
+        default=None, ge=0, description="The silence limit, in seconds, that ended the call."
+    )
+    next_wait_s: float | None = Field(
+        default=None, ge=0, description="Seconds the resent call waits before its next check."
+    )
+    ping_failed: bool | None = Field(
+        default=None, description="Whether the provider runtime failed a liveness ping."
+    )
+    ping_error: str | None = Field(
+        default=None, description="Why the liveness ping failed, when it did."
+    )
 
 
 class NoticeMessageBlock(_ClosedBlock):
     """A service notice recorded in the transcript, e.g. a failed compaction
-    (``source: "compaction_failed"``). It is never shown to the model. ``code`` is the
+    (``source: "compaction_failed"``) or a model call that stalled
+    (``source: "model_stream_stall"``). It is never shown to the model. ``code`` is the
     typed reason; ``trigger`` / ``compaction_id`` tie a compaction notice to its run."""
 
     type: Literal["notice"]
