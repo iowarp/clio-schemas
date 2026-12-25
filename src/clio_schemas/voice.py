@@ -9,8 +9,12 @@ Shared between clio-agent and gact-tui for:
 - ``POST /v1/voice/token`` -> returns :class:`VoiceTokenResponse`
 
 Secret-bearing models (:class:`VoiceKeyRequest`, :class:`VoiceTokenResponse`)
-redact their values in ``repr()``, ``str()``, and validation errors while
-keeping JSON serialization intact for the wire contract.
+redact their values in ``repr()`` and ``str()``, and enable
+``hide_input_in_errors=True`` to suppress ``input_value`` in human-readable
+``ValidationError`` text (``str(exc)``), while keeping JSON serialization
+intact for the wire contract. ``hide_input_in_errors=True`` does not strip raw
+structured ``ValidationError.errors()`` ``input`` entries; callers rendering
+structured errors handle transport redaction separately.
 """
 
 from __future__ import annotations

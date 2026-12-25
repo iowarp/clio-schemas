@@ -31,7 +31,8 @@ def test_secret_fields_are_redacted_in_repr_and_str() -> None:
         assert "***" in rendered
 
 
-def test_validation_errors_never_leak_secret_values() -> None:
+def test_validation_error_text_hides_input_and_extra_errors_omit_secrets() -> None:
+    """``hide_input_in_errors`` suppresses human-readable text, not raw ``errors()`` input."""
     key_secret = "xi_test_secret_key_do_not_leak"
     token_secret = "scribe_test_secret_token_do_not_leak"
 
@@ -49,11 +50,13 @@ def test_validation_errors_never_leak_secret_values() -> None:
         VoiceKeyRequest.model_validate({"key": "   "})
     assert "input_value" not in str(blank_key_exc.value)
     assert "must not be blank" in str(blank_key_exc.value)
+    assert all("input" not in err for err in blank_key_exc.value.errors(include_input=False))
 
     with pytest.raises(ValidationError) as blank_token_exc:
         VoiceTokenResponse.model_validate({"token": "\t\n"})
     assert "input_value" not in str(blank_token_exc.value)
     assert "must not be blank" in str(blank_token_exc.value)
+    assert all("input" not in err for err in blank_token_exc.value.errors(include_input=False))
 
 
 def test_token_response_serializes_token_for_http_wire() -> None:
