@@ -1,0 +1,22 @@
+{
+  "additionalProperties": false,
+  "description": "Response payload for ``DELETE /v1/voice/key``.",
+  "properties": {
+    "has_key": {
+      "description": "Whether an ElevenLabs voice API key is currently stored.",
+      "title": "Has Key",
+      "type": "boolean"
+    },
+    "removed": {
+      "description": "Whether an existing ElevenLabs API key was removed.",
+      "title": "Removed",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "removed",
+    "has_key"
+  ],
+  "title": "VoiceKeyDeletedResponse",
+  "type": "object"
+}

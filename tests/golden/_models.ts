@@ -2214,6 +2214,34 @@ export type Provider10 = string;
  */
 export type Resource1 = string | null;
 /**
+ * Whether an ElevenLabs voice API key is currently stored.
+ */
+export type HasKey = boolean;
+/**
+ * Whether an existing ElevenLabs API key was removed.
+ */
+export type Removed = boolean;
+/**
+ * ElevenLabs API key to verify and store.
+ */
+export type Key = string;
+/**
+ * Whether an ElevenLabs voice API key is currently stored.
+ */
+export type HasKey1 = boolean;
+/**
+ * Whether the ElevenLabs API key was saved.
+ */
+export type Saved = boolean;
+/**
+ * Whether an ElevenLabs voice API key is currently stored.
+ */
+export type HasKey2 = boolean;
+/**
+ * Single-use ElevenLabs realtime_scribe token.
+ */
+export type Token = string;
+/**
  * Field names omitted by construction from metadata_payload.
  */
 export type DroppedFields = string[];
@@ -2291,6 +2319,11 @@ export interface ClioSchemaRegistry {
   TelemetryTimeseriesPoint?: TelemetryTimeseriesPoint;
   TransformRecord?: TransformRecord;
   VaultErrorPayload?: VaultErrorPayload;
+  VoiceKeyDeletedResponse?: VoiceKeyDeletedResponse;
+  VoiceKeyRequest?: VoiceKeyRequest;
+  VoiceKeySavedResponse?: VoiceKeySavedResponse;
+  VoiceStatusResponse?: VoiceStatusResponse;
+  VoiceTokenResponse?: VoiceTokenResponse;
   WirePreviewComparison?: WirePreviewComparison;
 }
 /**
@@ -4035,6 +4068,38 @@ export interface VaultErrorPayload {
   message: Message3;
   provider: Provider10;
   resource?: Resource1;
+}
+/**
+ * Response payload for ``DELETE /v1/voice/key``.
+ */
+export interface VoiceKeyDeletedResponse {
+  has_key: HasKey;
+  removed: Removed;
+}
+/**
+ * Request payload for ``PUT /v1/voice/key``.
+ */
+export interface VoiceKeyRequest {
+  key: Key;
+}
+/**
+ * Response payload for ``PUT /v1/voice/key``.
+ */
+export interface VoiceKeySavedResponse {
+  has_key: HasKey1;
+  saved: Saved;
+}
+/**
+ * Response payload for ``GET /v1/voice``.
+ */
+export interface VoiceStatusResponse {
+  has_key: HasKey2;
+}
+/**
+ * Response payload for ``POST /v1/voice/token``.
+ */
+export interface VoiceTokenResponse {
+  token: Token;
 }
 /**
  * Side-by-side comparison of Plane A provenance vs Plane B telemetry wire payloads.

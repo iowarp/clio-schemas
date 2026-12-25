@@ -8522,6 +8522,100 @@
       "title": "VaultIdentity",
       "type": "object"
     },
+    "VoiceKeyDeletedResponse": {
+      "additionalProperties": false,
+      "description": "Response payload for ``DELETE /v1/voice/key``.",
+      "properties": {
+        "has_key": {
+          "description": "Whether an ElevenLabs voice API key is currently stored.",
+          "title": "Has Key",
+          "type": "boolean"
+        },
+        "removed": {
+          "description": "Whether an existing ElevenLabs API key was removed.",
+          "title": "Removed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "removed",
+        "has_key"
+      ],
+      "title": "VoiceKeyDeletedResponse",
+      "type": "object"
+    },
+    "VoiceKeyRequest": {
+      "additionalProperties": false,
+      "description": "Request payload for ``PUT /v1/voice/key``.",
+      "properties": {
+        "key": {
+          "description": "ElevenLabs API key to verify and store.",
+          "minLength": 1,
+          "title": "Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "title": "VoiceKeyRequest",
+      "type": "object"
+    },
+    "VoiceKeySavedResponse": {
+      "additionalProperties": false,
+      "description": "Response payload for ``PUT /v1/voice/key``.",
+      "properties": {
+        "has_key": {
+          "description": "Whether an ElevenLabs voice API key is currently stored.",
+          "title": "Has Key",
+          "type": "boolean"
+        },
+        "saved": {
+          "description": "Whether the ElevenLabs API key was saved.",
+          "title": "Saved",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "saved",
+        "has_key"
+      ],
+      "title": "VoiceKeySavedResponse",
+      "type": "object"
+    },
+    "VoiceStatusResponse": {
+      "additionalProperties": false,
+      "description": "Response payload for ``GET /v1/voice``.",
+      "properties": {
+        "has_key": {
+          "description": "Whether an ElevenLabs voice API key is currently stored.",
+          "title": "Has Key",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "has_key"
+      ],
+      "title": "VoiceStatusResponse",
+      "type": "object"
+    },
+    "VoiceTokenResponse": {
+      "additionalProperties": false,
+      "description": "Response payload for ``POST /v1/voice/token``.",
+      "properties": {
+        "token": {
+          "description": "Single-use ElevenLabs realtime_scribe token.",
+          "minLength": 1,
+          "title": "Token",
+          "type": "string"
+        }
+      },
+      "required": [
+        "token"
+      ],
+      "title": "VoiceTokenResponse",
+      "type": "object"
+    },
     "WholeSelection": {
       "additionalProperties": false,
       "description": "The whole identified block or artifact.",
@@ -8983,6 +9077,21 @@
     },
     "VaultErrorPayload": {
       "$ref": "#/$defs/VaultErrorPayload"
+    },
+    "VoiceKeyDeletedResponse": {
+      "$ref": "#/$defs/VoiceKeyDeletedResponse"
+    },
+    "VoiceKeyRequest": {
+      "$ref": "#/$defs/VoiceKeyRequest"
+    },
+    "VoiceKeySavedResponse": {
+      "$ref": "#/$defs/VoiceKeySavedResponse"
+    },
+    "VoiceStatusResponse": {
+      "$ref": "#/$defs/VoiceStatusResponse"
+    },
+    "VoiceTokenResponse": {
+      "$ref": "#/$defs/VoiceTokenResponse"
     },
     "WirePreviewComparison": {
       "$ref": "#/$defs/WirePreviewComparison"

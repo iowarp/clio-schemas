@@ -1,0 +1,16 @@
+{
+  "additionalProperties": false,
+  "description": "Response payload for ``GET /v1/voice``.",
+  "properties": {
+    "has_key": {
+      "description": "Whether an ElevenLabs voice API key is currently stored.",
+      "title": "Has Key",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "has_key"
+  ],
+  "title": "VoiceStatusResponse",
+  "type": "object"
+}

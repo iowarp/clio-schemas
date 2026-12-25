@@ -1,0 +1,17 @@
+{
+  "additionalProperties": false,
+  "description": "Response payload for ``POST /v1/voice/token``.",
+  "properties": {
+    "token": {
+      "description": "Single-use ElevenLabs realtime_scribe token.",
+      "minLength": 1,
+      "title": "Token",
+      "type": "string"
+    }
+  },
+  "required": [
+    "token"
+  ],
+  "title": "VoiceTokenResponse",
+  "type": "object"
+}

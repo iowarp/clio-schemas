@@ -1,0 +1,22 @@
+{
+  "additionalProperties": false,
+  "description": "Response payload for ``PUT /v1/voice/key``.",
+  "properties": {
+    "has_key": {
+      "description": "Whether an ElevenLabs voice API key is currently stored.",
+      "title": "Has Key",
+      "type": "boolean"
+    },
+    "saved": {
+      "description": "Whether the ElevenLabs API key was saved.",
+      "title": "Saved",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "saved",
+    "has_key"
+  ],
+  "title": "VoiceKeySavedResponse",
+  "type": "object"
+}

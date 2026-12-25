@@ -175,6 +175,13 @@ from clio_schemas.vault import (
     VaultErrorPayload,
     VaultIdentity,
 )
+from clio_schemas.voice import (
+    VoiceKeyDeletedResponse,
+    VoiceKeyRequest,
+    VoiceKeySavedResponse,
+    VoiceStatusResponse,
+    VoiceTokenResponse,
+)
 
 __all__ = [
     "A2UIAgentCapabilities",
@@ -334,6 +341,11 @@ __all__ = [
     "VaultErrorCode",
     "VaultErrorPayload",
     "VaultIdentity",
+    "VoiceKeyDeletedResponse",
+    "VoiceKeyRequest",
+    "VoiceKeySavedResponse",
+    "VoiceStatusResponse",
+    "VoiceTokenResponse",
     "WirePreviewComparison",
     "WorkspaceDataClass",
     "WorkspaceGovernancePolicy",

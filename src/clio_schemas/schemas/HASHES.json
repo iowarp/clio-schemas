@@ -47,7 +47,7 @@
     "fleet_client_row.json": "92d5e4ba4ad4a5c948afe83987f610874d32b5d990d594790dd64afe3a8f1b7f",
     "host_storage_locations.json": "9a775d9c88899091e747478984f15a0573cadbc377cea217065578533bbb6e37",
     "identity_evidence.json": "e333287055167d9fe39e6bf23105a242030519dda8d6db207431c2ced17c89e3",
-    "index.json": "b511cd34c300be326bbf6f7673f0ced0a4426298b6312e5f01ed1dbc85af3322",
+    "index.json": "3d462343ebe24288b3fae335de7540045e86a257d74dedac68bc4f51fc30e53f",
     "instrument.json": "cbdc64b639e4ba9ca65f274b17519c20ac4239125e75e2faab34330fd6c944ea",
     "knowledge_graph_snapshot.json": "7a8710a7dad7394324aae98d38b762f2b23a38d767d69148fe92fc28ba4d86f8",
     "knowledge_link.json": "152e5881185f60e71307276d8e48408034ce23dc36c7c5e1316c9508ffe87a8e",
@@ -74,6 +74,11 @@
     "telemetry_timeseries_point.json": "59344c567ec6aa6e263bcad21c7db97a41ceb3f70765163e0a6949d10d957b02",
     "transform_record.json": "40f82754aecd22f2ae74fdaff9783b66fba7580b901e5183e14eb0e63757621d",
     "vault_error_payload.json": "a170f8318c93bb3b30614347c6049745ece138f2947f91015acce888cbde753a",
+    "voice_key_deleted_response.json": "1700362833c27e6ad6d8f01d56c9a5276f5d0ce1e078eafbb698491ea95d52d0",
+    "voice_key_request.json": "fbf40e535fc83e7429eaa8d7881879260d094b741aa671db0341ea00e9067912",
+    "voice_key_saved_response.json": "ce8a0c595cce3822dcaa66f90cb641cdde66b4cbc70c32757e1900cee061b0ea",
+    "voice_status_response.json": "fa29cea89797f97a1f3539ed519e182b70e865de08cb6140142fc11e41230207",
+    "voice_token_response.json": "6f303db0cb0951e1ecfa577724b9485506de881242ee3a2c62a223877993d3a1",
     "wire_preview_comparison.json": "b867e9d4f52591e2f00d3436d1fb1566f7333f861a06df3b4f846462717102cd"
   }
 }

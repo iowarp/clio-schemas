@@ -5689,6 +5689,167 @@
         "provider": "github",
         "message": "Something went wrong."
       }
+    },
+    {
+      "model": "VoiceStatusResponse",
+      "id": "VoiceStatusResponse/has-key-true",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "has_key": true
+      }
+    },
+    {
+      "model": "VoiceStatusResponse",
+      "id": "VoiceStatusResponse/has-key-false",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "has_key": false
+      }
+    },
+    {
+      "model": "VoiceStatusResponse",
+      "id": "VoiceStatusResponse/non-bool-has-key",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "has_key": "true"
+      }
+    },
+    {
+      "model": "VoiceStatusResponse",
+      "id": "VoiceStatusResponse/extra-field",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "has_key": true,
+        "provider": "elevenlabs"
+      }
+    },
+    {
+      "model": "VoiceKeyRequest",
+      "id": "VoiceKeyRequest/valid",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "key": "xi_test_key_placeholder"
+      }
+    },
+    {
+      "model": "VoiceKeyRequest",
+      "id": "VoiceKeyRequest/empty-key",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "key": ""
+      }
+    },
+    {
+      "model": "VoiceKeyRequest",
+      "id": "VoiceKeyRequest/blank-key",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "must not be blank",
+      "payload": {
+        "key": "   "
+      }
+    },
+    {
+      "model": "VoiceKeyRequest",
+      "id": "VoiceKeyRequest/extra-field",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "key": "xi_test_key_placeholder",
+        "extra": true
+      }
+    },
+    {
+      "model": "VoiceKeySavedResponse",
+      "id": "VoiceKeySavedResponse/saved",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "saved": true,
+        "has_key": true
+      }
+    },
+    {
+      "model": "VoiceKeySavedResponse",
+      "id": "VoiceKeySavedResponse/missing-has-key",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "saved": true
+      }
+    },
+    {
+      "model": "VoiceKeyDeletedResponse",
+      "id": "VoiceKeyDeletedResponse/removed",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "removed": true,
+        "has_key": false
+      }
+    },
+    {
+      "model": "VoiceKeyDeletedResponse",
+      "id": "VoiceKeyDeletedResponse/not-present",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "removed": false,
+        "has_key": false
+      }
+    },
+    {
+      "model": "VoiceKeyDeletedResponse",
+      "id": "VoiceKeyDeletedResponse/missing-removed",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "has_key": false
+      }
+    },
+    {
+      "model": "VoiceTokenResponse",
+      "id": "VoiceTokenResponse/valid",
+      "source": "reconstructed",
+      "valid": true,
+      "payload": {
+        "token": "scribe_test_token_placeholder"
+      }
+    },
+    {
+      "model": "VoiceTokenResponse",
+      "id": "VoiceTokenResponse/empty-token",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "token": ""
+      }
+    },
+    {
+      "model": "VoiceTokenResponse",
+      "id": "VoiceTokenResponse/blank-token",
+      "source": "reconstructed",
+      "valid": false,
+      "modelOnly": "must not be blank",
+      "payload": {
+        "token": " \t\n "
+      }
+    },
+    {
+      "model": "VoiceTokenResponse",
+      "id": "VoiceTokenResponse/extra-field",
+      "source": "reconstructed",
+      "valid": false,
+      "payload": {
+        "token": "scribe_test_token_placeholder",
+        "expires_in": 900
+      }
     }
   ]
 }
