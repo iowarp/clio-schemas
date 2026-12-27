@@ -76,6 +76,13 @@ from clio_schemas.vault import (
     SiteTargetStatus,
     VaultErrorPayload,
 )
+from clio_schemas.voice import (
+    VoiceKeyDeletedResponse,
+    VoiceKeyRequest,
+    VoiceKeySavedResponse,
+    VoiceStatusResponse,
+    VoiceTokenResponse,
+)
 
 
 class ClioSchemaBase(BaseModel):
@@ -573,5 +580,10 @@ EXPORTED_MODELS: tuple[type[BaseModel], ...] = (
     TelemetryTimeseriesPoint,
     TransformRecord,
     VaultErrorPayload,
+    VoiceKeyDeletedResponse,
+    VoiceKeyRequest,
+    VoiceKeySavedResponse,
+    VoiceStatusResponse,
+    VoiceTokenResponse,
     WirePreviewComparison,
 )

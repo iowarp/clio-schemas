@@ -154,6 +154,7 @@ export interface KnowledgeLink {
 | `telemetry` | Shared operational telemetry rollup rows (`TelemetrySummary`, `TelemetryTimeseriesPoint`, `ModelUsageRow`, `CapabilityUsageRow`, `FailureHotspotRow`, `FleetClientRow`), storage hygiene status, and side-by-side wire preview comparisons. |
 | `secret_storage` | Secret-storage posture (`SecretStorePosture`), non-secret credential provenance (`CredentialLocationInfo`), swarm sharing state (`CredentialSwarmInfo`), sign-out revocation outcomes (`RevocationOutcome`), and managed secret-storage policy locks (`SecretStoragePolicy`). |
 | `vault` | Token vault and site delegation contracts (`CredentialInfo`, `DelegationPlan`, `PendingDelegationPrompt`, `ReceiveReport`, `Delegation`, `RecallResult`, `SignOutResult`, `VaultErrorPayload`, plus Python-only secret-bearing `Credential`/`Bundle` models and typed `VaultError` exceptions). |
+| `voice` | Browser voice dictation HTTP route contracts (`VoiceStatusResponse`, `VoiceKeyRequest`, `VoiceKeySavedResponse`, `VoiceKeyDeletedResponse`, `VoiceTokenResponse`). |
 
 `clio_schemas.export.EXPORTED_MODELS` lists every model that gets a JSON Schema
 file.

@@ -936,7 +936,7 @@
     },
     "NoticeMessageBlock": {
       "additionalProperties": false,
-      "description": "A service notice recorded in the transcript, e.g. a failed compaction\n(``source: \"compaction_failed\"``). It is never shown to the model. ``code`` is the\ntyped reason; ``trigger`` / ``compaction_id`` tie a compaction notice to its run.",
+      "description": "A service notice recorded in the transcript, e.g. a failed compaction\n(``source: \"compaction_failed\"``) or a model call that stalled\n(``source: \"model_stream_stall\"``). It is never shown to the model. ``code`` is the\ntyped reason; ``trigger`` / ``compaction_id`` tie a compaction notice to its run.",
       "properties": {
         "agent_id": {
           "anyOf": [
@@ -1067,8 +1067,39 @@
     },
     "NoticeMetadata": {
       "additionalProperties": false,
-      "description": "Who produced a notice: an answer hook, and the answer part its revision replaces.",
+      "description": "Who produced a notice and what it records.\n\nAn answer hook's notice names the hook and the answer part its revision replaces.\nA model call that stalled (``source: \"model_stream_stall\"``) carries its typed stall\nrecord: what went quiet, how the call was ended or resent, how many tries it took,\nand how the episode settled. Clients write that row in the person's language from\nthese fields and show them under technical details.",
       "properties": {
+        "action": {
+          "anyOf": [
+            {
+              "enum": [
+                "fail",
+                "resend"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What was done: the call was ended (fail) or sent again.",
+          "title": "Action"
+        },
+        "answered_try": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The try that answered, when settled is answered.",
+          "title": "Answered Try"
+        },
         "hook": {
           "anyOf": [
             {
@@ -1082,6 +1113,166 @@
           "description": "The answer hook that added the notice.",
           "title": "Hook"
         },
+        "limit_s": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The silence limit, in seconds, that ended the call.",
+          "title": "Limit S"
+        },
+        "max_tries": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tries the call gets before the reply stops.",
+          "title": "Max Tries"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The model id of the call.",
+          "title": "Model"
+        },
+        "model_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The model's display name.",
+          "title": "Model Label"
+        },
+        "next_wait_s": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Seconds the resent call waits before its next check.",
+          "title": "Next Wait S"
+        },
+        "phase": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The provider phase that made no progress (stall phase).",
+          "title": "Phase"
+        },
+        "ping_error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Why the liveness ping failed, when it did.",
+          "title": "Ping Error"
+        },
+        "ping_failed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether the provider runtime failed a liveness ping.",
+          "title": "Ping Failed"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The provider id of the stalled model call.",
+          "title": "Provider"
+        },
+        "provider_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The provider's display name.",
+          "title": "Provider Label"
+        },
+        "reasoning_effort": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The reasoning effort the call asked for, if any.",
+          "title": "Reasoning Effort"
+        },
+        "retry_attempt": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The try a resend started.",
+          "title": "Retry Attempt"
+        },
         "revises": {
           "anyOf": [
             {
@@ -1094,6 +1285,70 @@
           "default": null,
           "description": "The answer part a hook's revision replaces.",
           "title": "Revises"
+        },
+        "settled": {
+          "anyOf": [
+            {
+              "enum": [
+                "answered",
+                "closed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How the episode ended: a later try answered, or the turn closed.",
+          "title": "Settled"
+        },
+        "silent_s": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Seconds the call went without output.",
+          "title": "Silent S"
+        },
+        "stall": {
+          "anyOf": [
+            {
+              "enum": [
+                "silent",
+                "runtime_lost",
+                "phase",
+                "resend"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What stalled: the model sent no output (silent), its runtime stopped answering (runtime_lost), a setup or send phase made no progress (phase), or the provider's idle limit made the call be sent again (resend).",
+          "title": "Stall"
+        },
+        "tries": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tries in a row that stalled the same way.",
+          "title": "Tries"
         }
       },
       "title": "NoticeMetadata",
