@@ -1,0 +1,17 @@
+{
+  "additionalProperties": false,
+  "description": "Request payload for ``PUT /v1/voice/key``.",
+  "properties": {
+    "key": {
+      "description": "ElevenLabs API key to verify and store.",
+      "minLength": 1,
+      "title": "Key",
+      "type": "string"
+    }
+  },
+  "required": [
+    "key"
+  ],
+  "title": "VoiceKeyRequest",
+  "type": "object"
+}

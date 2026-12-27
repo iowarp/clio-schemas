@@ -175,6 +175,13 @@ from clio_schemas.vault import (
     VaultErrorPayload,
     VaultIdentity,
 )
+from clio_schemas.voice import (
+    VoiceKeyDeletedResponse,
+    VoiceKeyRequest,
+    VoiceKeySavedResponse,
+    VoiceStatusResponse,
+    VoiceTokenResponse,
+)
 
 __all__ = [
     "A2UIAgentCapabilities",
@@ -334,6 +341,11 @@ __all__ = [
     "VaultErrorCode",
     "VaultErrorPayload",
     "VaultIdentity",
+    "VoiceKeyDeletedResponse",
+    "VoiceKeyRequest",
+    "VoiceKeySavedResponse",
+    "VoiceStatusResponse",
+    "VoiceTokenResponse",
     "WirePreviewComparison",
     "WorkspaceDataClass",
     "WorkspaceGovernancePolicy",
@@ -342,4 +354,4 @@ __all__ = [
 ]
 
 # Exact-pin lockstep versioning (see README "Versioning policy").
-__version__ = "0.9.14"
+__version__ = "0.9.15"
