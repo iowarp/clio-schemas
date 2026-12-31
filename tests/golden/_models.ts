@@ -1341,7 +1341,8 @@ export type RefKind =
   | "evidence_source"
   | "context_frame"
   | "diff"
-  | "plan";
+  | "plan"
+  | "plugin_item";
 /**
  * Revision the message refers to; a string, not a count.
  */
@@ -3519,7 +3520,8 @@ export interface ResourceDelivery {
 }
 /**
  * Something the user pointed the message at: a workspace file, artifact, session,
- * agent run, evidence source, context frame, diff or plan, pinned at one revision.
+ * agent run, evidence source, context frame, diff or plan, pinned at one revision; or a
+ * thing a plugin named (``plugin_item``), whose ``ref_id`` is ``<plugin>/<mention>/<item>``.
  */
 export interface ContextReferenceMessageBlock {
   agent_id?: AgentId16;

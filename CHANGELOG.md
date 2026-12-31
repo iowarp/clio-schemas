@@ -9,6 +9,8 @@ stall notice that carries these fields, so ship a writer only behind readers tha
 
 ### Added
 
+- `ContextReferenceMessageBlock.ref_kind` has `plugin_item`: a thing a plugin named with `@`,
+  such as a flow. Its `ref_id` is `<plugin>/<mention>/<item>`.
 - `InjectionMetadata.behaviors`: the plugins' behaviors that gave the agent the text of an
   injection, each an `InjectionBehavior` with `id`, `title` and `plugin`.
 - `NoticeMetadata.by` and `NoticeMetadata.reason`: which behaviors a `hook_*` notice is about,

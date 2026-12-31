@@ -377,12 +377,14 @@ ContextReferenceKind = Literal[
     "context_frame",
     "diff",
     "plan",
+    "plugin_item",
 ]
 
 
 class ContextReferenceMessageBlock(_ClosedBlock):
     """Something the user pointed the message at: a workspace file, artifact, session,
-    agent run, evidence source, context frame, diff or plan, pinned at one revision."""
+    agent run, evidence source, context frame, diff or plan, pinned at one revision; or a
+    thing a plugin named (``plugin_item``), whose ``ref_id`` is ``<plugin>/<mention>/<item>``."""
 
     type: Literal["context_reference"]
     ref_kind: ContextReferenceKind

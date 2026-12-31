@@ -431,7 +431,7 @@
     },
     "ContextReferenceMessageBlock": {
       "additionalProperties": false,
-      "description": "Something the user pointed the message at: a workspace file, artifact, session,\nagent run, evidence source, context frame, diff or plan, pinned at one revision.",
+      "description": "Something the user pointed the message at: a workspace file, artifact, session,\nagent run, evidence source, context frame, diff or plan, pinned at one revision; or a\nthing a plugin named (``plugin_item``), whose ``ref_id`` is ``<plugin>/<mention>/<item>``.",
       "properties": {
         "agent_id": {
           "anyOf": [
@@ -491,7 +491,8 @@
             "evidence_source",
             "context_frame",
             "diff",
-            "plan"
+            "plan",
+            "plugin_item"
           ],
           "title": "Ref Kind",
           "type": "string"
