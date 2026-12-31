@@ -15,6 +15,7 @@ export type {
   ContextReferenceMessageBlock,
   DiffMessageBlock,
   ErrorMessageBlock,
+  InjectionBehavior,
   InjectionMessageBlock,
   InjectionMetadata,
   MessageBlock,

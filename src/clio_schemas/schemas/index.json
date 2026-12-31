@@ -3781,6 +3781,34 @@
       "title": "ImageSelection",
       "type": "object"
     },
+    "InjectionBehavior": {
+      "additionalProperties": false,
+      "description": "A behavior of a plugin (a hook) that gave the agent text, as a person knows it.",
+      "properties": {
+        "id": {
+          "description": "``<plugin>.<name>``, or the id of an entry of the person's ``hooks.json``.",
+          "title": "Id",
+          "type": "string"
+        },
+        "plugin": {
+          "default": "",
+          "description": "The plugin's id; empty for an entry of ``hooks.json``.",
+          "title": "Plugin",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "description": "Its author's title; empty: it has none.",
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "InjectionBehavior",
+      "type": "object"
+    },
     "InjectionMessageBlock": {
       "additionalProperties": false,
       "description": "Data the harness (CLIO) gave the agent: a plan reminder, the todo list, a path\nsuggestion, a saved oversize result, a hook's effect. ``source`` names what it is;\n``text`` is exactly what the agent got; ``call_id`` ties a note to its tool call.\n\n``source: \"summarization\"`` is a compaction's record: ``text`` is the summary the\nagent continues from, ``trigger`` says who asked for it (``auto`` or ``manual``)\nand ``compaction_id`` names that compaction; ``metadata`` lists the messages it\nsummarized and kept, and the system prompt in force. ``variants_id`` / ``try_index``\nmean the block belongs to that variant try's tab (e.g. Refine advice given inside a\ntry).",
@@ -3939,8 +3967,24 @@
     },
     "InjectionMetadata": {
       "additionalProperties": false,
-      "description": "What a compaction's record (``source: \"summarization\"``) stands for: the messages\nit summarized, the messages kept verbatim beside it, and the system prompt in force.",
+      "description": "What a compaction's record (``source: \"summarization\"``) stands for: the messages\nit summarized, the messages kept verbatim beside it, and the system prompt in force.\nOf what a plugin's behaviors did (``source: \"hook\"``): who they are.",
       "properties": {
+        "behaviors": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/InjectionBehavior"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The behaviors that gave the text, in order: several can be joined in one.",
+          "title": "Behaviors"
+        },
         "compacted_message_ids": {
           "anyOf": [
             {
@@ -5086,7 +5130,7 @@
     },
     "NoticeMetadata": {
       "additionalProperties": false,
-      "description": "Who produced a notice and what it records.\n\nAn answer hook's notice names the hook and the answer part its revision replaces.\nA model call that stalled (``source: \"model_stream_stall\"``) carries its typed stall\nrecord: what went quiet, how the call was ended or resent, how many tries it took,\nand how the episode settled. Clients write that row in the person's language from\nthese fields and show them under technical details.",
+      "description": "Who produced a notice and what it records.\n\nAn answer hook's notice names the hook and the answer part its revision replaces.\nA model call that stalled (``source: \"model_stream_stall\"``) carries its typed stall\nrecord: what went quiet, how the call was ended or resent, how many tries it took,\nand how the episode settled. Clients write that row in the person's language from\nthese fields and show them under technical details. What a plugin's behavior did to a\nturn (``hook_prompt_changed``, ``hook_prompt_answered``, ``hook_turn_finished``,\n``hook_follow_up``, ``hook_model_again``) says who did it and their reason.",
       "properties": {
         "action": {
           "anyOf": [
@@ -5118,6 +5162,22 @@
           "default": null,
           "description": "The try that answered, when settled is answered.",
           "title": "Answered Try"
+        },
+        "by": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The plugins' behaviors a ``hook_*`` notice is about, by the names a person knows.",
+          "title": "By"
         },
         "hook": {
           "anyOf": [
@@ -5264,6 +5324,19 @@
           "default": null,
           "description": "The provider's display name.",
           "title": "Provider Label"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What that behavior said of it, in its author's words.",
+          "title": "Reason"
         },
         "reasoning_effort": {
           "anyOf": [

@@ -9,6 +9,10 @@ stall notice that carries these fields, so ship a writer only behind readers tha
 
 ### Added
 
+- `InjectionMetadata.behaviors`: the plugins' behaviors that gave the agent the text of an
+  injection, each an `InjectionBehavior` with `id`, `title` and `plugin`.
+- `NoticeMetadata.by` and `NoticeMetadata.reason`: which behaviors a `hook_*` notice is about,
+  and what one said of it.
 - `NoticeMetadata` declares the stall record of a `model_stream_stall` notice:
   `provider`, `stall` (silent / runtime_lost / phase / resend), `action` (fail /
   resend), `phase`, `tries`, `max_tries`, `retry_attempt`, `settled` (answered /

@@ -199,9 +199,24 @@ class RoutingMessageBlock(_ClosedBlock):
     detail: str | None = None
 
 
+class InjectionBehavior(BaseModel):
+    """A behavior of a plugin (a hook) that gave the agent text, as a person knows it."""
+
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+
+    id: str = Field(
+        description="``<plugin>.<name>``, or the id of an entry of the person's ``hooks.json``."
+    )
+    title: str = Field(default="", description="Its author's title; empty: it has none.")
+    plugin: str = Field(
+        default="", description="The plugin's id; empty for an entry of ``hooks.json``."
+    )
+
+
 class InjectionMetadata(BaseModel):
     """What a compaction's record (``source: "summarization"``) stands for: the messages
-    it summarized, the messages kept verbatim beside it, and the system prompt in force."""
+    it summarized, the messages kept verbatim beside it, and the system prompt in force.
+    Of what a plugin's behaviors did (``source: "hook"``): who they are."""
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
 
@@ -221,6 +236,10 @@ class InjectionMetadata(BaseModel):
             "The system prompt in force when the compaction ran. Absent when the agent "
             "has not recorded one, e.g. a manual compaction just after a restart."
         ),
+    )
+    behaviors: list[InjectionBehavior] | None = Field(
+        default=None,
+        description="The behaviors that gave the text, in order: several can be joined in one.",
     )
 
 
@@ -260,7 +279,9 @@ class NoticeMetadata(BaseModel):
     A model call that stalled (``source: "model_stream_stall"``) carries its typed stall
     record: what went quiet, how the call was ended or resent, how many tries it took,
     and how the episode settled. Clients write that row in the person's language from
-    these fields and show them under technical details.
+    these fields and show them under technical details. What a plugin's behavior did to a
+    turn (``hook_prompt_changed``, ``hook_prompt_answered``, ``hook_turn_finished``,
+    ``hook_follow_up``, ``hook_model_again``) says who did it and their reason.
     """
 
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
@@ -268,6 +289,15 @@ class NoticeMetadata(BaseModel):
     hook: str | None = Field(default=None, description="The answer hook that added the notice.")
     revises: str | None = Field(
         default=None, description="The answer part a hook's revision replaces."
+    )
+    by: list[str] | None = Field(
+        default=None,
+        description=(
+            "The plugins' behaviors a ``hook_*`` notice is about, by the names a person knows."
+        ),
+    )
+    reason: str | None = Field(
+        default=None, description="What that behavior said of it, in its author's words."
     )
     provider: str | None = Field(
         default=None, description="The provider id of the stalled model call."
