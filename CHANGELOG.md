@@ -39,6 +39,14 @@ stall notice that carries these fields, so ship a writer only behind readers tha
 - `PolicyEnvelope.signature`: nothing wrote or checked one. 0.9.14 and older wrote the empty
   key in every envelope, and the model ignores it, so a deployed envelope keeps loading. The
   key was never part of what `sha256` covers.
+- Every other setting of a policy profile that nothing enforced: `workspace`, `academic`,
+  `models.by_classification`, `telemetry.max_tier`, `telemetry.product_metrics`,
+  `telemetry.domain_metrics`, `provenance.agentic.allow_dev_factory`,
+  `provenance.agentic.native.path`, `provenance.agentic.flowcept.privacy_tier`,
+  `provenance.agentic.flowcept.settings_path` and `provenance.artifacts.cmf`, with the models
+  `WorkspaceGovernancePolicy`, `AcademicDisclosurePolicy`, `CmfProviderSettings` and the type
+  `WorkspaceDataClass`. As with `rollout`, a deployed profile that carries them keeps loading,
+  and they stay part of what `sha256` covers.
 
 ## [0.9.14] - 2026-12-19
 

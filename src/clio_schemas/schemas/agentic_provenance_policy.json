@@ -2,26 +2,8 @@
   "$defs": {
     "FlowceptStoreSettings": {
       "additionalProperties": false,
-      "description": "Privacy tier and write-ahead spool settings for the Flowcept execution provenance store.",
+      "description": "Write-ahead spool limit for the Flowcept execution provenance store.",
       "properties": {
-        "privacy_tier": {
-          "default": "metadata",
-          "description": "Configured privacy tier for Flowcept execution provenance exports.",
-          "enum": [
-            "off",
-            "metadata",
-            "redacted",
-            "full"
-          ],
-          "title": "Privacy Tier",
-          "type": "string"
-        },
-        "settings_path": {
-          "default": "",
-          "description": "Path to Flowcept settings YAML; empty uses the default Flowcept config.",
-          "title": "Settings Path",
-          "type": "string"
-        },
         "spool_max_mb": {
           "default": 256,
           "description": "Maximum size in MiB for the bounded non-queryable Flowcept write-ahead spool.",
@@ -51,12 +33,6 @@
           "title": "Max Total Mb",
           "type": "integer"
         },
-        "path": {
-          "default": "",
-          "description": "Directory for native semantic trace files; empty uses the default state traces folder.",
-          "title": "Path",
-          "type": "string"
-        },
         "retention_days": {
           "default": 30,
           "description": "Maximum age in days before rotated trace segments are pruned.",
@@ -72,12 +48,6 @@
   "additionalProperties": false,
   "description": "Exclusive execution provenance store selection and remote privacy cap.",
   "properties": {
-    "allow_dev_factory": {
-      "default": false,
-      "description": "Whether the SDK/test-only Python trace callback hook is allowed; always false when a managed policy is active.",
-      "title": "Allow Dev Factory",
-      "type": "boolean"
-    },
     "flowcept": {
       "$ref": "#/$defs/FlowceptStoreSettings",
       "description": "Settings active when store is flowcept."

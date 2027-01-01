@@ -6,6 +6,5 @@
  */
 
 export type {
-  ArtifactProvenancePolicy,
-  CmfProviderSettings
+  ArtifactProvenancePolicy
 } from "./_models";

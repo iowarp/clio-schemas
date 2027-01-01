@@ -159,7 +159,7 @@
     },
     {
       "id": "every-removed-value-set",
-      "source": "clio-agent:PolicyFactory.compile_bundle with rollout values; enrollment_url, signature and source set by hand",
+      "source": "clio-agent:PolicyFactory.compile_bundle with every removed setting set; rollout, enrollment_url, signature and source set by hand",
       "reads_as": "system_file",
       "payload": {
         "schema_id": "clio.policy_profile.v1",
@@ -176,16 +176,16 @@
             "agentic": {
               "store": "native",
               "max_remote_tier": "metadata",
-              "allow_dev_factory": false,
+              "allow_dev_factory": true,
               "native": {
-                "path": "",
+                "path": "/srv/t",
                 "max_segment_mb": 50,
                 "max_total_mb": 1024,
                 "retention_days": 30
               },
               "flowcept": {
-                "privacy_tier": "metadata",
-                "settings_path": "",
+                "privacy_tier": "full",
+                "settings_path": "/srv/f.yaml",
                 "spool_max_mb": 256
               }
             },
@@ -193,9 +193,9 @@
               "provider": "native",
               "max_remote_tier": "redacted",
               "cmf": {
-                "privacy_tier": "redacted",
-                "server_url": "",
-                "pipeline_name": "clio-agent"
+                "privacy_tier": "full",
+                "server_url": "https://cmf.example.edu",
+                "pipeline_name": "lab"
               }
             }
           },
@@ -208,9 +208,9 @@
             ],
             "collector_url": "",
             "allow_external_collectors": false,
-            "max_tier": "metadata",
-            "product_metrics": true,
-            "domain_metrics": true,
+            "max_tier": "off",
+            "product_metrics": false,
+            "domain_metrics": false,
             "identity_mode": "pseudonymous_cohort",
             "org_unit": "",
             "spool": {
@@ -225,14 +225,16 @@
               "openai",
               "anthropic"
             ],
-            "by_classification": {}
+            "by_classification": {
+              "confidential": [
+                "openai"
+              ]
+            }
           },
           "workspace": {
-            "require_data_classification": false,
-            "default_classification": "public",
+            "require_data_classification": true,
+            "default_classification": "confidential",
             "allowed_classifications": [
-              "public",
-              "restricted_research",
               "confidential"
             ]
           },
@@ -248,6 +250,9 @@
               "max_remote_grant_ttl_s": null
             }
           },
+          "academic": {
+            "disclosure_footer": true
+          },
           "rollout": {
             "ring_required": "pilot",
             "canary_percent": 10,
@@ -255,15 +260,11 @@
             "cohort_overrides": {
               "physics": "canary"
             }
-          },
-          "academic": {
-            "disclosure_footer": false
           }
         },
         "source": "hub_enrollment",
-        "issued_at": "2027-01-01T12:31:23.985172+00:00",
-        "sha256": "916c1d54bfe12613f727ba014d3d65f61d194bb3c89b435b8e0e10c13871fa93",
-        "signature": "c2lnbmVkIGJ5IGhhbmQ=",
+        "issued_at": "2027-01-01T20:48:07.643761+00:00",
+        "sha256": "cff2f5f745781232372604f66496ad124e0ba573133a571d24925a746809b9b3",
         "locked": {
           "provenance.agentic.store": "native",
           "provenance.agentic.max_remote_tier": "metadata",
@@ -271,7 +272,7 @@
           "provenance.artifacts.provider": "native",
           "provenance.artifacts.max_remote_tier": "redacted",
           "telemetry.enabled": true,
-          "telemetry.max_tier": "metadata",
+          "telemetry.max_tier": "off",
           "telemetry.signals": [
             "metrics",
             "traces",
@@ -285,11 +286,13 @@
             "copilot",
             "openai",
             "anthropic"
-          ]
+          ],
+          "workspace.require_data_classification": true
         },
         "defaults": {
           "secrets.mode": "os_preferred",
           "secrets.require_revoke_on_signout": true,
+          "academic.disclosure_footer": true,
           "provenance.agentic.native.max_segment_mb": 50,
           "provenance.agentic.native.max_total_mb": 1024,
           "provenance.agentic.native.retention_days": 30,
@@ -310,9 +313,11 @@
           "telemetry.allow_external_collectors": "Managed by organization policy",
           "telemetry.identity_mode": "Managed by organization policy",
           "models.require_approved_providers": "Managed by organization policy",
-          "models.allowed_providers": "Managed by organization policy"
+          "models.allowed_providers": "Managed by organization policy",
+          "workspace.require_data_classification": "Managed by organization policy"
         },
-        "enrollment_url": "https://hub.example.edu"
+        "enrollment_url": "https://hub.example.edu",
+        "signature": "c2lnbmVkIGJ5IGhhbmQ="
       }
     }
   ]

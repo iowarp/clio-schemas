@@ -71,12 +71,10 @@ from clio_schemas.models import (
 from clio_schemas.policy_profile import (
     POLICY_PROFILE_SCHEMA_ID,
     PRIVACY_TIER_RANK,
-    AcademicDisclosurePolicy,
     AgenticProvenancePolicy,
     AgenticProvenanceStore,
     ArtifactProvenancePolicy,
     ArtifactProvenanceProvider,
-    CmfProviderSettings,
     ConfigSource,
     FlowceptStoreSettings,
     IdentityMode,
@@ -92,8 +90,6 @@ from clio_schemas.policy_profile import (
     TelemetryPolicy,
     TelemetryPrivacyTier,
     TelemetrySpoolPolicy,
-    WorkspaceDataClass,
-    WorkspaceGovernancePolicy,
 )
 from clio_schemas.secret_storage import (
     CredentialLocationInfo,
@@ -191,7 +187,6 @@ __all__ = [
     "A2UIGenericError",
     "A2UIServerMessage",
     "A2UIValidationError",
-    "AcademicDisclosurePolicy",
     "AcceptedParameter",
     "AgentRole",
     "AgenticProvenancePolicy",
@@ -213,7 +208,6 @@ __all__ = [
     "CatalogFile",
     "CatalogSidecar",
     "ClioSchemaBase",
-    "CmfProviderSettings",
     "ConfigSource",
     "ConsentRequired",
     "Credential",
@@ -345,8 +339,6 @@ __all__ = [
     "VoiceStatusResponse",
     "VoiceTokenResponse",
     "WirePreviewComparison",
-    "WorkspaceDataClass",
-    "WorkspaceGovernancePolicy",
     "__version__",
     "new_artifact_id",
 ]

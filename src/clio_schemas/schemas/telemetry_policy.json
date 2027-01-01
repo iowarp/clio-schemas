@@ -24,7 +24,7 @@
     }
   },
   "additionalProperties": false,
-  "description": "Plane B operational and capability telemetry policy (top-level telemetry.*).\n\nContent (prompts, results, paths, arguments, files) can never enter telemetry:\n``max_tier`` is restricted by schema construction to ``off`` or ``metadata``.",
+  "description": "Plane B operational and capability telemetry policy (top-level telemetry.*).\n\nContent (prompts, results, paths, arguments, files) never enters telemetry, whatever a\npolicy says, so there is no setting for it.",
   "properties": {
     "allow_external_collectors": {
       "default": false,
@@ -37,12 +37,6 @@
       "description": "Institution-owned OTLP/HTTP collector base URL.",
       "title": "Collector Url",
       "type": "string"
-    },
-    "domain_metrics": {
-      "default": true,
-      "description": "Whether to emit domain capability telemetry (tools, viewers, skills, compute adapters).",
-      "title": "Domain Metrics",
-      "type": "boolean"
     },
     "enabled": {
       "default": false,
@@ -61,27 +55,11 @@
       "title": "Identity Mode",
       "type": "string"
     },
-    "max_tier": {
-      "default": "metadata",
-      "description": "Hard privacy ceiling for operational telemetry; content is never allowed.",
-      "enum": [
-        "off",
-        "metadata"
-      ],
-      "title": "Max Tier",
-      "type": "string"
-    },
     "org_unit": {
       "default": "",
       "description": "Optional organizational unit or pilot cohort label attached to telemetry.",
       "title": "Org Unit",
       "type": "string"
-    },
-    "product_metrics": {
-      "default": true,
-      "description": "Whether to emit product telemetry (cost, tokens, latency, reliability, host health).",
-      "title": "Product Metrics",
-      "type": "boolean"
     },
     "signals": {
       "description": "OTLP signal types to export; sites running Flowcept may omit traces to avoid duplicate step spans.",

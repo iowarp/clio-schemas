@@ -4694,16 +4694,12 @@
       "payload": {
         "store": "native",
         "max_remote_tier": "metadata",
-        "allow_dev_factory": false,
         "native": {
-          "path": "",
           "max_segment_mb": 50,
           "max_total_mb": 1024,
           "retention_days": 30
         },
         "flowcept": {
-          "privacy_tier": "metadata",
-          "settings_path": "",
           "spool_max_mb": 256
         }
       }
@@ -4715,12 +4711,7 @@
       "valid": true,
       "payload": {
         "provider": "native",
-        "max_remote_tier": "redacted",
-        "cmf": {
-          "privacy_tier": "redacted",
-          "server_url": "",
-          "pipeline_name": "clio-agent"
-        }
+        "max_remote_tier": "redacted"
       }
     },
     {
@@ -4737,9 +4728,6 @@
         ],
         "collector_url": "https://hub.example.edu/v1/otel",
         "allow_external_collectors": false,
-        "max_tier": "metadata",
-        "product_metrics": true,
-        "domain_metrics": true,
         "identity_mode": "pseudonymous_cohort",
         "org_unit": "hpc-pilot",
         "spool": {
@@ -4766,27 +4754,18 @@
           "agentic": {
             "store": "native",
             "max_remote_tier": "metadata",
-            "allow_dev_factory": false,
             "native": {
-              "path": "",
               "max_segment_mb": 50,
               "max_total_mb": 1024,
               "retention_days": 30
             },
             "flowcept": {
-              "privacy_tier": "metadata",
-              "settings_path": "",
               "spool_max_mb": 256
             }
           },
           "artifacts": {
             "provider": "native",
-            "max_remote_tier": "redacted",
-            "cmf": {
-              "privacy_tier": "redacted",
-              "server_url": "",
-              "pipeline_name": "clio-agent"
-            }
+            "max_remote_tier": "redacted"
           }
         },
         "telemetry": {
@@ -4798,9 +4777,6 @@
           ],
           "collector_url": "https://hub.example.edu/v1/otel",
           "allow_external_collectors": false,
-          "max_tier": "metadata",
-          "product_metrics": true,
-          "domain_metrics": true,
           "identity_mode": "pseudonymous_cohort",
           "org_unit": "hpc-pilot",
           "spool": {
@@ -4810,17 +4786,7 @@
         },
         "models": {
           "require_approved_providers": false,
-          "allowed_providers": [],
-          "by_classification": {}
-        },
-        "workspace": {
-          "require_data_classification": false,
-          "default_classification": "public",
-          "allowed_classifications": [
-            "public",
-            "restricted_research",
-            "confidential"
-          ]
+          "allowed_providers": []
         },
         "security": {
           "sandbox_required": true,
@@ -4833,9 +4799,6 @@
             "allow_remote_grant_forwarding": true,
             "max_remote_grant_ttl_s": 14400
           }
-        },
-        "academic": {
-          "disclosure_footer": true
         }
       }
     },
@@ -4859,27 +4822,18 @@
             "agentic": {
               "store": "native",
               "max_remote_tier": "metadata",
-              "allow_dev_factory": false,
               "native": {
-                "path": "",
                 "max_segment_mb": 50,
                 "max_total_mb": 1024,
                 "retention_days": 30
               },
               "flowcept": {
-                "privacy_tier": "metadata",
-                "settings_path": "",
                 "spool_max_mb": 256
               }
             },
             "artifacts": {
               "provider": "native",
-              "max_remote_tier": "redacted",
-              "cmf": {
-                "privacy_tier": "redacted",
-                "server_url": "",
-                "pipeline_name": "clio-agent"
-              }
+              "max_remote_tier": "redacted"
             }
           },
           "telemetry": {
@@ -4891,9 +4845,6 @@
             ],
             "collector_url": "https://hub.example.edu/v1/otel",
             "allow_external_collectors": false,
-            "max_tier": "metadata",
-            "product_metrics": true,
-            "domain_metrics": true,
             "identity_mode": "pseudonymous_cohort",
             "org_unit": "hpc-pilot",
             "spool": {
@@ -4903,17 +4854,7 @@
           },
           "models": {
             "require_approved_providers": false,
-            "allowed_providers": [],
-            "by_classification": {}
-          },
-          "workspace": {
-            "require_data_classification": false,
-            "default_classification": "public",
-            "allowed_classifications": [
-              "public",
-              "restricted_research",
-              "confidential"
-            ]
+            "allowed_providers": []
           },
           "security": {
             "sandbox_required": true,
@@ -4926,9 +4867,6 @@
               "allow_remote_grant_forwarding": true,
               "max_remote_grant_ttl_s": 14400
             }
-          },
-          "academic": {
-            "disclosure_footer": true
           }
         },
         "source": "system_file",

@@ -8,6 +8,7 @@ constructive ``metadata`` tier so content can never enter telemetry).
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Any, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -22,7 +23,6 @@ PrivacyTier = Literal["off", "metadata", "redacted", "full"]
 TelemetryPrivacyTier = Literal["off", "metadata"]
 OtelSignal = Literal["metrics", "traces", "logs"]
 IdentityMode = Literal["anonymous", "pseudonymous_cohort", "attributed"]
-WorkspaceDataClass = Literal["public", "restricted_research", "confidential"]
 PolicyDeliverySource = Literal["os_mdm", "system_file", "bundle"]
 ConfigSource = Literal[
     "managed",
@@ -41,6 +41,36 @@ PRIVACY_TIER_RANK: dict[PrivacyTier, int] = {
 }
 
 
+#: Settings of a profile that nothing enforced, by their path. A deployed file may carry them.
+_REMOVED_SETTINGS = (
+    "org_id_patterns",
+    "privacy.org_id_patterns",
+    "rollout",
+    "workspace",
+    "academic",
+    "models.by_classification",
+    "telemetry.max_tier",
+    "telemetry.product_metrics",
+    "telemetry.domain_metrics",
+    "provenance.agentic.allow_dev_factory",
+    "provenance.agentic.native.path",
+    "provenance.agentic.flowcept.privacy_tier",
+    "provenance.agentic.flowcept.settings_path",
+    "provenance.artifacts.cmf",
+)
+
+
+def _without(value: dict[str, Any], path: Sequence[str]) -> dict[str, Any]:
+    """``value`` without the key at ``path``; the given document is not changed."""
+    key, *rest = path
+    if key not in value:
+        return value
+    if not rest:
+        return {name: held for name, held in value.items() if name != key}
+    inner = value[key]
+    return {**value, key: _without(inner, rest)} if isinstance(inner, dict) else value
+
+
 class _PolicyContract(BaseModel):
     """Immutable wire record rejecting unknown keys and implicit coercion."""
 
@@ -50,12 +80,6 @@ class _PolicyContract(BaseModel):
 class NativeStoreSettings(_PolicyContract):
     """Rotation and retention limits for the local native execution provenance store."""
 
-    path: str = Field(
-        default="",
-        description=(
-            "Directory for native semantic trace files; empty uses the default state traces folder."
-        ),
-    )
     max_segment_mb: int = Field(
         default=50,
         ge=1,
@@ -74,16 +98,8 @@ class NativeStoreSettings(_PolicyContract):
 
 
 class FlowceptStoreSettings(_PolicyContract):
-    """Privacy tier and write-ahead spool settings for the Flowcept execution provenance store."""
+    """Write-ahead spool limit for the Flowcept execution provenance store."""
 
-    privacy_tier: PrivacyTier = Field(
-        default="metadata",
-        description="Configured privacy tier for Flowcept execution provenance exports.",
-    )
-    settings_path: str = Field(
-        default="",
-        description="Path to Flowcept settings YAML; empty uses the default Flowcept config.",
-    )
     spool_max_mb: int = Field(
         default=256,
         ge=1,
@@ -104,13 +120,6 @@ class AgenticProvenancePolicy(_PolicyContract):
         default="metadata",
         description="Upper privacy-tier cap enforced on remote execution provenance sinks.",
     )
-    allow_dev_factory: bool = Field(
-        default=False,
-        description=(
-            "Whether the SDK/test-only Python trace callback hook is allowed; "
-            "always false when a managed policy is active."
-        ),
-    )
     native: NativeStoreSettings = Field(
         default_factory=NativeStoreSettings,
         description="Settings active when store is native.",
@@ -118,26 +127,6 @@ class AgenticProvenancePolicy(_PolicyContract):
     flowcept: FlowceptStoreSettings = Field(
         default_factory=FlowceptStoreSettings,
         description="Settings active when store is flowcept.",
-    )
-
-
-class CmfProviderSettings(_PolicyContract):
-    """Connection and privacy tier settings for the CMF artifact lineage provider."""
-
-    privacy_tier: PrivacyTier = Field(
-        default="redacted",
-        description=(
-            "Privacy tier applied to string metadata exported to CMF; sha256 hashes stay intact."
-        ),
-    )
-    server_url: str = Field(
-        default="",
-        description="CMF server URL when using remote CMF artifact lineage.",
-    )
-    pipeline_name: str = Field(
-        default="clio-agent",
-        min_length=1,
-        description="Pipeline name registered with CMF.",
     )
 
 
@@ -151,10 +140,6 @@ class ArtifactProvenancePolicy(_PolicyContract):
     max_remote_tier: PrivacyTier = Field(
         default="redacted",
         description="Upper privacy-tier cap enforced on remote artifact lineage exports.",
-    )
-    cmf: CmfProviderSettings = Field(
-        default_factory=CmfProviderSettings,
-        description="Settings active when provider is cmf.",
     )
 
 
@@ -189,8 +174,8 @@ class TelemetrySpoolPolicy(_PolicyContract):
 class TelemetryPolicy(_PolicyContract):
     """Plane B operational and capability telemetry policy (top-level telemetry.*).
 
-    Content (prompts, results, paths, arguments, files) can never enter telemetry:
-    ``max_tier`` is restricted by schema construction to ``off`` or ``metadata``.
+    Content (prompts, results, paths, arguments, files) never enters telemetry, whatever a
+    policy says, so there is no setting for it.
     """
 
     enabled: bool = Field(
@@ -212,23 +197,6 @@ class TelemetryPolicy(_PolicyContract):
         default=False,
         description=(
             "Whether telemetry may be sent outside the institution-configured collector endpoint."
-        ),
-    )
-    max_tier: TelemetryPrivacyTier = Field(
-        default="metadata",
-        description="Hard privacy ceiling for operational telemetry; content is never allowed.",
-    )
-    product_metrics: bool = Field(
-        default=True,
-        description=(
-            "Whether to emit product telemetry (cost, tokens, latency, reliability, host health)."
-        ),
-    )
-    domain_metrics: bool = Field(
-        default=True,
-        description=(
-            "Whether to emit domain capability telemetry "
-            "(tools, viewers, skills, compute adapters)."
         ),
     )
     identity_mode: IdentityMode = Field(
@@ -253,7 +221,7 @@ class TelemetryPolicy(_PolicyContract):
 
 
 class ModelGovernancePolicy(_PolicyContract):
-    """Approved model provider and per-classification model rules."""
+    """Approved model providers."""
 
     require_approved_providers: bool = Field(
         default=False,
@@ -267,27 +235,6 @@ class ModelGovernancePolicy(_PolicyContract):
             "Explicit list of approved CLIO model provider IDs; required at compile time "
             "when require_approved_providers is true."
         ),
-    )
-    by_classification: dict[WorkspaceDataClass, list[str]] = Field(
-        default_factory=dict,
-        description="Optional per-data-classification subset of approved model provider IDs.",
-    )
-
-
-class WorkspaceGovernancePolicy(_PolicyContract):
-    """Workspace data classification requirements."""
-
-    require_data_classification: bool = Field(
-        default=False,
-        description="When true, workspaces must declare a data classification before model use.",
-    )
-    default_classification: WorkspaceDataClass = Field(
-        default="public",
-        description="Default workspace data classification when none is set.",
-    )
-    allowed_classifications: list[WorkspaceDataClass] = Field(
-        default_factory=lambda: ["public", "restricted_research", "confidential"],
-        description="Workspace data classifications permitted under this policy.",
     )
 
 
@@ -305,17 +252,6 @@ class SecurityGovernancePolicy(_PolicyContract):
     secret_storage: SecretStoragePolicy = Field(
         default_factory=SecretStoragePolicy,
         description="Managed constraints on how CLIO stores and revokes user credentials.",
-    )
-
-
-class AcademicDisclosurePolicy(_PolicyContract):
-    """Academic attribution and provenance disclosure settings."""
-
-    disclosure_footer: bool = Field(
-        default=False,
-        description=(
-            "When true, session and artifact exports offer an AI and provenance disclosure block."
-        ),
     )
 
 
@@ -366,42 +302,27 @@ class PolicyProfile(_PolicyContract):
     )
     models: ModelGovernancePolicy = Field(
         default_factory=ModelGovernancePolicy,
-        description="Approved model provider and data-classification rules.",
-    )
-    workspace: WorkspaceGovernancePolicy = Field(
-        default_factory=WorkspaceGovernancePolicy,
-        description="Workspace data classification requirements.",
+        description="Approved model providers.",
     )
     security: SecurityGovernancePolicy = Field(
         default_factory=SecurityGovernancePolicy,
         description="OS sandbox and hook enforcement rules.",
     )
-    academic: AcademicDisclosurePolicy = Field(
-        default_factory=AcademicDisclosurePolicy,
-        description="Academic attribution and provenance disclosure settings.",
-    )
 
     @model_validator(mode="before")
     @classmethod
     def _ignore_removed_keys(cls, value: Any) -> Any:
-        """Ignore ``org_id_patterns`` and ``rollout`` so existing policy files keep loading.
+        """Ignore settings a profile no longer has, so existing policy files keep loading.
 
-        Releases up to 0.9.14 wrote ``rollout`` in every compiled profile, so the digest of a
-        deployed envelope covers it: check that digest over the document, not this model.
+        Releases up to 0.9.14 wrote all of them in every compiled profile, so the digest of a
+        deployed envelope covers them: check that digest over the document, not this model.
         """
         if not isinstance(value, dict):
             return value
-        cleaned = dict(value)
-        cleaned.pop("org_id_patterns", None)
-        cleaned.pop("rollout", None)
-        privacy = cleaned.get("privacy")
-        if isinstance(privacy, dict):
-            remaining = {k: v for k, v in privacy.items() if k != "org_id_patterns"}
-            if not remaining:
-                cleaned.pop("privacy", None)
-            else:
-                cleaned["privacy"] = remaining
-        return cleaned
+        for path in _REMOVED_SETTINGS:
+            value = _without(value, path.split("."))
+        privacy = value.get("privacy")
+        return _without(value, ["privacy"]) if privacy == {} else value
 
 
 class PolicyEnvelope(_PolicyContract):

@@ -6,10 +6,8 @@
  */
 
 export type {
-  AcademicDisclosurePolicy,
   AgenticProvenancePolicy,
   ArtifactProvenancePolicy,
-  CmfProviderSettings,
   FlowceptStoreSettings,
   ModelGovernancePolicy,
   NativeStoreSettings,
@@ -18,6 +16,5 @@ export type {
   SecretStoragePolicy,
   SecurityGovernancePolicy,
   TelemetryPolicy,
-  TelemetrySpoolPolicy,
-  WorkspaceGovernancePolicy
+  TelemetrySpoolPolicy
 } from "./_models";
