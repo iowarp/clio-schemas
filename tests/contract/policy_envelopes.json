@@ -158,8 +158,8 @@
       }
     },
     {
-      "id": "rollout-set-and-hub-enrollment-source",
-      "source": "clio-agent:PolicyFactory.compile_bundle with rollout values; enrollment_url and source set by hand",
+      "id": "every-removed-value-set",
+      "source": "clio-agent:PolicyFactory.compile_bundle with rollout values; enrollment_url, signature and source set by hand",
       "reads_as": "system_file",
       "payload": {
         "schema_id": "clio.policy_profile.v1",
@@ -263,7 +263,7 @@
         "source": "hub_enrollment",
         "issued_at": "2027-01-01T12:31:23.985172+00:00",
         "sha256": "916c1d54bfe12613f727ba014d3d65f61d194bb3c89b435b8e0e10c13871fa93",
-        "signature": "",
+        "signature": "c2lnbmVkIGJ5IGhhbmQ=",
         "locked": {
           "provenance.agentic.store": "native",
           "provenance.agentic.max_remote_tier": "metadata",

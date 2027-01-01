@@ -36,6 +36,9 @@ stall notice that carries these fields, so ship a writer only behind readers tha
   key's former defaults filled in, or a reader on 0.9.14 and older refuses the envelope.
   `RolloutRing` stays for the release group a seat reports, and is now defined in
   `clio_schemas.telemetry`.
+- `PolicyEnvelope.signature`: nothing wrote or checked one. 0.9.14 and older wrote the empty
+  key in every envelope, and the model ignores it, so a deployed envelope keeps loading. The
+  key was never part of what `sha256` covers.
 
 ## [0.9.14] - 2026-12-19
 

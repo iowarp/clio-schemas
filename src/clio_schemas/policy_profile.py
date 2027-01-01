@@ -405,7 +405,7 @@ class PolicyProfile(_PolicyContract):
 
 
 class PolicyEnvelope(_PolicyContract):
-    """Verified policy envelope normalized from OS MDM, system file, or export."""
+    """Policy envelope normalized from OS MDM, system file, or export."""
 
     schema_id: Literal["clio.policy_profile.v1"] = Field(
         default=POLICY_PROFILE_SCHEMA_ID,
@@ -424,11 +424,10 @@ class PolicyEnvelope(_PolicyContract):
     )
     sha256: str = Field(
         default="",
-        description="SHA-256 hex digest of the canonical policy payload for integrity checks.",
-    )
-    signature: str = Field(
-        default="",
-        description="Optional Ed25519 signature over the canonical policy payload.",
+        description=(
+            "SHA-256 hex digest of the canonical policy payload. It finds an accidental change "
+            "and does not say who wrote the policy."
+        ),
     )
     locked: dict[str, Any] = Field(
         default_factory=dict,
@@ -448,13 +447,14 @@ class PolicyEnvelope(_PolicyContract):
     def _read_deployed_envelope(cls, value: Any) -> Any:
         """Read an envelope written by clio-schemas 0.9.14 or older.
 
-        Every one of them carries ``enrollment_url``, which was written even when empty: the
-        key is ignored. A ``source`` of ``hub_enrollment`` is no longer a delivery path, and
-        such a file reads as the default ``system_file``.
+        Every one of them carries ``enrollment_url`` and ``signature``, which were written even
+        when empty: both keys are ignored, and ``sha256`` covers neither. A ``source`` of
+        ``hub_enrollment`` is no longer a delivery path, and such a file reads as the default
+        ``system_file``.
         """
         if not isinstance(value, dict):
             return value
-        cleaned = {k: v for k, v in value.items() if k != "enrollment_url"}
+        cleaned = {k: v for k, v in value.items() if k not in ("enrollment_url", "signature")}
         if cleaned.get("source") == "hub_enrollment":
             del cleaned["source"]
         return cleaned

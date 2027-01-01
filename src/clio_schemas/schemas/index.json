@@ -5683,7 +5683,7 @@
     },
     "PolicyEnvelope": {
       "additionalProperties": false,
-      "description": "Verified policy envelope normalized from OS MDM, system file, or export.",
+      "description": "Policy envelope normalized from OS MDM, system file, or export.",
       "properties": {
         "defaults": {
           "additionalProperties": true,
@@ -5724,14 +5724,8 @@
         },
         "sha256": {
           "default": "",
-          "description": "SHA-256 hex digest of the canonical policy payload for integrity checks.",
+          "description": "SHA-256 hex digest of the canonical policy payload. It finds an accidental change and does not say who wrote the policy.",
           "title": "Sha256",
-          "type": "string"
-        },
-        "signature": {
-          "default": "",
-          "description": "Optional Ed25519 signature over the canonical policy payload.",
-          "title": "Signature",
           "type": "string"
         },
         "source": {
