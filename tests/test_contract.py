@@ -20,7 +20,8 @@ catalog):
   (e.g. ``redos``: the catalog drops regex validation the model allows).
 
 Python-only records (``tests/contract/``) cover persisted payloads that never
-reach TypeScript: transform and artifact events captured from a live run.
+reach TypeScript: transform and artifact events captured from a live run, and
+policy envelopes that an older release wrote onto managed computers.
 """
 
 from __future__ import annotations
@@ -52,6 +53,7 @@ from clio_schemas.models import (
     A2UIServerMessage,
     ArtifactVersion,
     CatalogFile,
+    PolicyEnvelope,
     TransformRecord,
 )
 
@@ -295,7 +297,7 @@ def test_record(row: Row) -> None:
 
 
 # --------------------------------------------------------------------------- #
-# Python-only persisted records, captured from a live run
+# Python-only persisted records
 # --------------------------------------------------------------------------- #
 def _python_only(name: str) -> list[Row]:
     return json.loads((PYTHON_ONLY / name).read_text(encoding="utf-8"))["rows"]
@@ -331,3 +333,11 @@ def test_artifact_event_reads_into_an_artifact_version(row: Row) -> None:
         "mechanism": payload["mechanism"],
         "evidence_class": payload["evidence"]["evidence_class"],
     }
+
+
+@pytest.mark.parametrize("row", _params(_python_only("policy_envelopes.json")))
+def test_deployed_policy_envelope_still_loads(row: Row) -> None:
+    payload = row["payload"]
+    written = PolicyEnvelope.model_validate(payload).model_dump(mode="json")
+    expected = {k: v for k, v in payload.items() if k != "enrollment_url"}
+    assert written == {**expected, "source": row["reads_as"]}

@@ -24,7 +24,7 @@ OtelSignal = Literal["metrics", "traces", "logs"]
 IdentityMode = Literal["anonymous", "pseudonymous_cohort", "attributed"]
 WorkspaceDataClass = Literal["public", "restricted_research", "confidential"]
 RolloutRing = Literal["canary", "pilot", "general"]
-PolicyDeliverySource = Literal["os_mdm", "system_file", "hub_enrollment", "bundle"]
+PolicyDeliverySource = Literal["os_mdm", "system_file", "bundle"]
 ConfigSource = Literal[
     "managed",
     "workspace",
@@ -437,7 +437,7 @@ class PolicyProfile(_PolicyContract):
 
 
 class PolicyEnvelope(_PolicyContract):
-    """Verified policy envelope normalized from OS MDM, system file, Hub enrollment, or export."""
+    """Verified policy envelope normalized from OS MDM, system file, or export."""
 
     schema_id: Literal["clio.policy_profile.v1"] = Field(
         default=POLICY_PROFILE_SCHEMA_ID,
@@ -462,10 +462,6 @@ class PolicyEnvelope(_PolicyContract):
         default="",
         description="Optional Ed25519 signature over the canonical policy payload.",
     )
-    enrollment_url: str = Field(
-        default="",
-        description="Optional Hub enrollment URL from which policy updates are polled.",
-    )
     locked: dict[str, Any] = Field(
         default_factory=dict,
         description="Compiled dot-path config keys unconditionally locked by this policy.",
@@ -478,3 +474,19 @@ class PolicyEnvelope(_PolicyContract):
         default_factory=dict,
         description="Optional per-key human-readable reasons shown when a setting is locked.",
     )
+
+    @model_validator(mode="before")
+    @classmethod
+    def _read_deployed_envelope(cls, value: Any) -> Any:
+        """Read an envelope written by clio-schemas 0.9.14 or older.
+
+        Every one of them carries ``enrollment_url``, which was written even when empty: the
+        key is ignored. A ``source`` of ``hub_enrollment`` is no longer a delivery path, and
+        such a file reads as the default ``system_file``.
+        """
+        if not isinstance(value, dict):
+            return value
+        cleaned = {k: v for k, v in value.items() if k != "enrollment_url"}
+        if cleaned.get("source") == "hub_enrollment":
+            del cleaned["source"]
+        return cleaned

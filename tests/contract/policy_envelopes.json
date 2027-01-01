@@ -1,0 +1,317 @@
+{
+  "description": "PolicyEnvelope files an organization deployed with clio-schemas 0.9.14 or older. PolicyEnvelope still reads each one, with the source in reads_as.",
+  "rows": [
+    {
+      "id": "compiled-bundle",
+      "source": "clio-agent:PolicyFactory.compile_bundle(organization_policy_template())",
+      "reads_as": "bundle",
+      "payload": {
+        "schema_id": "clio.policy_profile.v1",
+        "profile": {
+          "schema_id": "clio.policy_profile.v1",
+          "profile_id": "organization",
+          "name": "Organization",
+          "version": "1.0.0",
+          "description": "Starting template for a managed organization: activity stays on each computer by default, pseudonymous usage telemetry is enabled (add your collector URL), approved model providers are configurable, and the OS sandbox is required.",
+          "organization": "Organization",
+          "contact_email": "security@organization.example",
+          "reason": "Managed by organization policy",
+          "provenance": {
+            "agentic": {
+              "store": "native",
+              "max_remote_tier": "metadata",
+              "allow_dev_factory": false,
+              "native": {
+                "path": "",
+                "max_segment_mb": 50,
+                "max_total_mb": 1024,
+                "retention_days": 30
+              },
+              "flowcept": {
+                "privacy_tier": "metadata",
+                "settings_path": "",
+                "spool_max_mb": 256
+              }
+            },
+            "artifacts": {
+              "provider": "native",
+              "max_remote_tier": "redacted",
+              "cmf": {
+                "privacy_tier": "redacted",
+                "server_url": "",
+                "pipeline_name": "clio-agent"
+              }
+            }
+          },
+          "telemetry": {
+            "enabled": true,
+            "signals": [
+              "metrics",
+              "traces",
+              "logs"
+            ],
+            "collector_url": "",
+            "allow_external_collectors": false,
+            "max_tier": "metadata",
+            "product_metrics": true,
+            "domain_metrics": true,
+            "identity_mode": "pseudonymous_cohort",
+            "org_unit": "",
+            "spool": {
+              "max_mb": 128,
+              "max_age_days": 7
+            }
+          },
+          "models": {
+            "require_approved_providers": true,
+            "allowed_providers": [
+              "copilot",
+              "openai",
+              "anthropic"
+            ],
+            "by_classification": {}
+          },
+          "workspace": {
+            "require_data_classification": false,
+            "default_classification": "public",
+            "allowed_classifications": [
+              "public",
+              "restricted_research",
+              "confidential"
+            ]
+          },
+          "security": {
+            "sandbox_required": true,
+            "hooks_managed_only": false,
+            "secret_storage": {
+              "mode": "os_preferred",
+              "forbid_plaintext_file_fallback": false,
+              "allow_env_credential_seeding": true,
+              "require_revoke_on_signout": true,
+              "allow_remote_grant_forwarding": true,
+              "max_remote_grant_ttl_s": null
+            }
+          },
+          "rollout": {
+            "ring_required": null,
+            "canary_percent": 5,
+            "pilot_percent": 25,
+            "cohort_overrides": {}
+          },
+          "academic": {
+            "disclosure_footer": false
+          }
+        },
+        "source": "bundle",
+        "issued_at": "2027-01-01T12:18:34.904436+00:00",
+        "sha256": "8e3d3ea19ddc17ba9987da4d586a5e587c8eff9437e6fc51c11d056b14913dc4",
+        "signature": "",
+        "enrollment_url": "",
+        "locked": {
+          "provenance.agentic.store": "native",
+          "provenance.agentic.max_remote_tier": "metadata",
+          "provenance.agentic.allow_dev_factory": false,
+          "provenance.artifacts.provider": "native",
+          "provenance.artifacts.max_remote_tier": "redacted",
+          "telemetry.enabled": true,
+          "telemetry.max_tier": "metadata",
+          "telemetry.signals": [
+            "metrics",
+            "traces",
+            "logs"
+          ],
+          "telemetry.allow_external_collectors": false,
+          "telemetry.identity_mode": "pseudonymous_cohort",
+          "sandbox.enabled": true,
+          "models.require_approved_providers": true,
+          "models.allowed_providers": [
+            "copilot",
+            "openai",
+            "anthropic"
+          ]
+        },
+        "defaults": {
+          "secrets.mode": "os_preferred",
+          "secrets.require_revoke_on_signout": true,
+          "provenance.agentic.native.max_segment_mb": 50,
+          "provenance.agentic.native.max_total_mb": 1024,
+          "provenance.agentic.native.retention_days": 30,
+          "provenance.agentic.flowcept.spool_max_mb": 256,
+          "telemetry.spool.max_mb": 128,
+          "telemetry.spool.max_age_days": 7
+        },
+        "lock_reasons": {
+          "sandbox.enabled": "Managed by organization policy: OS sandbox is mandatory.",
+          "provenance.agentic.store": "Managed by organization policy",
+          "provenance.agentic.max_remote_tier": "Managed by organization policy",
+          "provenance.agentic.allow_dev_factory": "Managed by organization policy",
+          "provenance.artifacts.provider": "Managed by organization policy",
+          "provenance.artifacts.max_remote_tier": "Managed by organization policy",
+          "telemetry.enabled": "Managed by organization policy",
+          "telemetry.max_tier": "Managed by organization policy",
+          "telemetry.signals": "Managed by organization policy",
+          "telemetry.allow_external_collectors": "Managed by organization policy",
+          "telemetry.identity_mode": "Managed by organization policy",
+          "models.require_approved_providers": "Managed by organization policy",
+          "models.allowed_providers": "Managed by organization policy"
+        }
+      }
+    },
+    {
+      "id": "hub-enrollment-source",
+      "source": "reconstructed",
+      "reads_as": "system_file",
+      "payload": {
+        "schema_id": "clio.policy_profile.v1",
+        "profile": {
+          "schema_id": "clio.policy_profile.v1",
+          "profile_id": "organization",
+          "name": "Organization",
+          "version": "1.0.0",
+          "description": "Starting template for a managed organization: activity stays on each computer by default, pseudonymous usage telemetry is enabled (add your collector URL), approved model providers are configurable, and the OS sandbox is required.",
+          "organization": "Organization",
+          "contact_email": "security@organization.example",
+          "reason": "Managed by organization policy",
+          "provenance": {
+            "agentic": {
+              "store": "native",
+              "max_remote_tier": "metadata",
+              "allow_dev_factory": false,
+              "native": {
+                "path": "",
+                "max_segment_mb": 50,
+                "max_total_mb": 1024,
+                "retention_days": 30
+              },
+              "flowcept": {
+                "privacy_tier": "metadata",
+                "settings_path": "",
+                "spool_max_mb": 256
+              }
+            },
+            "artifacts": {
+              "provider": "native",
+              "max_remote_tier": "redacted",
+              "cmf": {
+                "privacy_tier": "redacted",
+                "server_url": "",
+                "pipeline_name": "clio-agent"
+              }
+            }
+          },
+          "telemetry": {
+            "enabled": true,
+            "signals": [
+              "metrics",
+              "traces",
+              "logs"
+            ],
+            "collector_url": "",
+            "allow_external_collectors": false,
+            "max_tier": "metadata",
+            "product_metrics": true,
+            "domain_metrics": true,
+            "identity_mode": "pseudonymous_cohort",
+            "org_unit": "",
+            "spool": {
+              "max_mb": 128,
+              "max_age_days": 7
+            }
+          },
+          "models": {
+            "require_approved_providers": true,
+            "allowed_providers": [
+              "copilot",
+              "openai",
+              "anthropic"
+            ],
+            "by_classification": {}
+          },
+          "workspace": {
+            "require_data_classification": false,
+            "default_classification": "public",
+            "allowed_classifications": [
+              "public",
+              "restricted_research",
+              "confidential"
+            ]
+          },
+          "security": {
+            "sandbox_required": true,
+            "hooks_managed_only": false,
+            "secret_storage": {
+              "mode": "os_preferred",
+              "forbid_plaintext_file_fallback": false,
+              "allow_env_credential_seeding": true,
+              "require_revoke_on_signout": true,
+              "allow_remote_grant_forwarding": true,
+              "max_remote_grant_ttl_s": null
+            }
+          },
+          "rollout": {
+            "ring_required": null,
+            "canary_percent": 5,
+            "pilot_percent": 25,
+            "cohort_overrides": {}
+          },
+          "academic": {
+            "disclosure_footer": false
+          }
+        },
+        "source": "hub_enrollment",
+        "issued_at": "2027-01-01T12:18:34.904436+00:00",
+        "sha256": "8e3d3ea19ddc17ba9987da4d586a5e587c8eff9437e6fc51c11d056b14913dc4",
+        "signature": "",
+        "enrollment_url": "https://hub.example.edu",
+        "locked": {
+          "provenance.agentic.store": "native",
+          "provenance.agentic.max_remote_tier": "metadata",
+          "provenance.agentic.allow_dev_factory": false,
+          "provenance.artifacts.provider": "native",
+          "provenance.artifacts.max_remote_tier": "redacted",
+          "telemetry.enabled": true,
+          "telemetry.max_tier": "metadata",
+          "telemetry.signals": [
+            "metrics",
+            "traces",
+            "logs"
+          ],
+          "telemetry.allow_external_collectors": false,
+          "telemetry.identity_mode": "pseudonymous_cohort",
+          "sandbox.enabled": true,
+          "models.require_approved_providers": true,
+          "models.allowed_providers": [
+            "copilot",
+            "openai",
+            "anthropic"
+          ]
+        },
+        "defaults": {
+          "secrets.mode": "os_preferred",
+          "secrets.require_revoke_on_signout": true,
+          "provenance.agentic.native.max_segment_mb": 50,
+          "provenance.agentic.native.max_total_mb": 1024,
+          "provenance.agentic.native.retention_days": 30,
+          "provenance.agentic.flowcept.spool_max_mb": 256,
+          "telemetry.spool.max_mb": 128,
+          "telemetry.spool.max_age_days": 7
+        },
+        "lock_reasons": {
+          "sandbox.enabled": "Managed by organization policy: OS sandbox is mandatory.",
+          "provenance.agentic.store": "Managed by organization policy",
+          "provenance.agentic.max_remote_tier": "Managed by organization policy",
+          "provenance.agentic.allow_dev_factory": "Managed by organization policy",
+          "provenance.artifacts.provider": "Managed by organization policy",
+          "provenance.artifacts.max_remote_tier": "Managed by organization policy",
+          "telemetry.enabled": "Managed by organization policy",
+          "telemetry.max_tier": "Managed by organization policy",
+          "telemetry.signals": "Managed by organization policy",
+          "telemetry.allow_external_collectors": "Managed by organization policy",
+          "telemetry.identity_mode": "Managed by organization policy",
+          "models.require_approved_providers": "Managed by organization policy",
+          "models.allowed_providers": "Managed by organization policy"
+        }
+      }
+    }
+  ]
+}

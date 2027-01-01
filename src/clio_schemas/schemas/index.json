@@ -5683,19 +5683,13 @@
     },
     "PolicyEnvelope": {
       "additionalProperties": false,
-      "description": "Verified policy envelope normalized from OS MDM, system file, Hub enrollment, or export.",
+      "description": "Verified policy envelope normalized from OS MDM, system file, or export.",
       "properties": {
         "defaults": {
           "additionalProperties": true,
           "description": "Compiled dot-path config keys set as org-recommended defaults.",
           "title": "Defaults",
           "type": "object"
-        },
-        "enrollment_url": {
-          "default": "",
-          "description": "Optional Hub enrollment URL from which policy updates are polled.",
-          "title": "Enrollment Url",
-          "type": "string"
         },
         "issued_at": {
           "default": "",
@@ -5746,7 +5740,6 @@
           "enum": [
             "os_mdm",
             "system_file",
-            "hub_enrollment",
             "bundle"
           ],
           "title": "Source",

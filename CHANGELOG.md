@@ -4,7 +4,7 @@
 
 ## [0.9.15] - Unreleased
 
-Additive: every 0.9.14 surface still validates. A reader on 0.9.14 or older refuses a
+Every 0.9.14 record still loads through the models. A reader on 0.9.14 or older refuses a
 stall notice that carries these fields, so ship a writer only behind readers that pin 0.9.15.
 
 ### Added
@@ -21,6 +21,14 @@ stall notice that carries these fields, so ship a writer only behind readers tha
   closed), `answered_try`, `model`, `model_label`, `provider_label`,
   `reasoning_effort`, `silent_s`, `limit_s`, `next_wait_s`, `ping_failed` (bool)
   and `ping_error`. Run internals (actor, variant try) stay server-side.
+
+### Removed
+
+- `PolicyEnvelope.enrollment_url` and the `"hub_enrollment"` value of `PolicyDeliverySource`:
+  CLIO no longer enrols with a Hub. An envelope already deployed keeps loading. 0.9.14 and
+  older wrote `enrollment_url` in every envelope, empty or not, and the model ignores the key;
+  a `source` of `hub_enrollment` reads as `system_file`. The JSON Schema describes what is
+  written now and refuses both, so read a deployed envelope with the model.
 
 ## [0.9.14] - 2026-12-19
 
