@@ -29,6 +29,13 @@ stall notice that carries these fields, so ship a writer only behind readers tha
   older wrote `enrollment_url` in every envelope, empty or not, and the model ignores the key;
   a `source` of `hub_enrollment` reads as `system_file`. The JSON Schema describes what is
   written now and refuses both, so read a deployed envelope with the model.
+- `RolloutPolicy` and `PolicyProfile.rollout` (`ring_required`, `canary_percent`,
+  `pilot_percent`, `cohort_overrides`): nothing acted on them. A deployed profile that carries
+  `rollout` keeps loading, and the model ignores the key. It stays part of what the envelope's
+  `sha256` covers: check the digest over the document as deployed, and compile one with the
+  key's former defaults filled in, or a reader on 0.9.14 and older refuses the envelope.
+  `RolloutRing` stays for the release group a seat reports, and is now defined in
+  `clio_schemas.telemetry`.
 
 ## [0.9.14] - 2026-12-19
 

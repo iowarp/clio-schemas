@@ -4834,12 +4834,6 @@
             "max_remote_grant_ttl_s": 14400
           }
         },
-        "rollout": {
-          "ring_required": "pilot",
-          "canary_percent": 5,
-          "pilot_percent": 25,
-          "cohort_overrides": {}
-        },
         "academic": {
           "disclosure_footer": true
         }
@@ -4932,12 +4926,6 @@
               "allow_remote_grant_forwarding": true,
               "max_remote_grant_ttl_s": 14400
             }
-          },
-          "rollout": {
-            "ring_required": "pilot",
-            "canary_percent": 5,
-            "pilot_percent": 25,
-            "cohort_overrides": {}
           },
           "academic": {
             "disclosure_footer": true

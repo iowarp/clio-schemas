@@ -23,7 +23,6 @@ TelemetryPrivacyTier = Literal["off", "metadata"]
 OtelSignal = Literal["metrics", "traces", "logs"]
 IdentityMode = Literal["anonymous", "pseudonymous_cohort", "attributed"]
 WorkspaceDataClass = Literal["public", "restricted_research", "confidential"]
-RolloutRing = Literal["canary", "pilot", "general"]
 PolicyDeliverySource = Literal["os_mdm", "system_file", "bundle"]
 ConfigSource = Literal[
     "managed",
@@ -309,38 +308,6 @@ class SecurityGovernancePolicy(_PolicyContract):
     )
 
 
-class RolloutPolicy(_PolicyContract):
-    """Gradual rollout ring configuration for institutional deployments."""
-
-    ring_required: RolloutRing | None = Field(
-        default=None,
-        description="Optional rollout ring required for seats enrolled under this profile.",
-    )
-    canary_percent: int = Field(
-        default=5,
-        ge=0,
-        le=100,
-        description="Deterministic percentage of seats assigned to the canary ring.",
-    )
-    pilot_percent: int = Field(
-        default=25,
-        ge=0,
-        le=100,
-        description="Deterministic percentage of seats assigned to the pilot ring.",
-    )
-    cohort_overrides: dict[str, RolloutRing] = Field(
-        default_factory=dict,
-        description="Explicit cohort-to-ring assignments overriding hash bucketing.",
-    )
-
-    @model_validator(mode="after")
-    def check_ring_percentages(self) -> Self:
-        """Canary and pilot percentages together cannot exceed 100%."""
-        if self.canary_percent + self.pilot_percent > 100:
-            raise ValueError("canary_percent + pilot_percent must not exceed 100")
-        return self
-
-
 class AcademicDisclosurePolicy(_PolicyContract):
     """Academic attribution and provenance disclosure settings."""
 
@@ -409,10 +376,6 @@ class PolicyProfile(_PolicyContract):
         default_factory=SecurityGovernancePolicy,
         description="OS sandbox and hook enforcement rules.",
     )
-    rollout: RolloutPolicy = Field(
-        default_factory=RolloutPolicy,
-        description="Gradual rollout ring configuration.",
-    )
     academic: AcademicDisclosurePolicy = Field(
         default_factory=AcademicDisclosurePolicy,
         description="Academic attribution and provenance disclosure settings.",
@@ -420,12 +383,17 @@ class PolicyProfile(_PolicyContract):
 
     @model_validator(mode="before")
     @classmethod
-    def _ignore_legacy_org_id_patterns(cls, value: Any) -> Any:
-        """Ignore removed org_id_patterns fields so existing policy files keep loading."""
+    def _ignore_removed_keys(cls, value: Any) -> Any:
+        """Ignore ``org_id_patterns`` and ``rollout`` so existing policy files keep loading.
+
+        Releases up to 0.9.14 wrote ``rollout`` in every compiled profile, so the digest of a
+        deployed envelope covers it: check that digest over the document, not this model.
+        """
         if not isinstance(value, dict):
             return value
         cleaned = dict(value)
         cleaned.pop("org_id_patterns", None)
+        cleaned.pop("rollout", None)
         privacy = cleaned.get("privacy")
         if isinstance(privacy, dict):
             remaining = {k: v for k, v in privacy.items() if k != "org_id_patterns"}

@@ -16,7 +16,6 @@ export type {
   PolicyEnvelope,
   PolicyProfile,
   ProvenancePolicy,
-  RolloutPolicy,
   SecretStoragePolicy,
   SecurityGovernancePolicy,
   TelemetryPolicy,

@@ -158,8 +158,8 @@
       }
     },
     {
-      "id": "hub-enrollment-source",
-      "source": "reconstructed",
+      "id": "rollout-set-and-hub-enrollment-source",
+      "source": "clio-agent:PolicyFactory.compile_bundle with rollout values; enrollment_url and source set by hand",
       "reads_as": "system_file",
       "payload": {
         "schema_id": "clio.policy_profile.v1",
@@ -249,20 +249,21 @@
             }
           },
           "rollout": {
-            "ring_required": null,
-            "canary_percent": 5,
-            "pilot_percent": 25,
-            "cohort_overrides": {}
+            "ring_required": "pilot",
+            "canary_percent": 10,
+            "pilot_percent": 40,
+            "cohort_overrides": {
+              "physics": "canary"
+            }
           },
           "academic": {
             "disclosure_footer": false
           }
         },
         "source": "hub_enrollment",
-        "issued_at": "2027-01-01T12:18:34.904436+00:00",
-        "sha256": "8e3d3ea19ddc17ba9987da4d586a5e587c8eff9437e6fc51c11d056b14913dc4",
+        "issued_at": "2027-01-01T12:31:23.985172+00:00",
+        "sha256": "916c1d54bfe12613f727ba014d3d65f61d194bb3c89b435b8e0e10c13871fa93",
         "signature": "",
-        "enrollment_url": "https://hub.example.edu",
         "locked": {
           "provenance.agentic.store": "native",
           "provenance.agentic.max_remote_tier": "metadata",
@@ -310,7 +311,8 @@
           "telemetry.identity_mode": "Managed by organization policy",
           "models.require_approved_providers": "Managed by organization policy",
           "models.allowed_providers": "Managed by organization policy"
-        }
+        },
+        "enrollment_url": "https://hub.example.edu"
       }
     }
   ]

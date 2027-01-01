@@ -16,7 +16,6 @@ from clio_schemas.policy_profile import (
     AgenticProvenanceStore,
     ArtifactProvenanceProvider,
     PrivacyTier,
-    RolloutRing,
     TelemetryPrivacyTier,
 )
 
@@ -25,6 +24,7 @@ CapabilityKind = Literal["tool", "skill", "viewer", "compute_adapter"]
 RuntimePosture = Literal["healthy", "degraded", "error"]
 RuntimeSubsystem = Literal["sandbox", "clio_core", "provenance_queue", "secret_store"]
 HostOsType = Literal["windows", "darwin", "linux"]
+RolloutRing = Literal["canary", "pilot", "general"]
 SpoolConfirmationStatus = Literal[
     "confirmed",
     "pending",

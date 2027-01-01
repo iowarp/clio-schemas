@@ -339,5 +339,6 @@ def test_artifact_event_reads_into_an_artifact_version(row: Row) -> None:
 def test_deployed_policy_envelope_still_loads(row: Row) -> None:
     payload = row["payload"]
     written = PolicyEnvelope.model_validate(payload).model_dump(mode="json")
+    profile = {k: v for k, v in payload["profile"].items() if k != "rollout"}
     expected = {k: v for k, v in payload.items() if k != "enrollment_url"}
-    assert written == {**expected, "source": row["reads_as"]}
+    assert written == {**expected, "profile": profile, "source": row["reads_as"]}

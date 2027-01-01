@@ -249,61 +249,6 @@
       "title": "ProvenancePolicy",
       "type": "object"
     },
-    "RolloutPolicy": {
-      "additionalProperties": false,
-      "description": "Gradual rollout ring configuration for institutional deployments.",
-      "properties": {
-        "canary_percent": {
-          "default": 5,
-          "description": "Deterministic percentage of seats assigned to the canary ring.",
-          "maximum": 100,
-          "minimum": 0,
-          "title": "Canary Percent",
-          "type": "integer"
-        },
-        "cohort_overrides": {
-          "additionalProperties": {
-            "enum": [
-              "canary",
-              "pilot",
-              "general"
-            ],
-            "type": "string"
-          },
-          "description": "Explicit cohort-to-ring assignments overriding hash bucketing.",
-          "title": "Cohort Overrides",
-          "type": "object"
-        },
-        "pilot_percent": {
-          "default": 25,
-          "description": "Deterministic percentage of seats assigned to the pilot ring.",
-          "maximum": 100,
-          "minimum": 0,
-          "title": "Pilot Percent",
-          "type": "integer"
-        },
-        "ring_required": {
-          "anyOf": [
-            {
-              "enum": [
-                "canary",
-                "pilot",
-                "general"
-              ],
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null,
-          "description": "Optional rollout ring required for seats enrolled under this profile.",
-          "title": "Ring Required"
-        }
-      },
-      "title": "RolloutPolicy",
-      "type": "object"
-    },
     "SecretStoragePolicy": {
       "additionalProperties": false,
       "description": "Managed policy constraints governing how CLIO stores user secrets.",
@@ -576,10 +521,6 @@
       "description": "Human-readable reason shown in the UI when a setting is locked by this policy.",
       "title": "Reason",
       "type": "string"
-    },
-    "rollout": {
-      "$ref": "#/$defs/RolloutPolicy",
-      "description": "Gradual rollout ring configuration."
     },
     "schema_id": {
       "const": "clio.policy_profile.v1",
